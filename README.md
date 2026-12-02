@@ -37,7 +37,15 @@ Nothing else is installed on the host: Java, Maven, Hadoop, Spark, Iceberg and P
 | Python ML | Python 3.8.10 (interpreter of the Spark image), scikit-learn 1.3.2, pandas 2.0.3, numpy 1.24.4, pyarrow 17.0.0 ([requirements](docker/workbench/requirements.txt)) | workbench image `p01-workbench:1.0` |
 | Dataset | Backblaze Drive Stats `data_Q1_2025.zip` (1,020,483,699 bytes) | [config/selection.json](config/selection.json) |
 
-## 3. One command
+## 3. Hands-free demonstration (defence)
+
+With Docker Desktop running, double-click **`demo.cmd`** (or run `.\demo.ps1`). Without any interaction it starts the
+cluster, runs the real pipeline on the dev profile (MR1 and MR2 on YARN, Iceberg, ML, about 4–5 minutes), shows the
+HDFS zones, runs the MR1 quality demo on YARN, queries the Iceberg tables, prints the ML results of the reference
+full-quarter run, then opens the YARN and HDFS web UIs, the figures and the report. Options: `-Full` (whole quarter,
+about 10 minutes), `-NoOpen` (no windows opened).
+
+## 3b. One command
 
 ```powershell
 docker compose run --rm --build pipeline

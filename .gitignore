@@ -7,3 +7,8 @@ mapreduce/target/
 __pycache__/
 *.pyc
 .env
+# runs created by demo.ps1 during presentations
+results/runs/demo*/
+# local Hive metastore files created by spark-sql
+derby.log
+metastore_db/
