@@ -1,0 +1,7 @@
+hadoop  : Hadoop 3.3.6
+java    : openjdk version "11.0.26" 2025-01-21
+spark   : spark-core_2.12-3.5.5
+iceberg : iceberg-spark-runtime-3.5_2.12-1.8.1
+python  : 3.8.10 | scikit-learn 1.3.2 | pandas 2.0.3 | numpy 1.24.4 | pyarrow 17.0.0
+jar     : 801460abe1c45886100e6f7935a8f01bea798e2cf83edf895af90274602afaf5  mapreduce/target/p01-mapreduce-1.0.0-mr1.jar
+jar     : ab6a8425d9107226ca277bfe7b5fcdf4ed0fac10a98e7c7c5de6479691a0bd09  mapreduce/target/p01-mapreduce-1.0.0-mr2.jar

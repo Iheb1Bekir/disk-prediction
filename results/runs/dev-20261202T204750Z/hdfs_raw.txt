@@ -1,0 +1,8 @@
+[raw] Created snapshot /p01/raw/.snapshot/load-bb2025q1_dev-20261202T204911Z
+[raw] uploaded 42 files in 14s
+[raw] DIR_COUNT FILE_COUNT CONTENT_SIZE PATH:            1           43             69.6 M /p01/raw/bb2025q1_dev
+[raw]   Found 43 items
+[raw]   -r--r--r--   1 p01 supergroup    1737897 2026-12-02 20:49 /p01/raw/bb2025q1_dev/2025-01-01.csv
+[raw]   -r--r--r--   1 p01 supergroup    1737355 2026-12-02 20:49 /p01/raw/bb2025q1_dev/2025-01-02.csv
+[raw]   -r--r--r--   1 p01 supergroup    1736318 2026-12-02 20:49 /p01/raw/bb2025q1_dev/2025-01-03.csv
+[raw] integrity: 42/42 HDFS files identical to the manifest (SHA-256)

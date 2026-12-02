@@ -1,0 +1,18 @@
+-rw-r--r--   1 p01 supergroup       3086 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/_COUNTERS.json
+-rw-r--r--   1 p01 supergroup          0 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/_SUCCESS
+-rw-r--r--   1 p01 supergroup        475 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/_SUMMARY.json
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features
+-rw-r--r--   1 p01 supergroup        645 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features/_HEADER.csv
+-rw-r--r--   1 p01 supergroup  145290547 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features/part-r-00000
+-rw-r--r--   1 p01 supergroup  144244929 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features/part-r-00001
+-rw-r--r--   1 p01 supergroup  146406358 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features/part-r-00002
+-rw-r--r--   1 p01 supergroup  146545872 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/features/part-r-00003
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality
+-rw-r--r--   1 p01 supergroup        143 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality/_HEADER.csv
+-rw-r--r--   1 p01 supergroup     762129 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality/part-r-00000
+-rw-r--r--   1 p01 supergroup     758001 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality/part-r-00001
+-rw-r--r--   1 p01 supergroup     769331 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality/part-r-00002
+-rw-r--r--   1 p01 supergroup     769403 2026-12-02 20:15 /p01/staging/mr2/full-20261202T200850Z/quality/part-r-00003
+
+582488351  582488351  /p01/staging/mr2/full-20261202T200850Z/features
+3059007    3059007    /p01/staging/mr2/full-20261202T200850Z/quality

@@ -1,0 +1,20 @@
+-rw-r--r--   1 p01 supergroup       3379 2026-12-02 20:40 /p01/staging/mr1/full-20261202T202443Z/_COUNTERS.json
+-rw-r--r--   1 p01 supergroup          0 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/_SUCCESS
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned
+-rw-r--r--   1 p01 supergroup        201 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned/_HEADER.csv
+-rw-r--r--   1 p01 supergroup   90113851 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned/part-r-00000
+-rw-r--r--   1 p01 supergroup   89504045 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned/part-r-00001
+-rw-r--r--   1 p01 supergroup   90823357 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned/part-r-00002
+-rw-r--r--   1 p01 supergroup   90910286 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/cleaned/part-r-00003
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/profiles
+-rw-r--r--   1 p01 supergroup        727 2026-12-02 20:40 /p01/staging/mr1/full-20261202T202443Z/profiles/_HEADER.csv
+-rw-r--r--   1 p01 supergroup    2361003 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/profiles/part-r-00000
+-rw-r--r--   1 p01 supergroup    2347256 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/profiles/part-r-00001
+-rw-r--r--   1 p01 supergroup    2383013 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/profiles/part-r-00002
+-rw-r--r--   1 p01 supergroup    2383409 2026-12-02 20:39 /p01/staging/mr1/full-20261202T202443Z/profiles/part-r-00003
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:40 /p01/staging/mr1/full-20261202T202443Z/rejected
+-rw-r--r--   1 p01 supergroup         47 2026-12-02 20:40 /p01/staging/mr1/full-20261202T202443Z/rejected/_HEADER.tsv
+
+361351740  361351740  /p01/staging/mr1/full-20261202T202443Z/cleaned
+9475408    9475408    /p01/staging/mr1/full-20261202T202443Z/profiles
+47         47         /p01/staging/mr1/full-20261202T202443Z/rejected

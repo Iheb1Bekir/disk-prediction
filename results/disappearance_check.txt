@@ -1,0 +1,11 @@
+# Disks with end_status=DISAPPEARED at the end of the dev window (2025-02-11), looked up in the full-quarter MR1 profiles
+# dev run: dev-20261202T204750Z (MR2 quality), full run: full-20261202T202443Z (MR1 profiles); serial numbers omitted
+# columns: count, first_date, last_date, n_obs, span_days, gap_days, max_gap_days, end_status in the full quarter
+      1 2025-01-01,2025-02-21,38,52,14,5,FAILED
+      1 2025-01-01,2025-02-27,55,58,3,3,FAILED
+      1 2025-01-01,2025-03-31,58,90,32,8,ACTIVE_AT_END
+      1 2025-01-01,2025-03-31,61,90,29,8,ACTIVE_AT_END
+      4 2025-01-01,2025-03-31,85,90,5,5,ACTIVE_AT_END
+      1 2025-01-01,2025-03-31,86,90,4,4,ACTIVE_AT_END
+# full run: last observation date of the DISAPPEARED disks (count, last_date)
+     54 2025-03-30

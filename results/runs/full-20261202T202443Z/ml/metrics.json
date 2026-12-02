@@ -1,0 +1,231 @@
+{
+ "random_forest": {
+  "validation": {
+   "n": 581427,
+   "positives": 359,
+   "prevalence": 0.0006174463862187343,
+   "threshold": 0.7730081088693601,
+   "precision": 0.18695652173913044,
+   "recall": 0.2395543175487465,
+   "f1": 0.21001221001221004,
+   "false_alarm_rate": 0.0006436423964148774,
+   "pr_auc": 0.07779651807798,
+   "roc_auc": 0.8725554954010052,
+   "precision_at_100": 0.14,
+   "confusion_matrix": {
+    "tn": 580694,
+    "fp": 374,
+    "fn": 273,
+    "tp": 86
+   }
+  },
+  "test": {
+   "n": 580956,
+   "positives": 303,
+   "prevalence": 0.0005215541280234648,
+   "threshold": 0.7730081088693601,
+   "precision": 0.1517412935323383,
+   "recall": 0.20132013201320131,
+   "f1": 0.1730496453900709,
+   "false_alarm_rate": 0.0005872698496348077,
+   "pr_auc": 0.10764856023634996,
+   "roc_auc": 0.9033784735325214,
+   "precision_at_100": 0.3,
+   "confusion_matrix": {
+    "tn": 580312,
+    "fp": 341,
+    "fn": 242,
+    "tp": 61
+   }
+  },
+  "test_bootstrap_by_disk": {
+   "resamples": 200,
+   "pr_auc_p2_5": 0.049114470874196285,
+   "pr_auc_p97_5": 0.19229980815726921
+  }
+ },
+ "baseline_majority": {
+  "validation": {
+   "n": 581427,
+   "positives": 359,
+   "prevalence": 0.0006174463862187343,
+   "threshold": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate": 0.0,
+   "pr_auc": 0.0006174463862187343,
+   "roc_auc": 0.5,
+   "precision_at_100": 0.0,
+   "confusion_matrix": {
+    "tn": 581068,
+    "fp": 0,
+    "fn": 359,
+    "tp": 0
+   }
+  },
+  "test": {
+   "n": 580956,
+   "positives": 303,
+   "prevalence": 0.0005215541280234648,
+   "threshold": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate": 0.0,
+   "pr_auc": 0.0005215541280234648,
+   "roc_auc": 0.5,
+   "precision_at_100": 0.0,
+   "confusion_matrix": {
+    "tn": 580653,
+    "fp": 0,
+    "fn": 303,
+    "tp": 0
+   }
+  }
+ },
+ "test_by_model": {
+  "ST12000NM0008": {
+   "n": 266366,
+   "positives": 120,
+   "prevalence": 0.0004505079477110442,
+   "threshold": 0.7730081088693601,
+   "precision": 0.17488789237668162,
+   "recall": 0.325,
+   "f1": 0.2274052478134111,
+   "false_alarm_rate": 0.000691090194782269,
+   "pr_auc": 0.23604160153090664,
+   "roc_auc": 0.9326657959180609,
+   "precision_at_100": 0.29,
+   "confusion_matrix": {
+    "tn": 266062,
+    "fp": 184,
+    "fn": 81,
+    "tp": 39
+   }
+  },
+  "ST8000DM002": {
+   "n": 126407,
+   "positives": 62,
+   "prevalence": 0.0004904791665018551,
+   "threshold": 0.7730081088693601,
+   "precision": 0.11764705882352941,
+   "recall": 0.03225806451612903,
+   "f1": 0.05063291139240506,
+   "false_alarm_rate": 0.00011872254541137362,
+   "pr_auc": 0.019799461570269322,
+   "roc_auc": 0.8178519772410158,
+   "precision_at_100": 0.04,
+   "confusion_matrix": {
+    "tn": 126330,
+    "fp": 15,
+    "fn": 60,
+    "tp": 2
+   }
+  },
+  "ST8000NM0055": {
+   "n": 188183,
+   "positives": 121,
+   "prevalence": 0.0006429911309735736,
+   "threshold": 0.7730081088693601,
+   "precision": 0.12345679012345678,
+   "recall": 0.1652892561983471,
+   "f1": 0.1413427561837456,
+   "false_alarm_rate": 0.0007550701364443641,
+   "pr_auc": 0.06456825754369593,
+   "roc_auc": 0.9290796353339075,
+   "precision_at_100": 0.17,
+   "confusion_matrix": {
+    "tn": 187920,
+    "fp": 142,
+    "fn": 101,
+    "tp": 20
+   }
+  }
+ },
+ "test_by_history": {
+  "<7d": {
+   "n": 16,
+   "positives": 0,
+   "prevalence": 0.0,
+   "threshold": 0.7730081088693601,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate": 0.0,
+   "pr_auc": null,
+   "roc_auc": null,
+   "precision_at_100": 0.0,
+   "confusion_matrix": {
+    "tn": 16,
+    "fp": 0,
+    "fn": 0,
+    "tp": 0
+   }
+  },
+  "7-29d": {
+   "n": 40,
+   "positives": 0,
+   "prevalence": 0.0,
+   "threshold": 0.7730081088693601,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate": 0.0,
+   "pr_auc": null,
+   "roc_auc": null,
+   "precision_at_100": 0.0,
+   "confusion_matrix": {
+    "tn": 40,
+    "fp": 0,
+    "fn": 0,
+    "tp": 0
+   }
+  },
+  ">=30d": {
+   "n": 580900,
+   "positives": 303,
+   "prevalence": 0.0005216044069547254,
+   "threshold": 0.7730081088693601,
+   "precision": 0.1517412935323383,
+   "recall": 0.20132013201320131,
+   "f1": 0.1730496453900709,
+   "false_alarm_rate": 0.0005873264932474677,
+   "pr_auc": 0.10764893894721096,
+   "roc_auc": 0.9033807218495727,
+   "precision_at_100": 0.3,
+   "confusion_matrix": {
+    "tn": 580256,
+    "fp": 341,
+    "fn": 242,
+    "tp": 61
+   }
+  }
+ },
+ "disk_disjoint": {
+  "train_disks_share": 0.7,
+  "test": {
+   "n": 175416,
+   "positives": 91,
+   "prevalence": 0.000518766817166051,
+   "threshold": 0.7730081088693601,
+   "precision": 0.06451612903225806,
+   "recall": 0.10989010989010989,
+   "f1": 0.08130081300813008,
+   "false_alarm_rate": 0.0008270355054898047,
+   "pr_auc": 0.08040350902190999,
+   "roc_auc": 0.8942146688332344,
+   "precision_at_100": 0.09,
+   "confusion_matrix": {
+    "tn": 175180,
+    "fp": 145,
+    "fn": 81,
+    "tp": 10
+   }
+  }
+ },
+ "notes": [
+  "Rows of one failing disk are dependent (up to 7 positive days per failure): row-level metrics overstate the number of independent events.",
+  "Training negatives were under-sampled: scores rank risk but are not calibrated probabilities."
+ ]
+}

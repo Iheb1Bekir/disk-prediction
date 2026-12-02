@@ -1,0 +1,23 @@
+{
+  "horizon_days": 7,
+  "purge_days": 7,
+  "split_fractions": [0.6, 0.2, 0.2],
+  "seed": 42,
+  "negative_sample_rate_train": 0.25,
+  "exclude_features": ["history_days"],
+  "exclude_reason": "history_days counts days since the first observation inside the extracted period: with a chronological split it encodes the calendar position (train 0-40, test 69-83) rather than the disk age, which smart_9_raw (power-on hours) already provides.",
+  "random_forest": {
+    "n_estimators": 300,
+    "max_depth": 12,
+    "min_samples_leaf": 20,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "threshold_rule": "maximize F1 on the validation period",
+  "disk_disjoint_train_share": 0.7,
+  "bootstrap_resamples": 200,
+  "top_n": 25,
+  "warning": "EXPERIMENTAL SCORE - pedagogical 7-day classifier (Backblaze 2025 Q1 subset); not a calibrated failure probability and not an operational maintenance decision."
+}

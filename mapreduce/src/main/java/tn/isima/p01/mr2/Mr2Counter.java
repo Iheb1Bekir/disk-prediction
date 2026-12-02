@@ -1,0 +1,7 @@
+package tn.isima.p01.mr2;
+
+/** Application counters of MR2. */
+public enum Mr2Counter {
+    INPUT_RECORDS, BAD_INPUT_LINES, FEATURE_ROWS, LABELED_ROWS, DISKS, DISKS_FAILED, DISKS_DISAPPEARED,
+    DISKS_ACTIVE_AT_END, DUPLICATE_DATES, ORDER_VIOLATIONS
+}

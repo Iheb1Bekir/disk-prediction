@@ -1,0 +1,100 @@
+[quality] input files:
+[quality]   Found 4 items
+[quality]   -r--r--r--   1 p01 supergroup        451 2026-12-02 20:19 /p01/raw/fixture_quality/2025-01-01.csv
+[quality]   -r--r--r--   1 p01 supergroup        555 2026-12-02 20:19 /p01/raw/fixture_quality/2025-01-02.csv
+[quality]   -r--r--r--   1 p01 supergroup        359 2026-12-02 20:19 /p01/raw/fixture_quality/2025-01-04.csv
+[quality]   -r--r--r--   1 p01 supergroup        297 2026-12-02 20:19 /p01/raw/fixture_quality/2025-01-05.csv
+2026-12-02 20:20:48 INFO  Job:1766 - Job job_1796240648554_0006 completed successfully
+		Launched map tasks=4
+		Launched reduce tasks=2
+		Rack-local map tasks=4
+		Total time spent by all maps in occupied slots (ms)=14876
+		Total time spent by all reduces in occupied slots (ms)=13976
+		Total time spent by all map tasks (ms)=7438
+		Total time spent by all reduce tasks (ms)=3494
+		Total vcore-milliseconds taken by all map tasks=7438
+		Total vcore-milliseconds taken by all reduce tasks=3494
+		Total megabyte-milliseconds taken by all map tasks=3808256
+		Total megabyte-milliseconds taken by all reduce tasks=3577856
+		Map input records=30
+		Map output records=17
+		Map output bytes=1127
+		Map output materialized bytes=1209
+		Input split bytes=496
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=6
+		Reduce shuffle bytes=1209
+		Reduce input records=17
+		Reduce output records=0
+		Spilled Records=34
+		Shuffled Maps =8
+		Failed Shuffles=0
+		Merged Map outputs=8
+		GC time elapsed (ms)=424
+		CPU time spent (ms)=5130
+		Physical memory (bytes) snapshot=2056835072
+		Virtual memory (bytes) snapshot=14434123776
+		Total committed heap usage (bytes)=1704460288
+		Peak Map Physical memory (bytes)=480100352
+		Peak Map Virtual memory (bytes)=2259709952
+		Peak Reduce Physical memory (bytes)=254472192
+		Peak Reduce Virtual memory (bytes)=2704986112
+	MR1 attribute column absent (files)
+		smart_187_raw=1
+	MR1 missing values in valid records
+		smart_187_raw=6
+		smart_197_raw=3
+	MR1 records per reducer
+		reducer-000=12
+		reducer-001=5
+	MR1 rejected by reason
+		DATE_FILE_MISMATCH=1
+		DUPLICATE_SERIAL_DATE=1
+		INVALID_DATE=2
+		INVALID_FAILURE=1
+		INVALID_NUMBER=1
+		MALFORMED_FIELD_COUNT=1
+		MISSING_SERIAL=1
+		OUT_OF_PERIOD=1
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+		Bytes Read=1662
+		Bytes Written=0
+		cleaned/part=16
+		profiles/part=6
+		rejected/part=9
+		CLEANED_RECORDS=16
+		DISKS=6
+		DISKS_ACTIVE_AT_END=4
+		DISKS_DISAPPEARED=1
+		DISKS_FAILED=1
+		DUPLICATE_CONFLICTS=1
+		DUPLICATE_GROUPS=1
+		DUPLICATE_RECORDS_DROPPED=1
+		FILTERED_OUT_OF_SCOPE_MODEL=1
+		HEADER_LINES=4
+		INPUT_LINES=30
+		REJECTED_RECORDS=9
+		VALID_RECORDS=17
+P01_JOB_ID=job_1796240648554_0006
+P01_APPLICATION_ID=application_1796240648554_0006
+P01_MR1_SUMMARY valid=17 rejected=9 cleaned=16 duplicates_dropped=1 disks=6 order_violations=0 elapsed_ms=20139
+[quality] rejected records by reason (TSV journal /p01/staging/mr1/quality-demo-2/rejected):
+[quality]         1 DATE_FILE_MISMATCH
+[quality]         1 DUPLICATE_SERIAL_DATE
+[quality]         2 INVALID_DATE
+[quality]         1 INVALID_FAILURE
+[quality]         1 INVALID_NUMBER
+[quality]         1 MALFORMED_FIELD_COUNT
+[quality]         1 MISSING_SERIAL
+[quality]         1 OUT_OF_PERIOD
+[quality] cleaned record of DISK_A on 2025-01-04 (file without smart_187_raw -> empty field, never 0):
+[quality]   DISK_A,2025-01-04,ST4000DM000,4000787030016,0,0,,0,1,1,2025-01-04.csv,74
+[quality] DISK_B duplicates on 2025-01-02 (kept: fewest missing values; dup_count=2):
+[quality]   DISK_B,2025-01-02,ST4000DM000,4000787030016,0,16,1,4,0,2,2025-01-02.csv,346
+[quality] T03 OK: the 6 MR1 profiles computed on YARN are identical to the hand-computed reference

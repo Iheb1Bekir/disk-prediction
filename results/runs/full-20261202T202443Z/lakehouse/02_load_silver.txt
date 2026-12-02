@@ -1,0 +1,101 @@
+-- view over MR1 cleaned records (explicit schema, FAILFAST) (0.2s)
+CREATE OR REPLACE TEMPORARY VIEW mr1_cleaned (
+  serial_number STRING, obs_date DATE, model STRING, capacity_bytes BIGINT, failure INT,
+  smart_5_raw BIGINT,
+  smart_9_raw BIGINT,
+  smart_187_raw BIGINT,
+  smart_188_raw BIGINT,
+  smart_194_raw BIGINT,
+  smart_197_raw BIGINT,
+  smart_198_raw BIGINT,
+  missing_attr_count INT, dup_count INT, source_file STRING, source_offset BIGINT)
+USING csv OPTIONS (path 'hdfs://namenode:8020/p01/staging/mr1/full-20261202T202443Z/cleaned', header 'false', mode 'FAILFAST', dateFormat 'yyyy-MM-dd');
+
+-- view over MR1 disk profiles (0.0s)
+CREATE OR REPLACE TEMPORARY VIEW mr1_profiles (
+  serial_number STRING, model STRING, models_seen INT, first_date DATE, last_date DATE, n_obs INT, span_days INT,
+  coverage DOUBLE, gap_days INT, max_gap_days INT, duplicates_dropped INT, failure INT, failure_date DATE,
+  obs_after_failure INT, end_status STRING,
+  smart_5_raw_missing_rate DOUBLE, smart_5_raw_min BIGINT, smart_5_raw_max BIGINT, smart_5_raw_mean DOUBLE,
+  smart_9_raw_missing_rate DOUBLE, smart_9_raw_min BIGINT, smart_9_raw_max BIGINT, smart_9_raw_mean DOUBLE,
+  smart_187_raw_missing_rate DOUBLE, smart_187_raw_min BIGINT, smart_187_raw_max BIGINT, smart_187_raw_mean DOUBLE,
+  smart_188_raw_missing_rate DOUBLE, smart_188_raw_min BIGINT, smart_188_raw_max BIGINT, smart_188_raw_mean DOUBLE,
+  smart_194_raw_missing_rate DOUBLE, smart_194_raw_min BIGINT, smart_194_raw_max BIGINT, smart_194_raw_mean DOUBLE,
+  smart_197_raw_missing_rate DOUBLE, smart_197_raw_min BIGINT, smart_197_raw_max BIGINT, smart_197_raw_mean DOUBLE,
+  smart_198_raw_missing_rate DOUBLE, smart_198_raw_min BIGINT, smart_198_raw_max BIGINT, smart_198_raw_mean DOUBLE)
+USING csv OPTIONS (path 'hdfs://namenode:8020/p01/staging/mr1/full-20261202T202443Z/profiles', header 'false', mode 'FAILFAST', dateFormat 'yyyy-MM-dd');
+
+-- idempotent re-run: remove rows previously loaded for this run id (0.4s)
+DELETE FROM lakehouse.smart.silver_observations WHERE mr1_run_id = 'full-20261202T202443Z';
+
+-- silver batch 1 (obs_date < ${append_date}) (12.9s)
+INSERT INTO lakehouse.smart.silver_observations
+SELECT serial_number, obs_date, model, capacity_bytes, failure, smart_5_raw, smart_9_raw, smart_187_raw, smart_188_raw, smart_194_raw, smart_197_raw, smart_198_raw, missing_attr_count, dup_count, source_file, source_offset,
+       'bb2025q1_full', 'full-20261202T202443Z', 'batch-1', current_timestamp()
+FROM mr1_cleaned WHERE obs_date < DATE '2025-03-01';
+
+-- SELECT snapshot_id FROM lakehouse.smart.silver_observations.snapshots ORDER BY committed_a (0.3s)
+SELECT snapshot_id FROM lakehouse.smart.silver_observations.snapshots ORDER BY committed_at DESC LIMIT 1;
+-- captured snap_batch1 = 2264501616598244424
+
+-- SELECT count(*) FROM lakehouse.smart.silver_observations (0.3s)
+SELECT count(*) FROM lakehouse.smart.silver_observations;
+-- captured rows_after_batch1 = 2454982
+
+-- SELECT count(*) FROM mr1_cleaned WHERE obs_date >= DATE '2025-03-01' (1.3s)
+SELECT count(*) FROM mr1_cleaned WHERE obs_date >= DATE '2025-03-01';
+-- captured batch2_rows = 1286490
+
+-- APPEND silver batch 2 (obs_date >= ${append_date}) (4.2s)
+INSERT INTO lakehouse.smart.silver_observations
+SELECT serial_number, obs_date, model, capacity_bytes, failure, smart_5_raw, smart_9_raw, smart_187_raw, smart_188_raw, smart_194_raw, smart_197_raw, smart_198_raw, missing_attr_count, dup_count, source_file, source_offset,
+       'bb2025q1_full', 'full-20261202T202443Z', 'batch-2-append', current_timestamp()
+FROM mr1_cleaned WHERE obs_date >= DATE '2025-03-01';
+
+-- snapshot history after the append (0.3s)
+SELECT committed_at, snapshot_id, parent_id, operation, summary['added-records'] AS added_records,
+       summary['total-records'] AS total_records, summary['added-data-files'] AS added_files
+FROM lakehouse.smart.silver_observations.snapshots ORDER BY committed_at;
+committed_at               | snapshot_id         | parent_id           | operation | added_records | total_records | added_files
+---------------------------+---------------------+---------------------+-----------+---------------+---------------+------------
+2026-12-02 20:42:01.683000 | 1076477702396170545 | NULL                | delete    | NULL          | 0             | NULL       
+2026-12-02 20:42:14.548000 | 2264501616598244424 | 1076477702396170545 | append    | 2454982       | 2454982       | 2          
+2026-12-02 20:42:20.363000 | 1444615843937703550 | 2264501616598244424 | append    | 1286490       | 3741472       | 1          
+
+-- metadata check: last snapshot is an append of batch 2 on top of the batch-1 snapshot (0.1s)
+SELECT snapshot_id, parent_id, operation, summary['added-records'] AS added_records
+FROM lakehouse.smart.silver_observations.snapshots ORDER BY committed_at DESC LIMIT 1;
+snapshot_id         | parent_id           | operation | added_records
+--------------------+---------------------+-----------+--------------
+1444615843937703550 | 2264501616598244424 | append    | 1286490      
+-- assert OK: row['operation'] == 'append' and int(row['added_records']) == int(v['batch2_rows']) and str(row['parent_id']) == str(v['snap_batch1']) row={'snapshot_id': 1444615843937703550, 'parent_id': 2264501616598244424, 'operation': 'append', 'added_records': '1286490'}
+
+-- time travel: the pre-append snapshot still returns the batch-1 state (0.1s)
+SELECT count(*) AS n FROM lakehouse.smart.silver_observations VERSION AS OF 2264501616598244424;
+n      
+-------
+2454982
+-- assert OK: int(row['n']) == int(v['rows_after_batch1']) row={'n': 2454982}
+
+-- silver rows of this run = MR1 CLEANED_RECORDS counter (0.6s)
+SELECT count(*) AS n_total, sum(CASE WHEN mr1_run_id = 'full-20261202T202443Z' THEN 1 ELSE 0 END) AS n_run
+FROM lakehouse.smart.silver_observations;
+n_total | n_run  
+--------+--------
+3741472 | 3741472
+-- assert OK: int(row['n_run']) == int(v['expected_silver_rows']) row={'n_total': 3741472, 'n_run': 3741472}
+
+-- profiles: idempotent re-run (0.9s)
+DELETE FROM lakehouse.smart.silver_disk_profiles WHERE mr1_run_id = 'full-20261202T202443Z';
+
+-- silver_disk_profiles load (1.5s)
+INSERT INTO lakehouse.smart.silver_disk_profiles
+SELECT *, 'bb2025q1_full', 'full-20261202T202443Z', current_timestamp() FROM mr1_profiles;
+
+-- profiles of this run = MR1 DISKS counter (0.3s)
+SELECT count(*) AS n FROM lakehouse.smart.silver_disk_profiles WHERE mr1_run_id = 'full-20261202T202443Z';
+n    
+-----
+41756
+-- assert OK: int(row['n']) == int(v['expected_disks']) row={'n': 41756}
+

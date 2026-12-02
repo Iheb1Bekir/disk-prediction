@@ -1,0 +1,809 @@
+{
+ "dataset_id": "bb2025q1_dev",
+ "profile": "dev",
+ "created_utc": "2026-12-02T20:48:47+00:00",
+ "source": {
+  "name": "Backblaze Drive Stats - Hard Drive Test Data",
+  "page": "https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data",
+  "url": "https://f001.backblazeb2.com/file/Backblaze-Hard-Drive-Data/data_Q1_2025.zip",
+  "file": "data/source/data_Q1_2025.zip",
+  "size_bytes": 1020483699,
+  "sha256": "7a230565f72fdb3882c05fdcfab361c801e9a545ba18543899fc7618174171ec",
+  "http": {
+   "downloaded": false
+  },
+  "members_total": 90,
+  "zip_crc_verified": true,
+  "reference_figures_from_pdf": "90 daily CSV files, ~1.02 GB compressed, ~10.89 GB decompressed (published by Backblaze)"
+ },
+ "period": {
+  "start": "2025-01-01",
+  "end": "2025-02-11"
+ },
+ "schema_audit": {
+  "files": 90,
+  "rows": 27799986,
+  "distinct_schemas": 1,
+  "schema_signatures": [
+   "932159a20316"
+  ],
+  "columns_first_file": 197,
+  "files_with_bom": 0,
+  "lines_with_quotes": 0,
+  "rows_bad_field_count": 0,
+  "rows_non_utf8_model": 0,
+  "rows_date_not_matching_file": 0,
+  "files_missing_attribute_columns": {},
+  "distinct_models": 76
+ },
+ "selection": {
+  "config_sha256": "d499772f3c12f572956fa7c92a995493b5612c54a07ecd0674d615c4d576f88a",
+  "script_sha256": "ecbb422a82275d1294463361eaad0fc9cf299cdaca5ff077ba2bb4d14a75a569",
+  "attributes": [
+   "smart_5_raw",
+   "smart_9_raw",
+   "smart_187_raw",
+   "smart_188_raw",
+   "smart_194_raw",
+   "smart_197_raw",
+   "smart_198_raw"
+  ],
+  "model_rule": {
+   "description": "Keep models with >= min_drives_first_day drives on the first day and every attribute non-null in >= min_attr_availability of their rows; rank by failures observed in the period (desc) then model name (asc); keep the first max_models.",
+   "min_drives_first_day": 2000,
+   "min_attr_availability": 0.99,
+   "max_models": 3
+  },
+  "selected_models": [
+   "ST8000NM0055",
+   "ST12000NM0008",
+   "ST8000DM002"
+  ],
+  "disk_rule": {
+   "sample_rate": 0.1,
+   "seed": "P01-2025Q1",
+   "method": "keep serial if int(sha256(seed + ':' + serial)[:8]) / 2^64 < rate (rate 1.0 = all disks)"
+  },
+  "model_audit": [
+   {
+    "model": "TOSHIBA MG07ACA14TA",
+    "rows": 3385931,
+    "failures": 133,
+    "drives_first_day": 37703,
+    "drives_last_day": 37570,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "HGST HUH721212ALN604",
+    "rows": 911546,
+    "failures": 124,
+    "drives_first_day": 10192,
+    "drives_last_day": 10072,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST8000NM0055",
+    "rows": 1212798,
+    "failures": 109,
+    "drives_first_day": 13532,
+    "drives_last_day": 13424,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST12000NM0008",
+    "rows": 1714395,
+    "failures": 104,
+    "drives_first_day": 19033,
+    "drives_last_day": 18987,
+    "min_attr_availability": 0.999998,
+    "availability": {
+     "smart_5_raw": 0.999998,
+     "smart_9_raw": 0.999998,
+     "smart_187_raw": 0.999998,
+     "smart_188_raw": 0.999998,
+     "smart_194_raw": 0.999998,
+     "smart_197_raw": 0.999998,
+     "smart_198_raw": 0.999998
+    },
+    "eligible": true
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TA",
+    "rows": 3616128,
+    "failures": 94,
+    "drives_first_day": 40129,
+    "drives_last_day": 40176,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "HGST HUH721212ALE604",
+    "rows": 1197864,
+    "failures": 93,
+    "drives_first_day": 13312,
+    "drives_last_day": 13333,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 0.999995,
+     "smart_9_raw": 0.999995,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 0.999995,
+     "smart_197_raw": 0.999995,
+     "smart_198_raw": 0.999995
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH722222ALE6L4",
+    "rows": 2870372,
+    "failures": 56,
+    "drives_first_day": 30001,
+    "drives_last_day": 34802,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST8000DM002",
+    "rows": 814279,
+    "failures": 51,
+    "drives_first_day": 9077,
+    "drives_last_day": 9027,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST16000NM001G",
+    "rows": 3029485,
+    "failures": 41,
+    "drives_first_day": 33600,
+    "drives_last_day": 33760,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST14000NM001G",
+    "rows": 951836,
+    "failures": 37,
+    "drives_first_day": 10589,
+    "drives_last_day": 10563,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "WDC WUH721816ALE6L4",
+    "rows": 2375575,
+    "failures": 35,
+    "drives_first_day": 26395,
+    "drives_last_day": 26392,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST12000NM001G",
+    "rows": 1186197,
+    "failures": 26,
+    "drives_first_day": 13168,
+    "drives_last_day": 13184,
+    "min_attr_availability": 0.999998,
+    "availability": {
+     "smart_5_raw": 0.999998,
+     "smart_9_raw": 0.999998,
+     "smart_187_raw": 0.999998,
+     "smart_188_raw": 0.999998,
+     "smart_194_raw": 0.999998,
+     "smart_197_raw": 0.999998,
+     "smart_198_raw": 0.999998
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST12000NM0007",
+    "rows": 92483,
+    "failures": 24,
+    "drives_first_day": 1038,
+    "drives_last_day": 1014,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TE",
+    "rows": 531040,
+    "failures": 23,
+    "drives_first_day": 5912,
+    "drives_last_day": 5900,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST14000NM0138",
+    "rows": 117692,
+    "failures": 22,
+    "drives_first_day": 1321,
+    "drives_last_day": 1300,
+    "min_attr_availability": 0.999949,
+    "availability": {
+     "smart_5_raw": 0.999949,
+     "smart_9_raw": 0.999949,
+     "smart_187_raw": 0.999949,
+     "smart_188_raw": 0.999949,
+     "smart_194_raw": 0.999949,
+     "smart_197_raw": 0.999949,
+     "smart_198_raw": 0.999949
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH721414ALE6L4",
+    "rows": 771991,
+    "failures": 21,
+    "drives_first_day": 8546,
+    "drives_last_day": 8592,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TEY",
+    "rows": 464361,
+    "failures": 19,
+    "drives_first_day": 5163,
+    "drives_last_day": 5053,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 0.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST10000NM0086",
+    "rows": 92767,
+    "failures": 12,
+    "drives_first_day": 1034,
+    "drives_last_day": 1023,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG10ACA20TE",
+    "rows": 633439,
+    "failures": 11,
+    "drives_first_day": 5943,
+    "drives_last_day": 10803,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH721816ALE6L0",
+    "rows": 271090,
+    "failures": 11,
+    "drives_first_day": 3016,
+    "drives_last_day": 3005,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST24000NM002H",
+    "rows": 230406,
+    "failures": 7,
+    "drives_first_day": 1200,
+    "drives_last_day": 3600,
+    "min_attr_availability": 0.999996,
+    "availability": {
+     "smart_5_raw": 0.999996,
+     "smart_9_raw": 0.999996,
+     "smart_187_raw": 0.999996,
+     "smart_188_raw": 0.999996,
+     "smart_194_raw": 0.999996,
+     "smart_197_raw": 0.999996,
+     "smart_198_raw": 0.999996
+    },
+    "eligible": false
+   }
+  ]
+ },
+ "totals": {
+  "files": 42,
+  "rows": 176162,
+  "bytes": 72965431,
+  "disks": 4205,
+  "failure_rows": 11,
+  "failed_disks": 11,
+  "failure_row_proportion": 6.244e-05,
+  "failed_disk_proportion": 0.002616
+ },
+ "failed_disks": {
+  "ZA11DNHY": "2025-01-22",
+  "ZA126VZ3": "2025-01-23",
+  "ZA12KYZY": "2025-02-05",
+  "ZA130GZC": "2025-01-17",
+  "ZA17XTRJ": "2025-02-07",
+  "ZA1819XG": "2025-02-07",
+  "ZHZ3QEYZ": "2025-01-14",
+  "ZHZ50GH9": "2025-02-05",
+  "ZHZ62LYY": "2025-02-10",
+  "ZHZ63H4R": "2025-01-14",
+  "ZL004RNF": "2025-01-10"
+ },
+ "files": [
+  {
+   "day": "2025-01-01",
+   "file": "2025-01-01.csv",
+   "member": "data_Q1_2025/2025-01-01.csv",
+   "rows": 4196,
+   "bytes": 1737897,
+   "sha256": "224c810a1493f8e2aca32b8dc9c71a8547ff00516c36192e9d4dbbfa0115c2d4"
+  },
+  {
+   "day": "2025-01-02",
+   "file": "2025-01-02.csv",
+   "member": "data_Q1_2025/2025-01-02.csv",
+   "rows": 4195,
+   "bytes": 1737355,
+   "sha256": "3950212d57fdc0ab1bdef9c2465b825cd70256c968d6335b9855670432cafbba"
+  },
+  {
+   "day": "2025-01-03",
+   "file": "2025-01-03.csv",
+   "member": "data_Q1_2025/2025-01-03.csv",
+   "rows": 4192,
+   "bytes": 1736318,
+   "sha256": "2b6ca12f43b673288eb84d491bc9aac0d37c969d041a7fbd2015507bfcd42c5f"
+  },
+  {
+   "day": "2025-01-04",
+   "file": "2025-01-04.csv",
+   "member": "data_Q1_2025/2025-01-04.csv",
+   "rows": 4190,
+   "bytes": 1735514,
+   "sha256": "afb8fe6b7b748485a03ee85f94f59c12723d4198bc0712c26494b41890c99fbc"
+  },
+  {
+   "day": "2025-01-05",
+   "file": "2025-01-05.csv",
+   "member": "data_Q1_2025/2025-01-05.csv",
+   "rows": 4196,
+   "bytes": 1738104,
+   "sha256": "3b0d030794a296c36d2c271967c7e3d10c6e9f5a756d1223329c8fa025478b0e"
+  },
+  {
+   "day": "2025-01-06",
+   "file": "2025-01-06.csv",
+   "member": "data_Q1_2025/2025-01-06.csv",
+   "rows": 4194,
+   "bytes": 1737158,
+   "sha256": "a155c9bd14dcc9bc62cd9423598ad801060ed68b5ab87d34d0f4cdbe54f8f6e9"
+  },
+  {
+   "day": "2025-01-07",
+   "file": "2025-01-07.csv",
+   "member": "data_Q1_2025/2025-01-07.csv",
+   "rows": 4198,
+   "bytes": 1738731,
+   "sha256": "4803c12004f5efa7f0925136bd82d8caaca1d7518ff30c6e4f25ddf4d42b5e86"
+  },
+  {
+   "day": "2025-01-08",
+   "file": "2025-01-08.csv",
+   "member": "data_Q1_2025/2025-01-08.csv",
+   "rows": 4205,
+   "bytes": 1741615,
+   "sha256": "46acb7b792c480c25139d64994dd48b5d9b4232da0cee761a705bbd2969137c3"
+  },
+  {
+   "day": "2025-01-09",
+   "file": "2025-01-09.csv",
+   "member": "data_Q1_2025/2025-01-09.csv",
+   "rows": 4205,
+   "bytes": 1741630,
+   "sha256": "d45e89b7384a169443494c72709f6f7241b5773a753bd0579721934ceac5e702"
+  },
+  {
+   "day": "2025-01-10",
+   "file": "2025-01-10.csv",
+   "member": "data_Q1_2025/2025-01-10.csv",
+   "rows": 4204,
+   "bytes": 1741393,
+   "sha256": "f5257d6d2acf80eccb6af2024c0124bb0b3f2e84e1facaab279a33cf70e96900"
+  },
+  {
+   "day": "2025-01-11",
+   "file": "2025-01-11.csv",
+   "member": "data_Q1_2025/2025-01-11.csv",
+   "rows": 4196,
+   "bytes": 1737883,
+   "sha256": "92317b997c978ab86655e88dbaafddc321038eb373705f8360750eecce0c7c15"
+  },
+  {
+   "day": "2025-01-12",
+   "file": "2025-01-12.csv",
+   "member": "data_Q1_2025/2025-01-12.csv",
+   "rows": 4183,
+   "bytes": 1732498,
+   "sha256": "9af67fb5211ebf92510a9f2f2a752da07fe3157a7e3063c77fd7475db4ef9e93"
+  },
+  {
+   "day": "2025-01-13",
+   "file": "2025-01-13.csv",
+   "member": "data_Q1_2025/2025-01-13.csv",
+   "rows": 4196,
+   "bytes": 1737935,
+   "sha256": "f12ea932bd343579bc9d301bc9a071ef646a4754bc4d02f4b56efd8d87fef877"
+  },
+  {
+   "day": "2025-01-14",
+   "file": "2025-01-14.csv",
+   "member": "data_Q1_2025/2025-01-14.csv",
+   "rows": 4204,
+   "bytes": 1741336,
+   "sha256": "b65f838d69663ce6551efc71b76649a198834d8efac53dda7eb86622a03ca225"
+  },
+  {
+   "day": "2025-01-15",
+   "file": "2025-01-15.csv",
+   "member": "data_Q1_2025/2025-01-15.csv",
+   "rows": 4190,
+   "bytes": 1735417,
+   "sha256": "db5126e9d62e54a9656bf05a42bfba5397dca5939a5f6d3fdfacb95f97ca736d"
+  },
+  {
+   "day": "2025-01-16",
+   "file": "2025-01-16.csv",
+   "member": "data_Q1_2025/2025-01-16.csv",
+   "rows": 4185,
+   "bytes": 1733354,
+   "sha256": "94f7e0eb85a288198c05e302ce42918d11065796677c952a5ff4c5be56c6dd79"
+  },
+  {
+   "day": "2025-01-17",
+   "file": "2025-01-17.csv",
+   "member": "data_Q1_2025/2025-01-17.csv",
+   "rows": 4194,
+   "bytes": 1737196,
+   "sha256": "71fe1380799506f2ad1c0498e73e756e983b381e148cbcce54e36aa2637cc5f3"
+  },
+  {
+   "day": "2025-01-18",
+   "file": "2025-01-18.csv",
+   "member": "data_Q1_2025/2025-01-18.csv",
+   "rows": 4192,
+   "bytes": 1736247,
+   "sha256": "120c79584f5297db0d9260c9fac0af5cb60ae055b2940383860521de319152ee"
+  },
+  {
+   "day": "2025-01-19",
+   "file": "2025-01-19.csv",
+   "member": "data_Q1_2025/2025-01-19.csv",
+   "rows": 4201,
+   "bytes": 1740098,
+   "sha256": "370ecb0deba81bae105aaaa57196463175191b63839018d9bf4a79eb5cb5c56b"
+  },
+  {
+   "day": "2025-01-20",
+   "file": "2025-01-20.csv",
+   "member": "data_Q1_2025/2025-01-20.csv",
+   "rows": 4199,
+   "bytes": 1739114,
+   "sha256": "4dbd3a6233578c84fa08eb64eb251e20e715e0de079b70c38b1fa9179cbb069f"
+  },
+  {
+   "day": "2025-01-21",
+   "file": "2025-01-21.csv",
+   "member": "data_Q1_2025/2025-01-21.csv",
+   "rows": 4195,
+   "bytes": 1737788,
+   "sha256": "88d0bebd05828e75f103227b9abff34c335d184885be9a319732867b18311c60"
+  },
+  {
+   "day": "2025-01-22",
+   "file": "2025-01-22.csv",
+   "member": "data_Q1_2025/2025-01-22.csv",
+   "rows": 4196,
+   "bytes": 1737926,
+   "sha256": "99e251959e2de7df966b0ff31137385bca3d47e0ba56e6c3b4174de96c402a69"
+  },
+  {
+   "day": "2025-01-23",
+   "file": "2025-01-23.csv",
+   "member": "data_Q1_2025/2025-01-23.csv",
+   "rows": 4190,
+   "bytes": 1735401,
+   "sha256": "ae039a854f4d88d24edeb009a25350a91fef20ca5a873f4c498d5084fd2990de"
+  },
+  {
+   "day": "2025-01-24",
+   "file": "2025-01-24.csv",
+   "member": "data_Q1_2025/2025-01-24.csv",
+   "rows": 4196,
+   "bytes": 1737930,
+   "sha256": "c46b68ca96ab8f7e1c21a0295c71604f8528eb0da7d18778be6206b53cf4f718"
+  },
+  {
+   "day": "2025-01-25",
+   "file": "2025-01-25.csv",
+   "member": "data_Q1_2025/2025-01-25.csv",
+   "rows": 4197,
+   "bytes": 1738329,
+   "sha256": "2915d8b184660e6334b0b9574bb952910ada3220c77bcedd1963a3f44e2240e2"
+  },
+  {
+   "day": "2025-01-26",
+   "file": "2025-01-26.csv",
+   "member": "data_Q1_2025/2025-01-26.csv",
+   "rows": 4197,
+   "bytes": 1738312,
+   "sha256": "8e149b75b1b5ff4ec919ea3fc1dcb3136167c9826659a8cc35c1f47c2557eca1"
+  },
+  {
+   "day": "2025-01-27",
+   "file": "2025-01-27.csv",
+   "member": "data_Q1_2025/2025-01-27.csv",
+   "rows": 4199,
+   "bytes": 1739226,
+   "sha256": "7716a0ce74c5920da2fe91679535c5a88217050f0b2a361842cc8ffd6f379bf3"
+  },
+  {
+   "day": "2025-01-28",
+   "file": "2025-01-28.csv",
+   "member": "data_Q1_2025/2025-01-28.csv",
+   "rows": 4199,
+   "bytes": 1739182,
+   "sha256": "a6e2efb33cbb97283a5177bd66e605401941103643f194b57ac7ab6ef10d574c"
+  },
+  {
+   "day": "2025-01-29",
+   "file": "2025-01-29.csv",
+   "member": "data_Q1_2025/2025-01-29.csv",
+   "rows": 4196,
+   "bytes": 1738046,
+   "sha256": "3336bf97888af203378d2b21c0902e4ccc182179f9c55c3bfa13d8c0ca669795"
+  },
+  {
+   "day": "2025-01-30",
+   "file": "2025-01-30.csv",
+   "member": "data_Q1_2025/2025-01-30.csv",
+   "rows": 4195,
+   "bytes": 1737498,
+   "sha256": "0395ca6a2b701cc044280b3e8e5f5a012edd424e436d0525e1611b8484354353"
+  },
+  {
+   "day": "2025-01-31",
+   "file": "2025-01-31.csv",
+   "member": "data_Q1_2025/2025-01-31.csv",
+   "rows": 4198,
+   "bytes": 1738849,
+   "sha256": "4e69b207f0ccdcfd98ad23a602a2e6b29ca2337883296d3e45d98dac3bf42102"
+  },
+  {
+   "day": "2025-02-01",
+   "file": "2025-02-01.csv",
+   "member": "data_Q1_2025/2025-02-01.csv",
+   "rows": 4198,
+   "bytes": 1738694,
+   "sha256": "dd7ef173df43904b480fd1d92a58a0e628f460fa8b064cc2347ef1d04eef4b75"
+  },
+  {
+   "day": "2025-02-02",
+   "file": "2025-02-02.csv",
+   "member": "data_Q1_2025/2025-02-02.csv",
+   "rows": 4191,
+   "bytes": 1735958,
+   "sha256": "9894567b8790b3dac13a2b4a27d716f7c76b8cb2f88d1708427d55d924bd6d6c"
+  },
+  {
+   "day": "2025-02-03",
+   "file": "2025-02-03.csv",
+   "member": "data_Q1_2025/2025-02-03.csv",
+   "rows": 4199,
+   "bytes": 1739231,
+   "sha256": "8e1a5d2684299add08ebf19f08beb0bc12054039d09ab499d9182201af2dbf42"
+  },
+  {
+   "day": "2025-02-04",
+   "file": "2025-02-04.csv",
+   "member": "data_Q1_2025/2025-02-04.csv",
+   "rows": 4191,
+   "bytes": 1735944,
+   "sha256": "2a0f06bec6dd70f6f414df1efdac92e4a7c6a1f6873bd5e0316e9921dcd8a467"
+  },
+  {
+   "day": "2025-02-05",
+   "file": "2025-02-05.csv",
+   "member": "data_Q1_2025/2025-02-05.csv",
+   "rows": 4196,
+   "bytes": 1737906,
+   "sha256": "fa5015b3ddae0a9227bbdf13000fa58432ae668d8c520b9547115367893caba3"
+  },
+  {
+   "day": "2025-02-06",
+   "file": "2025-02-06.csv",
+   "member": "data_Q1_2025/2025-02-06.csv",
+   "rows": 4191,
+   "bytes": 1735977,
+   "sha256": "b81db702a098399ce695179c1fc45a65c24d6887d2468a3486aa27fb0b975639"
+  },
+  {
+   "day": "2025-02-07",
+   "file": "2025-02-07.csv",
+   "member": "data_Q1_2025/2025-02-07.csv",
+   "rows": 4192,
+   "bytes": 1736298,
+   "sha256": "aeb777675e195b095c2b1c873f6c397a4d56199b4aa38ebb10e0c142d8883ca4"
+  },
+  {
+   "day": "2025-02-08",
+   "file": "2025-02-08.csv",
+   "member": "data_Q1_2025/2025-02-08.csv",
+   "rows": 4180,
+   "bytes": 1731392,
+   "sha256": "2852e61679d7d6ad264df4f55c2a51a783fc4953deae8887de3f910dd1a2b2f6"
+  },
+  {
+   "day": "2025-02-09",
+   "file": "2025-02-09.csv",
+   "member": "data_Q1_2025/2025-02-09.csv",
+   "rows": 4178,
+   "bytes": 1730586,
+   "sha256": "a9788a40b5d61faae8c8f87ceeb095aec4b43bebc67f910c60125de50aed3515"
+  },
+  {
+   "day": "2025-02-10",
+   "file": "2025-02-10.csv",
+   "member": "data_Q1_2025/2025-02-10.csv",
+   "rows": 4188,
+   "bytes": 1734770,
+   "sha256": "28478f68bbded6ee4af1a825becdb1c9331b99d5eddbae23717b94143450146f"
+  },
+  {
+   "day": "2025-02-11",
+   "file": "2025-02-11.csv",
+   "member": "data_Q1_2025/2025-02-11.csv",
+   "rows": 4185,
+   "bytes": 1733395,
+   "sha256": "cd402836f59c8827e5ae42f2b8695f4ebdae711ed81ac181c5da469cedd800b9"
+  }
+ ]
+}

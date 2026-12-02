@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- P01: single Hadoop configuration mounted in every container (pseudo-distributed, replication 1) -->
+<configuration>
+  <property><name>fs.defaultFS</name><value>hdfs://namenode:8020</value></property>
+  <property><name>hadoop.http.staticuser.user</name><value>p01</value></property>
+</configuration>

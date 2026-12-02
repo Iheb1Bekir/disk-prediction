@@ -1,0 +1,103 @@
+# P01 — pseudo-distributed Hadoop 3.3.6 (HDFS + YARN) + one-shot build/pipeline containers.
+#   cluster only:      docker compose up -d
+#   full pipeline:     docker compose run --rm --build pipeline          (PROFILE=dev|full, RUN_ID=... optional)
+#   stop / wipe:       docker compose down   |   docker compose down -v (also deletes HDFS volumes)
+name: p01
+
+x-hadoop: &hadoop
+  image: apache/hadoop:${HADOOP_VERSION:-3.3.6}
+  user: root                # owns the named volumes; HDFS superuser = root, pipeline user = p01
+  restart: unless-stopped
+
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: /hadoop/dfs/name      # formatted on first start only
+    ports: ["9870:9870"]
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - hdfs-name:/hadoop/dfs
+
+  datanode:
+    <<: *hadoop
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - hdfs-data:/hadoop/dfs
+
+  resourcemanager:
+    <<: *hadoop
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports: ["8088:8088"]
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+
+  nodemanager:
+    <<: *hadoop
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    depends_on: [resourcemanager]
+    ports: ["8042:8042"]
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+
+  # compiles the two MapReduce JARs and runs the JUnit tests (fails the pipeline if a test fails)
+  builder:
+    image: maven:3.9.9-eclipse-temurin-11
+    profiles: ["pipeline"]
+    working_dir: /src
+    command: ["mvn", "-B", "-ntp", "package"]
+    volumes:
+      - ./mapreduce:/src
+      - m2:/root/.m2
+
+  # orchestrates dataset -> HDFS -> MR1 -> MR2 -> Iceberg -> ML (see scripts/pipeline.sh)
+  pipeline:
+    build: ./docker/workbench
+    image: p01-workbench:1.0
+    profiles: ["pipeline"]
+    user: root
+    hostname: workbench
+    depends_on:
+      namenode: {condition: service_started}
+      datanode: {condition: service_started}
+      resourcemanager: {condition: service_started}
+      nodemanager: {condition: service_started}
+      builder: {condition: service_completed_successfully}
+    environment:
+      HADOOP_USER_NAME: p01
+      PROFILE: ${PROFILE:-full}
+      RUN_ID: ${RUN_ID:-}
+    working_dir: /workspace
+    entrypoint: ["bash", "/workspace/scripts/pipeline.sh"]
+    command: ["all"]
+    volumes:
+      - ./:/workspace
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./conf/spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+
+volumes:
+  hdfs-name:
+  hdfs-data:
+  m2:

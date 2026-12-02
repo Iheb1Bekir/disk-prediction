@@ -1,0 +1,337 @@
+{
+ "run_id": "full-20261202T202443Z",
+ "dataset_id": "bb2025q1_full",
+ "stage_seconds": {
+  "1/8 Environment, versions and Hadoop/YARN availability": 7,
+  "2/8 Dataset download, integrity, schema audit and deterministic selection": 612,
+  "3/8 HDFS zones and immutable raw load": 172,
+  "4/8 MR1 - SMART profiling and validation (Java MapReduce on YARN)": 146,
+  "5/8 MR2 - temporal features and 7-day failure labels (Java MapReduce on YARN)": 93,
+  "6/8 Iceberg lakehouse - silver/gold tables via Spark SQL (integration only)": 70,
+  "7/8 Machine learning - baseline + RandomForest, chronological split with 7-day purge": 101,
+  "8/8 Risk ranking with the reloaded model + evidence summary": 3
+ },
+ "dataset": {
+  "period": {
+   "start": "2025-01-01",
+   "end": "2025-03-31"
+  },
+  "selected_models": [
+   "ST8000NM0055",
+   "ST12000NM0008",
+   "ST8000DM002"
+  ],
+  "disk_rule": {
+   "sample_rate": 1.0,
+   "seed": "P01-2025Q1",
+   "method": "keep serial if int(sha256(seed + ':' + serial)[:8]) / 2^64 < rate (rate 1.0 = all disks)"
+  },
+  "files": 90,
+  "rows": 3741472,
+  "bytes": 1547105532,
+  "disks": 41756,
+  "failure_rows": 264,
+  "failed_disks": 264,
+  "failure_row_proportion": 7.056e-05,
+  "failed_disk_proportion": 0.006322
+ },
+ "mr1": {
+  "meta": {
+   "job": "MR1",
+   "job_id": "job_1796242945452_0001",
+   "run_id": "full-20261202T202443Z",
+   "dataset_id": "bb2025q1_full",
+   "input": "/p01/raw/bb2025q1_full",
+   "output": "/p01/staging/mr1/full-20261202T202443Z",
+   "attributes": "smart_5_raw,smart_9_raw,smart_187_raw,smart_188_raw,smart_194_raw,smart_197_raw,smart_198_raw",
+   "models": "ST8000NM0055,ST12000NM0008,ST8000DM002",
+   "period": "2025-01-01..2025-03-31",
+   "reducers": "4",
+   "elapsed_ms": "123925"
+  },
+  "elapsed_s": 123.9,
+  "app": {
+   "INPUT_LINES": 3741562,
+   "HEADER_LINES": 90,
+   "VALID_RECORDS": 3741472,
+   "REJECTED_RECORDS": 0,
+   "FILTERED_OUT_OF_SCOPE_MODEL": 0,
+   "CAPACITY_UNKNOWN": 0,
+   "CLEANED_RECORDS": 3741472,
+   "DUPLICATE_GROUPS": 0,
+   "DUPLICATE_RECORDS_DROPPED": 0,
+   "DUPLICATE_CONFLICTS": 0,
+   "DISKS": 41756,
+   "DISKS_FAILED": 264,
+   "DISKS_DISAPPEARED": 54,
+   "DISKS_ACTIVE_AT_END": 41438,
+   "DISKS_MODEL_CHANGE": 0,
+   "ORDER_VIOLATIONS": 0
+  },
+  "framework": {
+   "Launched map tasks": 90,
+   "Launched reduce tasks": 4,
+   "Rack-local map tasks": 90,
+   "Total time spent by all map tasks (ms)": 375701,
+   "Total time spent by all reduce tasks (ms)": 83682,
+   "Map input records": 3741562,
+   "Map output records": 3741472,
+   "Map output bytes": 295425584,
+   "Map output materialized bytes": 302910688,
+   "Reduce input groups": 41756,
+   "Reduce shuffle bytes": 302910688,
+   "Reduce input records": 3741472,
+   "Spilled Records": 7482944,
+   "GC time elapsed (ms)": 24562,
+   "CPU time spent (ms)": 390780,
+   "HDFS: Number of bytes read": 1547853792,
+   "HDFS: Number of bytes written": 370826220,
+   "Bytes Read": 1547105532
+  },
+  "groups": {
+   "MR1 missing values in valid records": {
+    "smart_187_raw": 3,
+    "smart_188_raw": 3,
+    "smart_194_raw": 3,
+    "smart_197_raw": 3,
+    "smart_198_raw": 3,
+    "smart_5_raw": 3,
+    "smart_9_raw": 3
+   },
+   "MR1 records per reducer": {
+    "reducer-000": 933182,
+    "reducer-001": 926675,
+    "reducer-002": 940451,
+    "reducer-003": 941164
+   }
+  }
+ },
+ "mr2": {
+  "meta": {
+   "job": "MR2",
+   "job_id": "job_1796242945452_0002",
+   "run_id": "full-20261202T202443Z",
+   "dataset_id": "bb2025q1_full",
+   "input": "/p01/staging/mr1/full-20261202T202443Z/cleaned",
+   "output": "/p01/staging/mr2/full-20261202T202443Z",
+   "attributes": "smart_5_raw,smart_9_raw,smart_187_raw,smart_188_raw,smart_194_raw,smart_197_raw,smart_198_raw",
+   "period_end": "2025-03-31",
+   "horizon_days": "7",
+   "reducers": "4",
+   "elapsed_ms": "73624"
+  },
+  "elapsed_s": 73.6,
+  "app": {
+   "INPUT_RECORDS": 3741472,
+   "BAD_INPUT_LINES": 0,
+   "FEATURE_ROWS": 3741208,
+   "LABELED_ROWS": 3450914,
+   "DISKS": 41756,
+   "DISKS_FAILED": 264,
+   "DISKS_DISAPPEARED": 54,
+   "DISKS_ACTIVE_AT_END": 41438,
+   "DUPLICATE_DATES": 0,
+   "ORDER_VIOLATIONS": 0
+  },
+  "framework": {
+   "Launched map tasks": 4,
+   "Launched reduce tasks": 4,
+   "Rack-local map tasks": 4,
+   "Total time spent by all map tasks (ms)": 60191,
+   "Total time spent by all reduce tasks (ms)": 63804,
+   "Map input records": 3741472,
+   "Map output records": 3741472,
+   "Map output bytes": 295425584,
+   "Map output materialized bytes": 302908624,
+   "Reduce input groups": 41756,
+   "Reduce shuffle bytes": 302908624,
+   "Reduce input records": 3741472,
+   "Spilled Records": 11224416,
+   "GC time elapsed (ms)": 5253,
+   "CPU time spent (ms)": 118030,
+   "HDFS: Number of bytes read": 361352115,
+   "HDFS: Number of bytes written": 585546570,
+   "Bytes Read": 361351539
+  },
+  "groups": {
+   "MR2 label status": {
+    "CENSORED_END_OF_PERIOD": 290294,
+    "EXCLUDED_FAILURE_DAY": 264,
+    "NEGATIVE": 3449345,
+    "POSITIVE": 1569
+   }
+  }
+ },
+ "labels": {
+  "run_id": "full-20261202T202443Z",
+  "horizon_days": 7,
+  "label_status": {
+   "POSITIVE": 1569,
+   "NEGATIVE": 3449345,
+   "CENSORED_END_OF_PERIOD": 290294,
+   "CENSORED_NO_FOLLOW_UP": 0,
+   "EXCLUDED_FAILURE_DAY": 264,
+   "EXCLUDED_AFTER_FAILURE": 0
+  },
+  "feature_rows": 3741208,
+  "labeled_rows": 3450914,
+  "positive_rate_labeled": 0.000455,
+  "disks": 41756,
+  "disks_failed": 264,
+  "disks_disappeared_without_failure": 54,
+  "disks_active_at_end": 41438
+ },
+ "lakehouse": {
+  "run_id": "full-20261202T202443Z",
+  "dataset_id": "bb2025q1_full",
+  "mr1_dir": "hdfs://namenode:8020/p01/staging/mr1/full-20261202T202443Z",
+  "mr2_dir": "hdfs://namenode:8020/p01/staging/mr2/full-20261202T202443Z",
+  "append_date": "2025-03-01",
+  "expected_silver_rows": "3741472",
+  "expected_gold_rows": "3741208",
+  "expected_disks": "41756",
+  "export_dir": "file:///workspace/data/ml/full-20261202T202443Z/gold_export",
+  "snap_batch1": 2264501616598244424,
+  "rows_after_batch1": 2454982,
+  "batch2_rows": 1286490,
+  "gold_snapshot": 5705095615438639037,
+  "exported_rows": 3741208
+ },
+ "ml": {
+  "split": {
+   "train": [
+    "2025-01-01",
+    "2025-02-10"
+   ],
+   "validation": [
+    "2025-02-18",
+    "2025-03-03"
+   ],
+   "test": [
+    "2025-03-11",
+    "2025-03-24"
+   ]
+  },
+  "rows": {
+   "train": 1706938,
+   "validation": 581427,
+   "test": 580956
+  },
+  "threshold": 0.7730081088693601,
+  "random_forest": {
+   "validation": {
+    "n": 581427,
+    "positives": 359,
+    "prevalence": 0.0006174463862187343,
+    "threshold": 0.7730081088693601,
+    "precision": 0.18695652173913044,
+    "recall": 0.2395543175487465,
+    "f1": 0.21001221001221004,
+    "false_alarm_rate": 0.0006436423964148774,
+    "pr_auc": 0.07779651807798,
+    "roc_auc": 0.8725554954010052,
+    "precision_at_100": 0.14,
+    "confusion_matrix": {
+     "tn": 580694,
+     "fp": 374,
+     "fn": 273,
+     "tp": 86
+    }
+   },
+   "test": {
+    "n": 580956,
+    "positives": 303,
+    "prevalence": 0.0005215541280234648,
+    "threshold": 0.7730081088693601,
+    "precision": 0.1517412935323383,
+    "recall": 0.20132013201320131,
+    "f1": 0.1730496453900709,
+    "false_alarm_rate": 0.0005872698496348077,
+    "pr_auc": 0.10764856023634996,
+    "roc_auc": 0.9033784735325214,
+    "precision_at_100": 0.3,
+    "confusion_matrix": {
+     "tn": 580312,
+     "fp": 341,
+     "fn": 242,
+     "tp": 61
+    }
+   },
+   "test_bootstrap_by_disk": {
+    "resamples": 200,
+    "pr_auc_p2_5": 0.049114470874196285,
+    "pr_auc_p97_5": 0.19229980815726921
+   }
+  },
+  "baseline_majority": {
+   "validation": {
+    "n": 581427,
+    "positives": 359,
+    "prevalence": 0.0006174463862187343,
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_alarm_rate": 0.0,
+    "pr_auc": 0.0006174463862187343,
+    "roc_auc": 0.5,
+    "precision_at_100": 0.0,
+    "confusion_matrix": {
+     "tn": 581068,
+     "fp": 0,
+     "fn": 359,
+     "tp": 0
+    }
+   },
+   "test": {
+    "n": 580956,
+    "positives": 303,
+    "prevalence": 0.0005215541280234648,
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_alarm_rate": 0.0,
+    "pr_auc": 0.0005215541280234648,
+    "roc_auc": 0.5,
+    "precision_at_100": 0.0,
+    "confusion_matrix": {
+     "tn": 580653,
+     "fp": 0,
+     "fn": 303,
+     "tp": 0
+    }
+   }
+  },
+  "disk_disjoint": {
+   "train_disks_share": 0.7,
+   "test": {
+    "n": 175416,
+    "positives": 91,
+    "prevalence": 0.000518766817166051,
+    "threshold": 0.7730081088693601,
+    "precision": 0.06451612903225806,
+    "recall": 0.10989010989010989,
+    "f1": 0.08130081300813008,
+    "false_alarm_rate": 0.0008270355054898047,
+    "pr_auc": 0.08040350902190999,
+    "roc_auc": 0.8942146688332344,
+    "precision_at_100": 0.09,
+    "confusion_matrix": {
+     "tn": 175180,
+     "fp": 145,
+     "fn": 81,
+     "tp": 10
+    }
+   }
+  },
+  "notes": [
+   "Rows of one failing disk are dependent (up to 7 positive days per failure): row-level metrics overstate the number of independent events.",
+   "Training negatives were under-sampled: scores rank risk but are not calibrated probabilities."
+  ]
+ },
+ "ranking_files": [
+  "risk_ranking_top25_2025-03-31.csv"
+ ],
+ "missing_evidence": []
+}

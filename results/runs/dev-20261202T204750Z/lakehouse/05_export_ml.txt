@@ -1,0 +1,13 @@
+-- SELECT snapshot_id FROM lakehouse.smart.gold_features.snapshots ORDER BY committed_at DESC (0.1s)
+SELECT snapshot_id FROM lakehouse.smart.gold_features.snapshots ORDER BY committed_at DESC LIMIT 1;
+-- captured gold_snapshot = 6200753203973377924
+
+-- export gold rows of this run at the pinned snapshot to Parquet (2.6s)
+INSERT OVERWRITE DIRECTORY 'file:///workspace/data/ml/dev-20261202T204750Z/gold_export' USING parquet
+SELECT * FROM lakehouse.smart.gold_features VERSION AS OF 6200753203973377924 WHERE mr2_run_id = 'dev-20261202T204750Z';
+
+-- exported rows = gold rows of this run (0.6s)
+SELECT count(*) AS n FROM parquet.`file:///workspace/data/ml/dev-20261202T204750Z/gold_export`;
+-- captured exported_rows = 176151
+-- assert OK: int(row['n']) == int(v['expected_gold_rows']) row={'n': 176151}
+

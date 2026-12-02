@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "job": "MR2",
+    "job_id": "job_1796242945452_0004",
+    "run_id": "dev-20261202T204750Z",
+    "dataset_id": "bb2025q1_dev",
+    "input": "/p01/staging/mr1/dev-20261202T204750Z/cleaned",
+    "output": "/p01/staging/mr2/dev-20261202T204750Z",
+    "attributes": "smart_5_raw,smart_9_raw,smart_187_raw,smart_188_raw,smart_194_raw,smart_197_raw,smart_198_raw",
+    "period_end": "2025-02-11",
+    "horizon_days": "7",
+    "reducers": "4",
+    "elapsed_ms": "24083"
+  },
+  "counters": {
+    "File System Counters": {"FILE: Number of bytes read": 14242493, "FILE: Number of bytes written": 30726918, "FILE: Number of read operations": 0, "FILE: Number of large read operations": 0, "FILE: Number of write operations": 0, "HDFS: Number of bytes read": 16839065, "HDFS: Number of bytes written": 27771682, "HDFS: Number of read operations": 52, "HDFS: Number of large read operations": 0, "HDFS: Number of write operations": 18, "HDFS: Number of bytes read erasure-coded": 0},
+    "Job Counters ": {"Launched map tasks": 4, "Launched reduce tasks": 4, "Rack-local map tasks": 4, "Total time spent by all maps in occupied slots (ms)": 17052, "Total time spent by all reduces in occupied slots (ms)": 47024, "Total time spent by all map tasks (ms)": 8526, "Total time spent by all reduce tasks (ms)": 11756, "Total vcore-milliseconds taken by all map tasks": 8526, "Total vcore-milliseconds taken by all reduce tasks": 11756, "Total megabyte-milliseconds taken by all map tasks": 4365312, "Total megabyte-milliseconds taken by all reduce tasks": 12038144},
+    "Map-Reduce Framework": {"Map input records": 176162, "Map output records": 176162, "Map output bytes": 13890145, "Map output materialized bytes": 14242565, "Input split bytes": 572, "Combine input records": 0, "Combine output records": 0, "Reduce input groups": 4205, "Reduce shuffle bytes": 14242565, "Reduce input records": 176162, "Reduce output records": 0, "Spilled Records": 352324, "Shuffled Maps ": 16, "Failed Shuffles": 0, "Merged Map outputs": 16, "GC time elapsed (ms)": 610, "CPU time spent (ms)": 33260, "Physical memory (bytes) snapshot": 3202494464, "Virtual memory (bytes) snapshot": 19928899584, "Total committed heap usage (bytes)": 2512388096, "Peak Map Physical memory (bytes)": 506818560, "Peak Map Virtual memory (bytes)": 2264129536, "Peak Reduce Physical memory (bytes)": 402350080, "Peak Reduce Virtual memory (bytes)": 2727018496},
+    "MR2 label status": {"CENSORED_END_OF_PERIOD": 29305, "CENSORED_NO_FOLLOW_UP": 31, "EXCLUDED_FAILURE_DAY": 11, "NEGATIVE": 146752, "POSITIVE": 63},
+    "Shuffle Errors": {"BAD_ID": 0, "CONNECTION": 0, "IO_ERROR": 0, "WRONG_LENGTH": 0, "WRONG_MAP": 0, "WRONG_REDUCE": 0},
+    "File Input Format Counters ": {"Bytes Read": 16838493},
+    "File Output Format Counters ": {"Bytes Written": 0},
+    "tn.isima.p01.mr2.Mr2Counter": {"DISKS": 4205, "DISKS_ACTIVE_AT_END": 4185, "DISKS_DISAPPEARED": 9, "DISKS_FAILED": 11, "FEATURE_ROWS": 176151, "INPUT_RECORDS": 176162, "LABELED_ROWS": 146815}
+  }
+}

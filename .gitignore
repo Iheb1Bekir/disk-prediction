@@ -1,0 +1,9 @@
+# Raw data, generated datasets, models and run logs are never committed:
+# config/selection.json + scripts/prepare_dataset.py + the manifests in results/dataset rebuild them.
+data/
+logs/
+artifacts/
+mapreduce/target/
+__pycache__/
+*.pyc
+.env

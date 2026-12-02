@@ -1,0 +1,16 @@
+{
+ "run_id": "dev-20261202T204750Z",
+ "dataset_id": "bb2025q1_dev",
+ "mr1_dir": "hdfs://namenode:8020/p01/staging/mr1/dev-20261202T204750Z",
+ "mr2_dir": "hdfs://namenode:8020/p01/staging/mr2/dev-20261202T204750Z",
+ "append_date": "2025-02-01",
+ "expected_silver_rows": "176162",
+ "expected_gold_rows": "176151",
+ "expected_disks": "4205",
+ "export_dir": "file:///workspace/data/ml/dev-20261202T204750Z/gold_export",
+ "snap_batch1": 921351437035815901,
+ "rows_after_batch1": 3871545,
+ "batch2_rows": 46089,
+ "gold_snapshot": 6200753203973377924,
+ "exported_rows": 176151
+}

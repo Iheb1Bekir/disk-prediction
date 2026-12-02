@@ -1,0 +1,23 @@
+{
+  "source": {
+    "name": "Backblaze Drive Stats - Hard Drive Test Data",
+    "page": "https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data",
+    "quarter": "2025Q1",
+    "url": "https://f001.backblazeb2.com/file/Backblaze-Hard-Drive-Data/data_Q1_2025.zip",
+    "file": "data/source/data_Q1_2025.zip",
+    "expected_size_bytes": 1020483699
+  },
+  "period": {"start": "2025-01-01", "end": "2025-03-31"},
+  "required_columns": ["date", "serial_number", "model", "capacity_bytes", "failure"],
+  "attributes": ["smart_5_raw", "smart_9_raw", "smart_187_raw", "smart_188_raw", "smart_194_raw", "smart_197_raw", "smart_198_raw"],
+  "model_rule": {
+    "description": "Keep models with >= min_drives_first_day drives on the first day and every attribute non-null in >= min_attr_availability of their rows; rank by failures observed in the period (desc) then model name (asc); keep the first max_models.",
+    "min_drives_first_day": 2000,
+    "min_attr_availability": 0.99,
+    "max_models": 3
+  },
+  "profiles": {
+    "dev":  {"period_end": "2025-02-11", "disk_sample_rate": 0.10, "seed": "P01-2025Q1"},
+    "full": {"period_end": "2025-03-31", "disk_sample_rate": 1.0,  "seed": "P01-2025Q1"}
+  }
+}

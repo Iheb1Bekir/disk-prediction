@@ -1,0 +1,1446 @@
+{
+ "dataset_id": "bb2025q1_full",
+ "profile": "full",
+ "created_utc": "2026-12-02T19:43:19+00:00",
+ "source": {
+  "name": "Backblaze Drive Stats - Hard Drive Test Data",
+  "page": "https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data",
+  "url": "https://f001.backblazeb2.com/file/Backblaze-Hard-Drive-Data/data_Q1_2025.zip",
+  "file": "data/source/data_Q1_2025.zip",
+  "size_bytes": 1020483699,
+  "sha256": "7a230565f72fdb3882c05fdcfab361c801e9a545ba18543899fc7618174171ec",
+  "http": {
+   "downloaded": false
+  },
+  "members_total": 90,
+  "zip_crc_verified": true,
+  "reference_figures_from_pdf": "90 daily CSV files, ~1.02 GB compressed, ~10.89 GB decompressed (published by Backblaze)"
+ },
+ "period": {
+  "start": "2025-01-01",
+  "end": "2025-03-31"
+ },
+ "schema_audit": {
+  "files": 90,
+  "rows": 27799986,
+  "distinct_schemas": 1,
+  "schema_signatures": [
+   "932159a20316"
+  ],
+  "columns_first_file": 197,
+  "files_with_bom": 0,
+  "lines_with_quotes": 0,
+  "rows_bad_field_count": 0,
+  "rows_non_utf8_model": 0,
+  "rows_date_not_matching_file": 0,
+  "files_missing_attribute_columns": {},
+  "distinct_models": 76
+ },
+ "selection": {
+  "config_sha256": "d499772f3c12f572956fa7c92a995493b5612c54a07ecd0674d615c4d576f88a",
+  "script_sha256": "ecbb422a82275d1294463361eaad0fc9cf299cdaca5ff077ba2bb4d14a75a569",
+  "attributes": [
+   "smart_5_raw",
+   "smart_9_raw",
+   "smart_187_raw",
+   "smart_188_raw",
+   "smart_194_raw",
+   "smart_197_raw",
+   "smart_198_raw"
+  ],
+  "model_rule": {
+   "description": "Keep models with >= min_drives_first_day drives on the first day and every attribute non-null in >= min_attr_availability of their rows; rank by failures observed in the period (desc) then model name (asc); keep the first max_models.",
+   "min_drives_first_day": 2000,
+   "min_attr_availability": 0.99,
+   "max_models": 3
+  },
+  "selected_models": [
+   "ST8000NM0055",
+   "ST12000NM0008",
+   "ST8000DM002"
+  ],
+  "disk_rule": {
+   "sample_rate": 1.0,
+   "seed": "P01-2025Q1",
+   "method": "keep serial if int(sha256(seed + ':' + serial)[:8]) / 2^64 < rate (rate 1.0 = all disks)"
+  },
+  "model_audit": [
+   {
+    "model": "TOSHIBA MG07ACA14TA",
+    "rows": 3385931,
+    "failures": 133,
+    "drives_first_day": 37703,
+    "drives_last_day": 37570,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "HGST HUH721212ALN604",
+    "rows": 911546,
+    "failures": 124,
+    "drives_first_day": 10192,
+    "drives_last_day": 10072,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST8000NM0055",
+    "rows": 1212798,
+    "failures": 109,
+    "drives_first_day": 13532,
+    "drives_last_day": 13424,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST12000NM0008",
+    "rows": 1714395,
+    "failures": 104,
+    "drives_first_day": 19033,
+    "drives_last_day": 18987,
+    "min_attr_availability": 0.999998,
+    "availability": {
+     "smart_5_raw": 0.999998,
+     "smart_9_raw": 0.999998,
+     "smart_187_raw": 0.999998,
+     "smart_188_raw": 0.999998,
+     "smart_194_raw": 0.999998,
+     "smart_197_raw": 0.999998,
+     "smart_198_raw": 0.999998
+    },
+    "eligible": true
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TA",
+    "rows": 3616128,
+    "failures": 94,
+    "drives_first_day": 40129,
+    "drives_last_day": 40176,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "HGST HUH721212ALE604",
+    "rows": 1197864,
+    "failures": 93,
+    "drives_first_day": 13312,
+    "drives_last_day": 13333,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 0.999995,
+     "smart_9_raw": 0.999995,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 0.999995,
+     "smart_197_raw": 0.999995,
+     "smart_198_raw": 0.999995
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH722222ALE6L4",
+    "rows": 2870372,
+    "failures": 56,
+    "drives_first_day": 30001,
+    "drives_last_day": 34802,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST8000DM002",
+    "rows": 814279,
+    "failures": 51,
+    "drives_first_day": 9077,
+    "drives_last_day": 9027,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST16000NM001G",
+    "rows": 3029485,
+    "failures": 41,
+    "drives_first_day": 33600,
+    "drives_last_day": 33760,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST14000NM001G",
+    "rows": 951836,
+    "failures": 37,
+    "drives_first_day": 10589,
+    "drives_last_day": 10563,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": true
+   },
+   {
+    "model": "WDC WUH721816ALE6L4",
+    "rows": 2375575,
+    "failures": 35,
+    "drives_first_day": 26395,
+    "drives_last_day": 26392,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST12000NM001G",
+    "rows": 1186197,
+    "failures": 26,
+    "drives_first_day": 13168,
+    "drives_last_day": 13184,
+    "min_attr_availability": 0.999998,
+    "availability": {
+     "smart_5_raw": 0.999998,
+     "smart_9_raw": 0.999998,
+     "smart_187_raw": 0.999998,
+     "smart_188_raw": 0.999998,
+     "smart_194_raw": 0.999998,
+     "smart_197_raw": 0.999998,
+     "smart_198_raw": 0.999998
+    },
+    "eligible": true
+   },
+   {
+    "model": "ST12000NM0007",
+    "rows": 92483,
+    "failures": 24,
+    "drives_first_day": 1038,
+    "drives_last_day": 1014,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TE",
+    "rows": 531040,
+    "failures": 23,
+    "drives_first_day": 5912,
+    "drives_last_day": 5900,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST14000NM0138",
+    "rows": 117692,
+    "failures": 22,
+    "drives_first_day": 1321,
+    "drives_last_day": 1300,
+    "min_attr_availability": 0.999949,
+    "availability": {
+     "smart_5_raw": 0.999949,
+     "smart_9_raw": 0.999949,
+     "smart_187_raw": 0.999949,
+     "smart_188_raw": 0.999949,
+     "smart_194_raw": 0.999949,
+     "smart_197_raw": 0.999949,
+     "smart_198_raw": 0.999949
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH721414ALE6L4",
+    "rows": 771991,
+    "failures": 21,
+    "drives_first_day": 8546,
+    "drives_last_day": 8592,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG08ACA16TEY",
+    "rows": 464361,
+    "failures": 19,
+    "drives_first_day": 5163,
+    "drives_last_day": 5053,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 0.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST10000NM0086",
+    "rows": 92767,
+    "failures": 12,
+    "drives_first_day": 1034,
+    "drives_last_day": 1023,
+    "min_attr_availability": 1.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 1.0,
+     "smart_188_raw": 1.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "TOSHIBA MG10ACA20TE",
+    "rows": 633439,
+    "failures": 11,
+    "drives_first_day": 5943,
+    "drives_last_day": 10803,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "WDC WUH721816ALE6L0",
+    "rows": 271090,
+    "failures": 11,
+    "drives_first_day": 3016,
+    "drives_last_day": 3005,
+    "min_attr_availability": 0.0,
+    "availability": {
+     "smart_5_raw": 1.0,
+     "smart_9_raw": 1.0,
+     "smart_187_raw": 0.0,
+     "smart_188_raw": 0.0,
+     "smart_194_raw": 1.0,
+     "smart_197_raw": 1.0,
+     "smart_198_raw": 1.0
+    },
+    "eligible": false
+   },
+   {
+    "model": "ST24000NM002H",
+    "rows": 230406,
+    "failures": 7,
+    "drives_first_day": 1200,
+    "drives_last_day": 3600,
+    "min_attr_availability": 0.999996,
+    "availability": {
+     "smart_5_raw": 0.999996,
+     "smart_9_raw": 0.999996,
+     "smart_187_raw": 0.999996,
+     "smart_188_raw": 0.999996,
+     "smart_194_raw": 0.999996,
+     "smart_197_raw": 0.999996,
+     "smart_198_raw": 0.999996
+    },
+    "eligible": false
+   }
+  ]
+ },
+ "totals": {
+  "files": 90,
+  "rows": 3741472,
+  "bytes": 1547105532,
+  "disks": 41756,
+  "failure_rows": 264,
+  "failed_disks": 264,
+  "failure_row_proportion": 7.056e-05,
+  "failed_disk_proportion": 0.006322
+ },
+ "failed_disks": {
+  "ZA10G8N3": "2025-01-14",
+  "ZA10MCX5": "2025-02-25",
+  "ZA10NF43": "2025-03-28",
+  "ZA11DNHY": "2025-01-22",
+  "ZA11KG18": "2025-02-17",
+  "ZA11NB16": "2025-03-05",
+  "ZA11RBK1": "2025-03-07",
+  "ZA11RGDR": "2025-02-28",
+  "ZA11RX3G": "2025-02-07",
+  "ZA11VGWK": "2025-01-01",
+  "ZA11X9ZR": "2025-02-13",
+  "ZA126VZ3": "2025-01-23",
+  "ZA127XXT": "2025-01-16",
+  "ZA127Y4C": "2025-02-06",
+  "ZA1293PD": "2025-03-01",
+  "ZA12B4DF": "2025-03-07",
+  "ZA12EX14": "2025-02-18",
+  "ZA12F9FG": "2025-01-20",
+  "ZA12FDAY": "2025-03-26",
+  "ZA12FDRN": "2025-02-03",
+  "ZA12FK7J": "2025-01-02",
+  "ZA12JTF3": "2025-03-27",
+  "ZA12KYZY": "2025-02-05",
+  "ZA12KZ3P": "2025-02-21",
+  "ZA12PTXK": "2025-03-14",
+  "ZA12QCGH": "2025-01-20",
+  "ZA12RAVH": "2025-02-14",
+  "ZA12T8YA": "2025-02-07",
+  "ZA12WZZW": "2025-03-23",
+  "ZA12XX4R": "2025-02-09",
+  "ZA12XX4T": "2025-02-14",
+  "ZA12YKP6": "2025-02-21",
+  "ZA12YMQB": "2025-01-23",
+  "ZA12YYNF": "2025-01-26",
+  "ZA130GZC": "2025-01-17",
+  "ZA131MKJ": "2025-02-06",
+  "ZA136H60": "2025-02-23",
+  "ZA139G62": "2025-03-07",
+  "ZA13EMF0": "2025-01-10",
+  "ZA13EX02": "2025-02-28",
+  "ZA13LMZV": "2025-01-04",
+  "ZA13R20A": "2025-02-03",
+  "ZA13R3E4": "2025-03-22",
+  "ZA13R4LW": "2025-03-12",
+  "ZA13R4NM": "2025-03-14",
+  "ZA13R8AS": "2025-02-28",
+  "ZA13YG9K": "2025-03-01",
+  "ZA13YGA6": "2025-01-03",
+  "ZA13YPJ8": "2025-03-21",
+  "ZA13YPMC": "2025-03-14",
+  "ZA13YXBJ": "2025-03-06",
+  "ZA13Z48R": "2025-03-03",
+  "ZA13Z492": "2025-03-20",
+  "ZA13Z854": "2025-03-25",
+  "ZA13Z8FT": "2025-02-07",
+  "ZA13ZB5X": "2025-02-25",
+  "ZA13ZBBE": "2025-03-08",
+  "ZA13ZS5M": "2025-03-02",
+  "ZA141352": "2025-01-24",
+  "ZA1438LY": "2025-03-24",
+  "ZA143CQR": "2025-03-18",
+  "ZA1456SD": "2025-03-23",
+  "ZA146BNB": "2025-03-25",
+  "ZA14B2ZA": "2025-02-26",
+  "ZA14ED7T": "2025-02-25",
+  "ZA14ED9E": "2025-03-02",
+  "ZA14ER62": "2025-03-07",
+  "ZA14EVWC": "2025-02-27",
+  "ZA14JBGM": "2025-03-29",
+  "ZA14TR7V": "2025-01-17",
+  "ZA153QAL": "2025-02-10",
+  "ZA153SZN": "2025-01-15",
+  "ZA153W43": "2025-02-06",
+  "ZA154VK0": "2025-03-01",
+  "ZA154VKV": "2025-03-01",
+  "ZA154VLX": "2025-03-01",
+  "ZA1554C6": "2025-03-07",
+  "ZA157075": "2025-01-26",
+  "ZA169B4F": "2025-02-28",
+  "ZA16CLKZ": "2025-02-24",
+  "ZA16CLR1": "2025-03-29",
+  "ZA16DK1V": "2025-02-10",
+  "ZA16DQB4": "2025-02-26",
+  "ZA16DQEQ": "2025-01-14",
+  "ZA16DR0H": "2025-03-28",
+  "ZA16DSGN": "2025-03-21",
+  "ZA16DT69": "2025-03-25",
+  "ZA16DV43": "2025-02-28",
+  "ZA16DVQ5": "2025-01-14",
+  "ZA16DVSL": "2025-02-23",
+  "ZA16K90Z": "2025-02-28",
+  "ZA16K9B8": "2025-02-28",
+  "ZA16TABJ": "2025-03-26",
+  "ZA16W5J6": "2025-01-25",
+  "ZA16XY85": "2025-01-30",
+  "ZA16YS6N": "2025-01-07",
+  "ZA16Z5W5": "2025-02-13",
+  "ZA17027Q": "2025-02-03",
+  "ZA170TPP": "2025-01-15",
+  "ZA171TBL": "2025-02-02",
+  "ZA171TML": "2025-02-27",
+  "ZA171TSV": "2025-02-27",
+  "ZA171VKY": "2025-02-24",
+  "ZA172LSY": "2025-01-28",
+  "ZA174AFW": "2025-01-23",
+  "ZA175061": "2025-02-03",
+  "ZA17H6SD": "2025-01-06",
+  "ZA17XTRJ": "2025-02-07",
+  "ZA17XZ8Z": "2025-01-28",
+  "ZA17ZNAR": "2025-03-21",
+  "ZA17ZNGT": "2025-02-17",
+  "ZA17ZNQX": "2025-01-15",
+  "ZA17ZNWZ": "2025-03-14",
+  "ZA17ZP9R": "2025-01-02",
+  "ZA1805MY": "2025-03-27",
+  "ZA1805N8": "2025-01-06",
+  "ZA1806E4": "2025-01-17",
+  "ZA1806E9": "2025-02-28",
+  "ZA180QA0": "2025-02-25",
+  "ZA180QCF": "2025-03-28",
+  "ZA180QQC": "2025-02-04",
+  "ZA180RBX": "2025-03-07",
+  "ZA180RDA": "2025-03-14",
+  "ZA180X9Y": "2025-02-19",
+  "ZA180XGB": "2025-03-07",
+  "ZA180XHX": "2025-01-27",
+  "ZA180XMV": "2025-01-23",
+  "ZA180Y0Y": "2025-03-08",
+  "ZA180YFY": "2025-02-15",
+  "ZA180YSP": "2025-01-03",
+  "ZA180YVQ": "2025-01-14",
+  "ZA180YVS": "2025-02-05",
+  "ZA180Z2P": "2025-02-16",
+  "ZA180ZWD": "2025-03-20",
+  "ZA180ZYT": "2025-03-24",
+  "ZA18100N": "2025-03-22",
+  "ZA18108H": "2025-01-14",
+  "ZA1813W7": "2025-03-08",
+  "ZA181425": "2025-02-07",
+  "ZA1816DM": "2025-02-16",
+  "ZA1817GT": "2025-01-14",
+  "ZA1817RB": "2025-03-30",
+  "ZA1818EZ": "2025-02-20",
+  "ZA1818LL": "2025-01-14",
+  "ZA18198R": "2025-02-07",
+  "ZA1819BE": "2025-03-14",
+  "ZA1819LT": "2025-02-18",
+  "ZA1819VZ": "2025-02-08",
+  "ZA1819XG": "2025-02-07",
+  "ZA181A7E": "2025-01-10",
+  "ZA181AAZ": "2025-02-12",
+  "ZA1825DY": "2025-03-22",
+  "ZA188QK2": "2025-03-27",
+  "ZA189J5N": "2025-03-14",
+  "ZA189JR7": "2025-03-14",
+  "ZA18BTMH": "2025-01-03",
+  "ZA18CD44": "2025-03-03",
+  "ZA18CEL8": "2025-03-09",
+  "ZA1B25E7": "2025-02-02",
+  "ZA1GCPAK": "2025-03-22",
+  "ZHZ0SATT": "2025-01-24",
+  "ZHZ26BWC": "2025-01-03",
+  "ZHZ2E1DE": "2025-03-08",
+  "ZHZ3GDXR": "2025-01-05",
+  "ZHZ3KSBH": "2025-01-28",
+  "ZHZ3L6W8": "2025-02-13",
+  "ZHZ3N9S5": "2025-03-30",
+  "ZHZ3NABR": "2025-01-26",
+  "ZHZ3P3X6": "2025-01-17",
+  "ZHZ3PBSC": "2025-02-25",
+  "ZHZ3PF4S": "2025-03-06",
+  "ZHZ3QEYZ": "2025-01-14",
+  "ZHZ3R1HG": "2025-03-30",
+  "ZHZ3R85H": "2025-03-09",
+  "ZHZ3RAVJ": "2025-03-25",
+  "ZHZ3RX2V": "2025-02-15",
+  "ZHZ3SNAC": "2025-03-04",
+  "ZHZ3SPJM": "2025-02-21",
+  "ZHZ3WKFA": "2025-03-06",
+  "ZHZ3XHRD": "2025-01-27",
+  "ZHZ3Z757": "2025-02-02",
+  "ZHZ44CP2": "2025-02-23",
+  "ZHZ45C5X": "2025-02-27",
+  "ZHZ4ASHJ": "2025-02-09",
+  "ZHZ4FYJM": "2025-03-22",
+  "ZHZ4K99S": "2025-03-21",
+  "ZHZ4N73C": "2025-02-19",
+  "ZHZ4PKXL": "2025-02-07",
+  "ZHZ4Q1VP": "2025-01-28",
+  "ZHZ4Q8LN": "2025-03-24",
+  "ZHZ4V5P4": "2025-03-16",
+  "ZHZ4VA2X": "2025-02-13",
+  "ZHZ4W8X1": "2025-02-13",
+  "ZHZ4WNVR": "2025-01-15",
+  "ZHZ4WPFY": "2025-01-04",
+  "ZHZ4WQDQ": "2025-02-15",
+  "ZHZ4WV9S": "2025-02-24",
+  "ZHZ4X5P9": "2025-01-08",
+  "ZHZ4X97K": "2025-03-25",
+  "ZHZ4XGRX": "2025-03-03",
+  "ZHZ4Y47P": "2025-03-21",
+  "ZHZ4Y5KD": "2025-02-25",
+  "ZHZ4Y9NT": "2025-01-24",
+  "ZHZ50G19": "2025-01-06",
+  "ZHZ50GH9": "2025-02-05",
+  "ZHZ50LW6": "2025-01-18",
+  "ZHZ50QMP": "2025-02-14",
+  "ZHZ50R3V": "2025-01-29",
+  "ZHZ50RCP": "2025-03-23",
+  "ZHZ50XBF": "2025-01-03",
+  "ZHZ50XD0": "2025-01-08",
+  "ZHZ5S279": "2025-01-14",
+  "ZHZ5SMCR": "2025-01-03",
+  "ZHZ5TKWL": "2025-01-21",
+  "ZHZ5XSVQ": "2025-03-21",
+  "ZHZ5ZBCE": "2025-02-16",
+  "ZHZ60FGL": "2025-01-06",
+  "ZHZ62233": "2025-02-08",
+  "ZHZ62BZ0": "2025-01-22",
+  "ZHZ62EBN": "2025-03-12",
+  "ZHZ62FNK": "2025-01-18",
+  "ZHZ62LYY": "2025-02-10",
+  "ZHZ62R17": "2025-03-25",
+  "ZHZ63F8S": "2025-01-17",
+  "ZHZ63H4R": "2025-01-14",
+  "ZHZ64XKC": "2025-03-20",
+  "ZHZ657K4": "2025-02-27",
+  "ZHZ657ZQ": "2025-01-12",
+  "ZHZ658DC": "2025-03-14",
+  "ZHZ65A85": "2025-01-08",
+  "ZHZ65Y8A": "2025-01-02",
+  "ZHZ668MC": "2025-03-08",
+  "ZHZ69GPP": "2025-01-01",
+  "ZHZ6D3XH": "2025-01-06",
+  "ZHZ6E9NE": "2025-01-30",
+  "ZHZ6EDY0": "2025-02-09",
+  "ZL000GHF": "2025-02-28",
+  "ZL004L3E": "2025-03-28",
+  "ZL004RNF": "2025-01-10",
+  "ZL0050XY": "2025-01-22",
+  "ZL00513T": "2025-01-06",
+  "ZL00517Y": "2025-02-14",
+  "ZL0051FM": "2025-03-14",
+  "ZL0051HW": "2025-03-09",
+  "ZL0051V5": "2025-03-25",
+  "ZL00527S": "2025-03-16",
+  "ZL0055KD": "2025-03-05",
+  "ZL0055T9": "2025-02-17",
+  "ZL00560F": "2025-03-11",
+  "ZL005BFT": "2025-03-17",
+  "ZL005BNL": "2025-02-19",
+  "ZL005C3B": "2025-02-28",
+  "ZL005C3V": "2025-03-27",
+  "ZL005CEM": "2025-02-27",
+  "ZL005CQP": "2025-02-09",
+  "ZL005DBN": "2025-03-08",
+  "ZL005DDB": "2025-03-02",
+  "ZL005DFZ": "2025-01-01",
+  "ZL005DK7": "2025-03-06",
+  "ZL005DPB": "2025-03-06",
+  "ZL005DXB": "2025-01-30",
+  "ZL005E06": "2025-03-20",
+  "ZL005E4G": "2025-02-28",
+  "ZL005E4K": "2025-03-25"
+ },
+ "files": [
+  {
+   "day": "2025-01-01",
+   "file": "2025-01-01.csv",
+   "member": "data_Q1_2025/2025-01-01.csv",
+   "rows": 41642,
+   "bytes": 17217970,
+   "sha256": "e7dbd3ca693785bb5205622333f1c6e97ce659f3b72b355ee8fa5a37fc30bedd"
+  },
+  {
+   "day": "2025-01-02",
+   "file": "2025-01-02.csv",
+   "member": "data_Q1_2025/2025-01-02.csv",
+   "rows": 41625,
+   "bytes": 17210828,
+   "sha256": "8f81259ca551f5c53cb2c7bdd08e1d9b58e6bf82528c5bc26374a116aeb19ae9"
+  },
+  {
+   "day": "2025-01-03",
+   "file": "2025-01-03.csv",
+   "member": "data_Q1_2025/2025-01-03.csv",
+   "rows": 41594,
+   "bytes": 17198327,
+   "sha256": "453e1ffda9a3ab10f3d50af76816136e872d581f52a4bb7f576bd8b3ac181ffd"
+  },
+  {
+   "day": "2025-01-04",
+   "file": "2025-01-04.csv",
+   "member": "data_Q1_2025/2025-01-04.csv",
+   "rows": 41543,
+   "bytes": 17177503,
+   "sha256": "11af7388e67ec53c868eb05df4ea392f6b29881832a1a89d404455753c08d86d"
+  },
+  {
+   "day": "2025-01-05",
+   "file": "2025-01-05.csv",
+   "member": "data_Q1_2025/2025-01-05.csv",
+   "rows": 41624,
+   "bytes": 17211053,
+   "sha256": "91d5f06bc28d7b6a2a0b05fe2ee219eafefa886885546a0d11694453a6528a98"
+  },
+  {
+   "day": "2025-01-06",
+   "file": "2025-01-06.csv",
+   "member": "data_Q1_2025/2025-01-06.csv",
+   "rows": 41603,
+   "bytes": 17202576,
+   "sha256": "ba121dbae05bee585c5855656be88bb60ce1283775897e08898c013d1f93683e"
+  },
+  {
+   "day": "2025-01-07",
+   "file": "2025-01-07.csv",
+   "member": "data_Q1_2025/2025-01-07.csv",
+   "rows": 41676,
+   "bytes": 17231836,
+   "sha256": "85d15c1d6b452d1994509688a1cab4362be736606bc20662cad0b235c79ebf9c"
+  },
+  {
+   "day": "2025-01-08",
+   "file": "2025-01-08.csv",
+   "member": "data_Q1_2025/2025-01-08.csv",
+   "rows": 41726,
+   "bytes": 17253029,
+   "sha256": "278719514a4bb761ecf5a65a2d219b0c9c4b89073a194d200abeec95585ac06a"
+  },
+  {
+   "day": "2025-01-09",
+   "file": "2025-01-09.csv",
+   "member": "data_Q1_2025/2025-01-09.csv",
+   "rows": 41723,
+   "bytes": 17251500,
+   "sha256": "3334b3fc1349c0a08ac3c35026e77d53de2440881222c07106eb4cdccd06611b"
+  },
+  {
+   "day": "2025-01-10",
+   "file": "2025-01-10.csv",
+   "member": "data_Q1_2025/2025-01-10.csv",
+   "rows": 41723,
+   "bytes": 17251890,
+   "sha256": "299bd0471a8a76ad62a1f410687298424c26ae508320b9266e191ce16e0b1fc3"
+  },
+  {
+   "day": "2025-01-11",
+   "file": "2025-01-11.csv",
+   "member": "data_Q1_2025/2025-01-11.csv",
+   "rows": 41652,
+   "bytes": 17222646,
+   "sha256": "e76d0ce1016f274a7cc0b834674780698518e454ef2fd09cb7b9f640cdfc225a"
+  },
+  {
+   "day": "2025-01-12",
+   "file": "2025-01-12.csv",
+   "member": "data_Q1_2025/2025-01-12.csv",
+   "rows": 41577,
+   "bytes": 17191297,
+   "sha256": "4b3467b004e3828d543adf11934ed12074c0982a9d97986d73789bfbc57be8cf"
+  },
+  {
+   "day": "2025-01-13",
+   "file": "2025-01-13.csv",
+   "member": "data_Q1_2025/2025-01-13.csv",
+   "rows": 41661,
+   "bytes": 17226291,
+   "sha256": "d42130d29bf4e3abfcd6f211deed849cd2ee901db4b8639a3d6c1485b8225225"
+  },
+  {
+   "day": "2025-01-14",
+   "file": "2025-01-14.csv",
+   "member": "data_Q1_2025/2025-01-14.csv",
+   "rows": 41723,
+   "bytes": 17251776,
+   "sha256": "c5b94f69a08321f3f557d56799e45ac145d9fb95ef905e5124fd25a7047d63e8"
+  },
+  {
+   "day": "2025-01-15",
+   "file": "2025-01-15.csv",
+   "member": "data_Q1_2025/2025-01-15.csv",
+   "rows": 41626,
+   "bytes": 17211713,
+   "sha256": "81c209f27aec9f3f6e38c8aa6b00ce2e47d70b4f42340709ddbe1a65d8b439f8"
+  },
+  {
+   "day": "2025-01-16",
+   "file": "2025-01-16.csv",
+   "member": "data_Q1_2025/2025-01-16.csv",
+   "rows": 41576,
+   "bytes": 17191170,
+   "sha256": "b082700420e602c0a670bf50157176a49800bbdc94810fba818ad741774a806a"
+  },
+  {
+   "day": "2025-01-17",
+   "file": "2025-01-17.csv",
+   "member": "data_Q1_2025/2025-01-17.csv",
+   "rows": 41649,
+   "bytes": 17221790,
+   "sha256": "2f65d48446eec9b72e348b3f9034628c918a4960b5590974995cd59b9dfc9cc4"
+  },
+  {
+   "day": "2025-01-18",
+   "file": "2025-01-18.csv",
+   "member": "data_Q1_2025/2025-01-18.csv",
+   "rows": 41627,
+   "bytes": 17212651,
+   "sha256": "d0ab8c70fbb8db20e1d8cffc4018cac683a4943f8a26f30b92c9a5614d002a06"
+  },
+  {
+   "day": "2025-01-19",
+   "file": "2025-01-19.csv",
+   "member": "data_Q1_2025/2025-01-19.csv",
+   "rows": 41700,
+   "bytes": 17242546,
+   "sha256": "cea4e01b2859a9df62f430fd31de67a8d8e6a34a64f8094a8a8f58145a6c06dc"
+  },
+  {
+   "day": "2025-01-20",
+   "file": "2025-01-20.csv",
+   "member": "data_Q1_2025/2025-01-20.csv",
+   "rows": 41677,
+   "bytes": 17233117,
+   "sha256": "9616af43fd74ac56feba713f7e6ab053c27ff692932fa40fbf9260d27af7eb00"
+  },
+  {
+   "day": "2025-01-21",
+   "file": "2025-01-21.csv",
+   "member": "data_Q1_2025/2025-01-21.csv",
+   "rows": 41640,
+   "bytes": 17218173,
+   "sha256": "dc62fac9d5c25c82babe90c80a3e8eb1565ad78d7ea0eac6906c6885218b72b9"
+  },
+  {
+   "day": "2025-01-22",
+   "file": "2025-01-22.csv",
+   "member": "data_Q1_2025/2025-01-22.csv",
+   "rows": 41613,
+   "bytes": 17206785,
+   "sha256": "c1ebd51331ea1c80178784fe1cd44e3d61f619c60679f6fc4b8d13ea5247395d"
+  },
+  {
+   "day": "2025-01-23",
+   "file": "2025-01-23.csv",
+   "member": "data_Q1_2025/2025-01-23.csv",
+   "rows": 41619,
+   "bytes": 17209210,
+   "sha256": "a7ec90550148407f62eec10db7b3944a4c599c383d3d22f684681a7521361f67"
+  },
+  {
+   "day": "2025-01-24",
+   "file": "2025-01-24.csv",
+   "member": "data_Q1_2025/2025-01-24.csv",
+   "rows": 41665,
+   "bytes": 17227590,
+   "sha256": "2499548f3ec75f755d9464c0cf4bef39ce0985e454563fcd84abb2ec1220b0cf"
+  },
+  {
+   "day": "2025-01-25",
+   "file": "2025-01-25.csv",
+   "member": "data_Q1_2025/2025-01-25.csv",
+   "rows": 41680,
+   "bytes": 17234333,
+   "sha256": "34d523c2e81bb022e2324ff9bb860849caf4edf557aeffbb6a43f4994965ac8c"
+  },
+  {
+   "day": "2025-01-26",
+   "file": "2025-01-26.csv",
+   "member": "data_Q1_2025/2025-01-26.csv",
+   "rows": 41666,
+   "bytes": 17228609,
+   "sha256": "8d049268b6a8e64ad40e0f219d52d886d9a215eff512b63caa9e2d29487ec5ef"
+  },
+  {
+   "day": "2025-01-27",
+   "file": "2025-01-27.csv",
+   "member": "data_Q1_2025/2025-01-27.csv",
+   "rows": 41684,
+   "bytes": 17235846,
+   "sha256": "b4119489bad75ab01843e42c36644cf1b8756727faaf713f5378be645841fb09"
+  },
+  {
+   "day": "2025-01-28",
+   "file": "2025-01-28.csv",
+   "member": "data_Q1_2025/2025-01-28.csv",
+   "rows": 41682,
+   "bytes": 17235124,
+   "sha256": "afa31bb90e8a054999b377bbf9cc43e9d3d16f3b4907ee90d53f8f9bb8c2c0b0"
+  },
+  {
+   "day": "2025-01-29",
+   "file": "2025-01-29.csv",
+   "member": "data_Q1_2025/2025-01-29.csv",
+   "rows": 41618,
+   "bytes": 17208777,
+   "sha256": "59cb9a6b98f62484713610d880953571465268433be4c137dd07bfffb8ed342f"
+  },
+  {
+   "day": "2025-01-30",
+   "file": "2025-01-30.csv",
+   "member": "data_Q1_2025/2025-01-30.csv",
+   "rows": 41636,
+   "bytes": 17216738,
+   "sha256": "992cad37d87852b16f9db1a92e9c0a8dbf2a9e20cfe851b6da776d4fd0dd9c01"
+  },
+  {
+   "day": "2025-01-31",
+   "file": "2025-01-31.csv",
+   "member": "data_Q1_2025/2025-01-31.csv",
+   "rows": 41670,
+   "bytes": 17230717,
+   "sha256": "9c078fb4e4057054b492ad4c0b6fa33d81c60d0248b5323d095ec8dc9a015d59"
+  },
+  {
+   "day": "2025-02-01",
+   "file": "2025-02-01.csv",
+   "member": "data_Q1_2025/2025-02-01.csv",
+   "rows": 41667,
+   "bytes": 17229505,
+   "sha256": "2a4cc2d9a5e83c5b6b5570e1afea8594e8945407c243bb6c86df52f29a6953a1"
+  },
+  {
+   "day": "2025-02-02",
+   "file": "2025-02-02.csv",
+   "member": "data_Q1_2025/2025-02-02.csv",
+   "rows": 41582,
+   "bytes": 17194417,
+   "sha256": "4d0b75e39de7a718a5d64e3f356a265f33d7b48fbbaae5084afcde7cd4bd6408"
+  },
+  {
+   "day": "2025-02-03",
+   "file": "2025-02-03.csv",
+   "member": "data_Q1_2025/2025-02-03.csv",
+   "rows": 41670,
+   "bytes": 17229955,
+   "sha256": "9e4d7df13282705acfc1fcf65a7a96640aa699a81487539a217c2185310ac9a4"
+  },
+  {
+   "day": "2025-02-04",
+   "file": "2025-02-04.csv",
+   "member": "data_Q1_2025/2025-02-04.csv",
+   "rows": 41606,
+   "bytes": 17204141,
+   "sha256": "2e5a0ee994c2ba142dff9d3435a061aba923342c676c703e52a65e4c5db08df6"
+  },
+  {
+   "day": "2025-02-05",
+   "file": "2025-02-05.csv",
+   "member": "data_Q1_2025/2025-02-05.csv",
+   "rows": 41632,
+   "bytes": 17214355,
+   "sha256": "58c7a4c5c390bf30017522ee7456ba829df30516203e02c468acb8371d9598ad"
+  },
+  {
+   "day": "2025-02-06",
+   "file": "2025-02-06.csv",
+   "member": "data_Q1_2025/2025-02-06.csv",
+   "rows": 41606,
+   "bytes": 17204167,
+   "sha256": "8abf4bf275c4700d208d893ddb8f34da600602d143311f4260e70d54bdda5b54"
+  },
+  {
+   "day": "2025-02-07",
+   "file": "2025-02-07.csv",
+   "member": "data_Q1_2025/2025-02-07.csv",
+   "rows": 41606,
+   "bytes": 17204270,
+   "sha256": "8bc88db9b0b0a61970ea1fe148b182da69b7b58877e2bbc87085ed804bfb95ee"
+  },
+  {
+   "day": "2025-02-08",
+   "file": "2025-02-08.csv",
+   "member": "data_Q1_2025/2025-02-08.csv",
+   "rows": 41522,
+   "bytes": 17169270,
+   "sha256": "c6ef1cd9ce5789e53468f172fd136d10cba8ca68005d471d4509dcbab67939e9"
+  },
+  {
+   "day": "2025-02-09",
+   "file": "2025-02-09.csv",
+   "member": "data_Q1_2025/2025-02-09.csv",
+   "rows": 41466,
+   "bytes": 17145555,
+   "sha256": "53028e1674da8aad59cc72c111603f2c0b3ca0ba9cda35401637b3f13c6efca6"
+  },
+  {
+   "day": "2025-02-10",
+   "file": "2025-02-10.csv",
+   "member": "data_Q1_2025/2025-02-10.csv",
+   "rows": 41570,
+   "bytes": 17188807,
+   "sha256": "76361688f040af27083dae6b5e0406a735c58670923edb7c57ba67975b8d8986"
+  },
+  {
+   "day": "2025-02-11",
+   "file": "2025-02-11.csv",
+   "member": "data_Q1_2025/2025-02-11.csv",
+   "rows": 41552,
+   "bytes": 17181436,
+   "sha256": "c910eff120fa7ffc8a47d43ddd0365d00a21dcc461d73550ad34cd132d27db4d"
+  },
+  {
+   "day": "2025-02-12",
+   "file": "2025-02-12.csv",
+   "member": "data_Q1_2025/2025-02-12.csv",
+   "rows": 41587,
+   "bytes": 17196298,
+   "sha256": "4633d00d7720251f1ee53996b007c084d98f0048f5fd46d0e18413f54486d999"
+  },
+  {
+   "day": "2025-02-13",
+   "file": "2025-02-13.csv",
+   "member": "data_Q1_2025/2025-02-13.csv",
+   "rows": 41606,
+   "bytes": 17204141,
+   "sha256": "3130d6f7e06ae6d62625699938d796ede2c57afc1cce36db59091bec9ba8d160"
+  },
+  {
+   "day": "2025-02-14",
+   "file": "2025-02-14.csv",
+   "member": "data_Q1_2025/2025-02-14.csv",
+   "rows": 41586,
+   "bytes": 17196409,
+   "sha256": "0d2e9e5a5288d03b477dafe8b4cdebc8105b5a5b2efa7ea8f7ddb5bde4d6c406"
+  },
+  {
+   "day": "2025-02-15",
+   "file": "2025-02-15.csv",
+   "member": "data_Q1_2025/2025-02-15.csv",
+   "rows": 41630,
+   "bytes": 17214207,
+   "sha256": "dce58c13c04d7a481019653d38287473d2e7dffbcf9076518630f3c24a5bf649"
+  },
+  {
+   "day": "2025-02-16",
+   "file": "2025-02-16.csv",
+   "member": "data_Q1_2025/2025-02-16.csv",
+   "rows": 41576,
+   "bytes": 17191439,
+   "sha256": "f0baaad7a5a2fe2ff0d1b49960451c3012ee6384fc58b461c467f77687807045"
+  },
+  {
+   "day": "2025-02-17",
+   "file": "2025-02-17.csv",
+   "member": "data_Q1_2025/2025-02-17.csv",
+   "rows": 41501,
+   "bytes": 17161032,
+   "sha256": "95857e4d567a1d844c42c36ebd3b61787dc862a4f6875ec2e3685f0101ad2c1b"
+  },
+  {
+   "day": "2025-02-18",
+   "file": "2025-02-18.csv",
+   "member": "data_Q1_2025/2025-02-18.csv",
+   "rows": 41475,
+   "bytes": 17149886,
+   "sha256": "2a47156427287456ea3e91227637356659e6035eec026ea1f1b8a21725c7b551"
+  },
+  {
+   "day": "2025-02-19",
+   "file": "2025-02-19.csv",
+   "member": "data_Q1_2025/2025-02-19.csv",
+   "rows": 41545,
+   "bytes": 17179071,
+   "sha256": "1f6db782c0aebb5703d8bb2de2f2cc912ed302542fd5243904fc77cce2667560"
+  },
+  {
+   "day": "2025-02-20",
+   "file": "2025-02-20.csv",
+   "member": "data_Q1_2025/2025-02-20.csv",
+   "rows": 41489,
+   "bytes": 17155639,
+   "sha256": "b59d34907fb59a70f9b24a65e42ca2e0702be8b6f867f3512bfa3b3826d7cc89"
+  },
+  {
+   "day": "2025-02-21",
+   "file": "2025-02-21.csv",
+   "member": "data_Q1_2025/2025-02-21.csv",
+   "rows": 41533,
+   "bytes": 17173530,
+   "sha256": "1d9594ff67932ddab615fcc4937d505f83df3e86826eee8256fb421a8a9b72bc"
+  },
+  {
+   "day": "2025-02-22",
+   "file": "2025-02-22.csv",
+   "member": "data_Q1_2025/2025-02-22.csv",
+   "rows": 41543,
+   "bytes": 17177650,
+   "sha256": "30656ab7d116699436f06da321319b964ee6a0bc1d016f0e86d21694e3d5712f"
+  },
+  {
+   "day": "2025-02-23",
+   "file": "2025-02-23.csv",
+   "member": "data_Q1_2025/2025-02-23.csv",
+   "rows": 41555,
+   "bytes": 17183695,
+   "sha256": "f2c6e81b265aa4c65ee48a07eddd0560c42497597b392c4def61f5a76064b66f"
+  },
+  {
+   "day": "2025-02-24",
+   "file": "2025-02-24.csv",
+   "member": "data_Q1_2025/2025-02-24.csv",
+   "rows": 41585,
+   "bytes": 17195876,
+   "sha256": "bcfa5f015ac444e697dbd00e19444c0e4e3c6f86db6b1f0c1fe59c70faeabdba"
+  },
+  {
+   "day": "2025-02-25",
+   "file": "2025-02-25.csv",
+   "member": "data_Q1_2025/2025-02-25.csv",
+   "rows": 41585,
+   "bytes": 17195940,
+   "sha256": "00ccd48ca1c686cb7d8a08a2e2aee7cad5a0bb79975a8e5d9eef35c779caf32a"
+  },
+  {
+   "day": "2025-02-26",
+   "file": "2025-02-26.csv",
+   "member": "data_Q1_2025/2025-02-26.csv",
+   "rows": 41580,
+   "bytes": 17193180,
+   "sha256": "12eacde4e177e9f53a598e897f03eac448dffa0f4a4f6332e565985ca7726281"
+  },
+  {
+   "day": "2025-02-27",
+   "file": "2025-02-27.csv",
+   "member": "data_Q1_2025/2025-02-27.csv",
+   "rows": 41555,
+   "bytes": 17182581,
+   "sha256": "ffaccbc8c3ae3493231e05d3026b952211e8dc1d20c8629f0f39f4309d2da625"
+  },
+  {
+   "day": "2025-02-28",
+   "file": "2025-02-28.csv",
+   "member": "data_Q1_2025/2025-02-28.csv",
+   "rows": 41452,
+   "bytes": 17141351,
+   "sha256": "62944184700f9fe92c5e7328369792161f4a4150eda6e490819eb188d30fe0fd"
+  },
+  {
+   "day": "2025-03-01",
+   "file": "2025-03-01.csv",
+   "member": "data_Q1_2025/2025-03-01.csv",
+   "rows": 41506,
+   "bytes": 17163112,
+   "sha256": "02d64f9cc26fec2a0ed0538bb439608e28093c55b3805b58c83ff5d6c1df6802"
+  },
+  {
+   "day": "2025-03-02",
+   "file": "2025-03-02.csv",
+   "member": "data_Q1_2025/2025-03-02.csv",
+   "rows": 41563,
+   "bytes": 17186257,
+   "sha256": "3f48a3d1eebaccbbf3c0e762e5304e3b3665ee4045bdef61c13dde6fc169c5f1"
+  },
+  {
+   "day": "2025-03-03",
+   "file": "2025-03-03.csv",
+   "member": "data_Q1_2025/2025-03-03.csv",
+   "rows": 41512,
+   "bytes": 17165636,
+   "sha256": "cb2ba32ada76ab4db4ce2099897b16e8c8c47951adb9b92c113785f487347ac5"
+  },
+  {
+   "day": "2025-03-04",
+   "file": "2025-03-04.csv",
+   "member": "data_Q1_2025/2025-03-04.csv",
+   "rows": 41425,
+   "bytes": 17130099,
+   "sha256": "0be3f48c33bc8ba2643126dd2fa4220ea8a3476996e5ad1f5eadaf92a2a302cb"
+  },
+  {
+   "day": "2025-03-05",
+   "file": "2025-03-05.csv",
+   "member": "data_Q1_2025/2025-03-05.csv",
+   "rows": 41457,
+   "bytes": 17142833,
+   "sha256": "1e5b70e18c2d5c9e187a4a0c370db520ab9cb97baa2566907d0956ab0b3fe9d9"
+  },
+  {
+   "day": "2025-03-06",
+   "file": "2025-03-06.csv",
+   "member": "data_Q1_2025/2025-03-06.csv",
+   "rows": 41530,
+   "bytes": 17172852,
+   "sha256": "b790b9dca3ad86ac527900643560282757c7324af63741846c93e089d5bc2786"
+  },
+  {
+   "day": "2025-03-07",
+   "file": "2025-03-07.csv",
+   "member": "data_Q1_2025/2025-03-07.csv",
+   "rows": 41533,
+   "bytes": 17173712,
+   "sha256": "02cc9e68ce842fefe232d556f5c528d6ac95e87f6892cd3c45788aa54e88a44c"
+  },
+  {
+   "day": "2025-03-08",
+   "file": "2025-03-08.csv",
+   "member": "data_Q1_2025/2025-03-08.csv",
+   "rows": 41550,
+   "bytes": 17181435,
+   "sha256": "0158ca2f23c4ae404190467eeb12e9fb9ed77224a8f56bd86727a4b2dea04f6a"
+  },
+  {
+   "day": "2025-03-09",
+   "file": "2025-03-09.csv",
+   "member": "data_Q1_2025/2025-03-09.csv",
+   "rows": 41553,
+   "bytes": 17182570,
+   "sha256": "5cf35b4ad87755c91c59f541dde41dc9954d35109dab1b05e1c78cfe27b0d425"
+  },
+  {
+   "day": "2025-03-10",
+   "file": "2025-03-10.csv",
+   "member": "data_Q1_2025/2025-03-10.csv",
+   "rows": 41550,
+   "bytes": 17181164,
+   "sha256": "a4cbe28556e88744ff2584b52b5b4009e1b5d28073a6801656beccd307dd75c1"
+  },
+  {
+   "day": "2025-03-11",
+   "file": "2025-03-11.csv",
+   "member": "data_Q1_2025/2025-03-11.csv",
+   "rows": 41548,
+   "bytes": 17180364,
+   "sha256": "a455abcae48e0ee765ee6d975670eb61b8b7f4011658e115a8802097dbfa9e84"
+  },
+  {
+   "day": "2025-03-12",
+   "file": "2025-03-12.csv",
+   "member": "data_Q1_2025/2025-03-12.csv",
+   "rows": 41524,
+   "bytes": 17170120,
+   "sha256": "aeb9f5c8cb22c5c93e84fb439124b49eedd764eee002b57901155a508a3a7751"
+  },
+  {
+   "day": "2025-03-13",
+   "file": "2025-03-13.csv",
+   "member": "data_Q1_2025/2025-03-13.csv",
+   "rows": 41484,
+   "bytes": 17154254,
+   "sha256": "6e3a2beefaf2085ad7b2bcea15101e3a287fb1d3c1c457a351237c55a21a6a52"
+  },
+  {
+   "day": "2025-03-14",
+   "file": "2025-03-14.csv",
+   "member": "data_Q1_2025/2025-03-14.csv",
+   "rows": 41523,
+   "bytes": 17170384,
+   "sha256": "58a4c526e6b0bf38d2ea8de89eb9b82f1c2f93ec014849ab385c4e0fad2cd477"
+  },
+  {
+   "day": "2025-03-15",
+   "file": "2025-03-15.csv",
+   "member": "data_Q1_2025/2025-03-15.csv",
+   "rows": 41523,
+   "bytes": 17170541,
+   "sha256": "2353b49335df67a3cb4ea58edd88427eee8d26c9488c79bcd3001517ea0f9e8a"
+  },
+  {
+   "day": "2025-03-16",
+   "file": "2025-03-16.csv",
+   "member": "data_Q1_2025/2025-03-16.csv",
+   "rows": 41535,
+   "bytes": 17175158,
+   "sha256": "85b1f328b9c91a81bf2740956d80f0084b7cafafa1f3c891654b43cd2c022655"
+  },
+  {
+   "day": "2025-03-17",
+   "file": "2025-03-17.csv",
+   "member": "data_Q1_2025/2025-03-17.csv",
+   "rows": 41503,
+   "bytes": 17161905,
+   "sha256": "64a4d6a3f436e3aa397927faa3c9403afcddd19ba6ec1f5e80e7fee4e430775d"
+  },
+  {
+   "day": "2025-03-18",
+   "file": "2025-03-18.csv",
+   "member": "data_Q1_2025/2025-03-18.csv",
+   "rows": 41490,
+   "bytes": 17157173,
+   "sha256": "fb4f3354ccff3e5f6c61c7627afe6a9eb2938b5d901a8f9fad1f823d839cc1a0"
+  },
+  {
+   "day": "2025-03-19",
+   "file": "2025-03-19.csv",
+   "member": "data_Q1_2025/2025-03-19.csv",
+   "rows": 41508,
+   "bytes": 17164407,
+   "sha256": "86519d2b13f2f1dff21b9894c7e6a985343cb2a6456918563245f3dd0b097751"
+  },
+  {
+   "day": "2025-03-20",
+   "file": "2025-03-20.csv",
+   "member": "data_Q1_2025/2025-03-20.csv",
+   "rows": 41491,
+   "bytes": 17157578,
+   "sha256": "96cf3870246f92eee91f02edc53cc3bc51ccf9a9bac849412a24c9475925645b"
+  },
+  {
+   "day": "2025-03-21",
+   "file": "2025-03-21.csv",
+   "member": "data_Q1_2025/2025-03-21.csv",
+   "rows": 41477,
+   "bytes": 17151740,
+   "sha256": "6da5abb73572f715799a0957f2d5bc7b9462cc110b81a6080ddfaf20d41dde70"
+  },
+  {
+   "day": "2025-03-22",
+   "file": "2025-03-22.csv",
+   "member": "data_Q1_2025/2025-03-22.csv",
+   "rows": 41469,
+   "bytes": 17148313,
+   "sha256": "b215c87415fcada33aa84b1ff9c9ee9b842a81a157566206c334331c45387256"
+  },
+  {
+   "day": "2025-03-23",
+   "file": "2025-03-23.csv",
+   "member": "data_Q1_2025/2025-03-23.csv",
+   "rows": 41464,
+   "bytes": 17146557,
+   "sha256": "722519829c3779a5d76d91ab4e9d560b9ba65101b3cb23b4a9a031aae4323912"
+  },
+  {
+   "day": "2025-03-24",
+   "file": "2025-03-24.csv",
+   "member": "data_Q1_2025/2025-03-24.csv",
+   "rows": 41455,
+   "bytes": 17142610,
+   "sha256": "a0685ce59b8dba6a8e764694931781e5285bf1ea42d2d60aceff36bae255b895"
+  },
+  {
+   "day": "2025-03-25",
+   "file": "2025-03-25.csv",
+   "member": "data_Q1_2025/2025-03-25.csv",
+   "rows": 41458,
+   "bytes": 17143941,
+   "sha256": "4eeafed350de99812fa77c654c55134d861ac5e899b8995cbe789ab1321bc8de"
+  },
+  {
+   "day": "2025-03-26",
+   "file": "2025-03-26.csv",
+   "member": "data_Q1_2025/2025-03-26.csv",
+   "rows": 41434,
+   "bytes": 17134293,
+   "sha256": "87121188969abcb94155f449c3e8a1b349fc71c8a57a3fbc29e21a43127419de"
+  },
+  {
+   "day": "2025-03-27",
+   "file": "2025-03-27.csv",
+   "member": "data_Q1_2025/2025-03-27.csv",
+   "rows": 41504,
+   "bytes": 17163005,
+   "sha256": "1037a6f22e57e9fa4cff5f87ca79b929191ffda5999bf9e8f0067f21c7977cd1"
+  },
+  {
+   "day": "2025-03-28",
+   "file": "2025-03-28.csv",
+   "member": "data_Q1_2025/2025-03-28.csv",
+   "rows": 41492,
+   "bytes": 17157238,
+   "sha256": "90f48d4bb47ea988647dadf5ba270c0a230869204cad9d45254ea36d384d1167"
+  },
+  {
+   "day": "2025-03-29",
+   "file": "2025-03-29.csv",
+   "member": "data_Q1_2025/2025-03-29.csv",
+   "rows": 41497,
+   "bytes": 17160226,
+   "sha256": "bb3bdf719dabcd4cbf240916967442950311aee1ec2613378e1c230048c76a20"
+  },
+  {
+   "day": "2025-03-30",
+   "file": "2025-03-30.csv",
+   "member": "data_Q1_2025/2025-03-30.csv",
+   "rows": 41494,
+   "bytes": 17158861,
+   "sha256": "e67b20e30ca305971da7f9023923db68d971f03a318b63b510a06a4e0a3118e6"
+  },
+  {
+   "day": "2025-03-31",
+   "file": "2025-03-31.csv",
+   "member": "data_Q1_2025/2025-03-31.csv",
+   "rows": 41438,
+   "bytes": 17135980,
+   "sha256": "41a3ffc8c5e16311872636c4b77492e89fe697ffdcc00ba6ec2f392f491a2933"
+  }
+ ]
+}

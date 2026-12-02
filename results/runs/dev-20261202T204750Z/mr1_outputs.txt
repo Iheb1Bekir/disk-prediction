@@ -1,0 +1,20 @@
+-rw-r--r--   1 p01 supergroup       3162 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/_COUNTERS.json
+-rw-r--r--   1 p01 supergroup          0 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/_SUCCESS
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned
+-rw-r--r--   1 p01 supergroup        201 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned/_HEADER.csv
+-rw-r--r--   1 p01 supergroup    4064580 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned/part-r-00000
+-rw-r--r--   1 p01 supergroup    4204685 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned/part-r-00001
+-rw-r--r--   1 p01 supergroup    4292058 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned/part-r-00002
+-rw-r--r--   1 p01 supergroup    4277170 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/cleaned/part-r-00003
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/profiles
+-rw-r--r--   1 p01 supergroup        727 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/profiles/_HEADER.csv
+-rw-r--r--   1 p01 supergroup     229991 2026-12-02 20:49 /p01/staging/mr1/dev-20261202T204750Z/profiles/part-r-00000
+-rw-r--r--   1 p01 supergroup     238163 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/profiles/part-r-00001
+-rw-r--r--   1 p01 supergroup     243546 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/profiles/part-r-00002
+-rw-r--r--   1 p01 supergroup     242087 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/profiles/part-r-00003
+drwxr-xr-x   - p01 supergroup          0 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/rejected
+-rw-r--r--   1 p01 supergroup         47 2026-12-02 20:50 /p01/staging/mr1/dev-20261202T204750Z/rejected/_HEADER.tsv
+
+16838694  16838694  /p01/staging/mr1/dev-20261202T204750Z/cleaned
+954514    954514    /p01/staging/mr1/dev-20261202T204750Z/profiles
+47        47        /p01/staging/mr1/dev-20261202T204750Z/rejected

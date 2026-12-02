@@ -1,0 +1,16 @@
+{
+ "run_id": "full-20261202T200850Z",
+ "dataset_id": "bb2025q1_full",
+ "mr1_dir": "hdfs://namenode:8020/p01/staging/mr1/full-20261202T200850Z",
+ "mr2_dir": "hdfs://namenode:8020/p01/staging/mr2/full-20261202T200850Z",
+ "append_date": "2025-03-01",
+ "expected_silver_rows": "3741472",
+ "expected_gold_rows": "3741208",
+ "expected_disks": "41756",
+ "export_dir": "file:///workspace/data/ml/full-20261202T200850Z/gold_export",
+ "snap_batch1": 1772379624564270232,
+ "rows_after_batch1": 2631144,
+ "batch2_rows": 1286490,
+ "gold_snapshot": 9008852980192147819,
+ "exported_rows": 3741208
+}

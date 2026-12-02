@@ -1,0 +1,10 @@
+--- sample features
+serial_number,obs_date,model,history_days,obs_count_7d,days_since_prev_obs,smart_5_raw_last,smart_5_raw_missing,smart_5_raw_mean7,smart_5_raw_diff7,smart_9_raw_last,smart_9_raw_missing,smart_9_raw_mean7,smart_9_raw_diff7,smart_187_raw_last,smart_187_raw_missing,smart_187_raw_mean7,smart_187_raw_diff7,smart_188_raw_last,smart_188_raw_missing,smart_188_raw_mean7,smart_188_raw_diff7,smart_194_raw_last,smart_194_raw_missing,smart_194_raw_mean7,smart_194_raw_diff7,smart_197_raw_last,smart_197_raw_missing,smart_197_raw_mean7,smart_197_raw_diff7,smart_198_raw_last,smart_198_raw_missing,smart_198_raw_mean7,smart_198_raw_diff7,label,label_status
+ZA100HNW,2025-01-01,ST8000DM002,0,1,,8,0,8.0000,,74781,0,74781.0000,,0,0,0.0000,,0,0,0.0000,,26,0,26.0000,,0,0,0.0000,,0,0,0.0000,,0,NEGATIVE
+ZA100HNW,2025-01-02,ST8000DM002,1,2,1,8,0,8.0000,,74805,0,74793.0000,,0,0,0.0000,,0,0,0.0000,,26,0,26.0000,,0,0,0.0000,,0,0,0.0000,,0,NEGATIVE
+ZA100HNW,2025-01-03,ST8000DM002,2,3,1,8,0,8.0000,,74829,0,74805.0000,,0,0,0.0000,,0,0,0.0000,,26,0,26.0000,,0,0,0.0000,,0,0,0.0000,,0,NEGATIVE
+--- sample quality
+serial_number,model,n_obs,first_date,last_date,failure_date,end_status,positive,negative,censored_end_of_period,censored_no_follow_up,excluded
+ZA100HNW,ST8000DM002,42,2025-01-01,2025-02-11,,ACTIVE_AT_END,0,35,7,0,0
+ZA107WH1,ST8000DM002,42,2025-01-01,2025-02-11,,ACTIVE_AT_END,0,35,7,0,0
+ZA108RET,ST8000DM002,42,2025-01-01,2025-02-11,,ACTIVE_AT_END,0,35,7,0,0

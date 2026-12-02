@@ -1,0 +1,19 @@
+{
+  "run_id": "full-20261202T200850Z",
+  "horizon_days": 7,
+  "label_status": {
+    "POSITIVE": 1569,
+    "NEGATIVE": 3449345,
+    "CENSORED_END_OF_PERIOD": 290294,
+    "CENSORED_NO_FOLLOW_UP": 0,
+    "EXCLUDED_FAILURE_DAY": 264,
+    "EXCLUDED_AFTER_FAILURE": 0
+  },
+  "feature_rows": 3741208,
+  "labeled_rows": 3450914,
+  "positive_rate_labeled": 0.000455,
+  "disks": 41756,
+  "disks_failed": 264,
+  "disks_disappeared_without_failure": 54,
+  "disks_active_at_end": 41438
+}

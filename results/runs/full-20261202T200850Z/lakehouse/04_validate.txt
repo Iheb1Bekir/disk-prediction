@@ -1,0 +1,223 @@
+-- tables registered in the catalog (0.0s)
+SHOW TABLES IN lakehouse.smart;
+namespace | tableName            | isTemporary
+----------+----------------------+------------
+smart     | gold_features        | False      
+smart     | silver_observations  | False      
+smart     | silver_disk_profiles | False      
+
+-- gold schema (0.1s)
+DESCRIBE TABLE lakehouse.smart.gold_features;
+col_name              | data_type        | comment
+----------------------+------------------+--------
+serial_number         | string           | NULL   
+obs_date              | date             | NULL   
+model                 | string           | NULL   
+history_days          | int              | NULL   
+obs_count_7d          | int              | NULL   
+days_since_prev_obs   | int              | NULL   
+smart_5_raw_last      | bigint           | NULL   
+smart_5_raw_missing   | int              | NULL   
+smart_5_raw_mean7     | double           | NULL   
+smart_5_raw_diff7     | bigint           | NULL   
+smart_9_raw_last      | bigint           | NULL   
+smart_9_raw_missing   | int              | NULL   
+smart_9_raw_mean7     | double           | NULL   
+smart_9_raw_diff7     | bigint           | NULL   
+smart_187_raw_last    | bigint           | NULL   
+smart_187_raw_missing | int              | NULL   
+smart_187_raw_mean7   | double           | NULL   
+smart_187_raw_diff7   | bigint           | NULL   
+smart_188_raw_last    | bigint           | NULL   
+smart_188_raw_missing | int              | NULL   
+smart_188_raw_mean7   | double           | NULL   
+smart_188_raw_diff7   | bigint           | NULL   
+smart_194_raw_last    | bigint           | NULL   
+smart_194_raw_missing | int              | NULL   
+smart_194_raw_mean7   | double           | NULL   
+smart_194_raw_diff7   | bigint           | NULL   
+smart_197_raw_last    | bigint           | NULL   
+smart_197_raw_missing | int              | NULL   
+smart_197_raw_mean7   | double           | NULL   
+smart_197_raw_diff7   | bigint           | NULL   
+smart_198_raw_last    | bigint           | NULL   
+smart_198_raw_missing | int              | NULL   
+smart_198_raw_mean7   | double           | NULL   
+smart_198_raw_diff7   | bigint           | NULL   
+label                 | int              | NULL   
+label_status          | string           | NULL   
+dataset_id            | string           | NULL   
+mr2_run_id            | string           | NULL   
+ingested_at           | timestamp        | NULL   
+                      |                  |        
+# Partitioning        |                  |        
+Part 0                | months(obs_date) |        
+
+-- silver table details (provider, location, partitioning, properties) (0.1s)
+DESCRIBE TABLE EXTENDED lakehouse.smart.silver_observations;
+col_name                     | data_type                                                    | comment                                                     
+-----------------------------+--------------------------------------------------------------+-------------------------------------------------------------
+serial_number                | string                                                       | disk identifier                                             
+obs_date                     | date                                                         | observation day                                             
+model                        | string                                                       | NULL                                                        
+capacity_bytes               | bigint                                                       | NULL when unknown in the source                             
+failure                      | int                                                          | 1 = last operational day before a declared failure (never a 
+smart_5_raw                  | bigint                                                       | NULL                                                        
+smart_9_raw                  | bigint                                                       | NULL                                                        
+smart_187_raw                | bigint                                                       | NULL                                                        
+smart_188_raw                | bigint                                                       | NULL                                                        
+smart_194_raw                | bigint                                                       | NULL                                                        
+smart_197_raw                | bigint                                                       | NULL                                                        
+smart_198_raw                | bigint                                                       | NULL                                                        
+missing_attr_count           | int                                                          | selected SMART attributes NULL this day                     
+dup_count                    | int                                                          | records received for this serial/day before de-duplication  
+source_file                  | string                                                       | raw CSV in HDFS                                             
+source_offset                | bigint                                                       | byte offset of the original line                            
+dataset_id                   | string                                                       | NULL                                                        
+mr1_run_id                   | string                                                       | NULL                                                        
+ingest_batch                 | string                                                       | NULL                                                        
+ingested_at                  | timestamp                                                    | NULL                                                        
+                             |                                                              |                                                             
+# Partitioning               |                                                              |                                                             
+Part 0                       | months(obs_date)                                             |                                                             
+                             |                                                              |                                                             
+# Metadata Columns           |                                                              |                                                             
+_spec_id                     | int                                                          |                                                             
+_partition                   | struct<obs_date_month:int>                                   |                                                             
+_file                        | string                                                       |                                                             
+_pos                         | bigint                                                       |                                                             
+_deleted                     | boolean                                                      |                                                             
+                             |                                                              |                                                             
+# Detailed Table Information |                                                              |                                                             
+Name                         | lakehouse.smart.silver_observations                          |                                                             
+Type                         | MANAGED                                                      |                                                             
+Location                     | hdfs://namenode:8020/p01/warehouse/smart/silver_observations |                                                             
+Provider                     | iceberg                                                      |                                                             
+Owner                        | p01                                                          |                                                             
+Table Properties             | [current-snapshot-id=154132731619927424,format=iceberg/parqu |                                                             
+
+-- silver content for this run (keys never NULL, all disks present) (1.1s)
+SELECT count(*) AS rows_, count(DISTINCT serial_number) AS disks, min(obs_date) AS first_day, max(obs_date) AS last_day,
+       sum(failure) AS failure_rows, sum(CASE WHEN serial_number IS NULL OR obs_date IS NULL THEN 1 ELSE 0 END) AS null_keys
+FROM lakehouse.smart.silver_observations WHERE mr1_run_id = 'full-20261202T200850Z';
+rows_   | disks | first_day  | last_day   | failure_rows | null_keys
+--------+-------+------------+------------+--------------+----------
+3741472 | 41756 | 2025-01-01 | 2025-03-31 | 264          | 0        
+-- assert OK: int(row['disks']) == int(v['expected_disks']) and int(row['null_keys']) == 0 row={'rows_': 3741472, 'disks': 41756, 'first_day': datetime.date(2025, 1, 1), 'last_day': datetime.date(2025, 3, 31), 'failure_rows': 264, 'null_keys': 0}
+
+-- uniqueness of (serial_number, obs_date) in silver (2.7s)
+SELECT count(*) - count(DISTINCT serial_number, obs_date) AS duplicates
+FROM lakehouse.smart.silver_observations WHERE mr1_run_id = 'full-20261202T200850Z';
+duplicates
+----------
+0         
+-- assert OK: int(row['duplicates']) == 0 row={'duplicates': 0}
+
+-- share of NULL (missing, never replaced by 0) per attribute and model (1.4s)
+SELECT model, count(*) AS rows_,
+       round(avg(CASE WHEN smart_5_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_5,
+       round(avg(CASE WHEN smart_9_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_9,
+       round(avg(CASE WHEN smart_187_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_187,
+       round(avg(CASE WHEN smart_188_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_188,
+       round(avg(CASE WHEN smart_194_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_194,
+       round(avg(CASE WHEN smart_197_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_197,
+       round(avg(CASE WHEN smart_198_raw IS NULL THEN 1.0 ELSE 0.0 END), 5) AS miss_198
+FROM lakehouse.smart.silver_observations WHERE mr1_run_id = 'full-20261202T200850Z' GROUP BY model ORDER BY model;
+model         | rows_   | miss_5  | miss_9  | miss_187 | miss_188 | miss_194 | miss_197 | miss_198
+--------------+---------+---------+---------+----------+----------+----------+----------+---------
+ST12000NM0008 | 1714395 | 0.00000 | 0.00000 | 0.00000  | 0.00000  | 0.00000  | 0.00000  | 0.00000 
+ST8000DM002   | 814279  | 0.00000 | 0.00000 | 0.00000  | 0.00000  | 0.00000  | 0.00000  | 0.00000 
+ST8000NM0055  | 1212798 | 0.00000 | 0.00000 | 0.00000  | 0.00000  | 0.00000  | 0.00000  | 0.00000 
+
+-- label audit in gold: positives, negatives, censored (1.0s)
+SELECT label_status, label, count(*) AS rows_, count(DISTINCT serial_number) AS disks
+FROM lakehouse.smart.gold_features WHERE mr2_run_id = 'full-20261202T200850Z' GROUP BY label_status, label ORDER BY label_status;
+label_status           | label | rows_   | disks
+-----------------------+-------+---------+------
+CENSORED_END_OF_PERIOD | NULL  | 290294  | 41506
+NEGATIVE               | 0     | 3449345 | 41731
+POSITIVE               | 1     | 1569    | 261  
+
+-- labeled rows and positives per month and model (1.1s)
+SELECT date_format(obs_date, 'yyyy-MM') AS month, model, count(*) AS labeled, sum(label) AS positives
+FROM lakehouse.smart.gold_features WHERE mr2_run_id = 'full-20261202T200850Z' AND label IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2;
+month   | model         | labeled | positives
+--------+---------------+---------+----------
+2025-01 | ST12000NM0008 | 590969  | 208      
+2025-01 | ST8000DM002   | 281134  | 73       
+2025-01 | ST8000NM0055  | 418939  | 186      
+2025-02 | ST12000NM0008 | 533456  | 203      
+2025-02 | ST8000DM002   | 253237  | 122      
+2025-02 | ST8000NM0055  | 377079  | 268      
+2025-03 | ST12000NM0008 | 456727  | 210      
+2025-03 | ST8000DM002   | 216663  | 103      
+2025-03 | ST8000NM0055  | 322710  | 196      
+
+-- disk end status from MR1 profiles (disappearance is not a failure) (0.3s)
+SELECT end_status, count(*) AS disks, round(avg(coverage), 4) AS avg_coverage, sum(gap_days) AS gap_days,
+       sum(duplicates_dropped) AS duplicates_dropped
+FROM lakehouse.smart.silver_disk_profiles WHERE mr1_run_id = 'full-20261202T200850Z' GROUP BY end_status ORDER BY end_status;
+end_status    | disks | avg_coverage | gap_days | duplicates_dropped
+--------------+-------+--------------+----------+-------------------
+ACTIVE_AT_END | 41438 | 0.9989       | 4067     | 0                 
+DISAPPEARED   | 54    | 0.9086       | 439      | 0                 
+FAILED        | 264   | 0.9753       | 204      | 0                 
+
+-- metadata: gold snapshots (0.2s)
+SELECT committed_at, snapshot_id, parent_id, operation, summary['added-records'] AS added_records,
+       summary['total-records'] AS total_records
+FROM lakehouse.smart.gold_features.snapshots ORDER BY committed_at;
+committed_at               | snapshot_id         | parent_id           | operation | added_records | total_records
+---------------------------+---------------------+---------------------+-----------+---------------+--------------
+2026-12-02 20:06:22.128000 | 6211777726075724713 | NULL                | delete    | NULL          | 0            
+2026-12-02 20:06:23.778000 | 6737152812317920360 | 6211777726075724713 | append    | 176151        | 176151       
+2026-12-02 20:16:10.868000 | 1679001155469776596 | 6737152812317920360 | delete    | NULL          | 176151       
+2026-12-02 20:16:22.215000 | 9008852980192147819 | 1679001155469776596 | append    | 3741208       | 3917359      
+
+-- metadata: gold partitions (0.2s)
+SELECT partition, record_count, file_count FROM lakehouse.smart.gold_features.partitions ORDER BY partition;
+partition               | record_count | file_count
+------------------------+--------------+-----------
+Row(obs_date_month=660) | 1421109      | 2         
+Row(obs_date_month=661) | 1209856      | 2         
+Row(obs_date_month=662) | 1286394      | 1         
+
+-- metadata: gold data files (0.2s)
+SELECT count(*) AS data_files, sum(record_count) AS records, sum(file_size_in_bytes) AS bytes
+FROM lakehouse.smart.gold_features.files;
+data_files | records | bytes   
+-----------+---------+---------
+5          | 3917359 | 25709605
+
+-- metadata: silver history (current ancestors) (0.2s)
+SELECT made_current_at, snapshot_id, parent_id, is_current_ancestor
+FROM lakehouse.smart.silver_observations.history ORDER BY made_current_at;
+made_current_at            | snapshot_id         | parent_id           | is_current_ancestor
+---------------------------+---------------------+---------------------+--------------------
+2026-12-02 20:06:13.569000 | 8027911973172589196 | NULL                | True               
+2026-12-02 20:06:17.152000 | 7003535841328780074 | 8027911973172589196 | True               
+2026-12-02 20:06:19.159000 | 5516529077963456628 | 7003535841328780074 | True               
+2026-12-02 20:15:52.953000 | 3249583302175967726 | 5516529077963456628 | True               
+2026-12-02 20:16:01.146000 | 1772379624564270232 | 3249583302175967726 | True               
+2026-12-02 20:16:07.145000 | 154132731619927424  | 1772379624564270232 | True               
+
+-- trace of one failed disk in gold (pseudonymised identifier) (0.6s)
+SELECT substr(sha2(serial_number, 256), 1, 12) AS disk_pseudo, obs_date, smart_5_raw_last, smart_187_raw_last,
+       smart_197_raw_last, smart_198_raw_last, label, label_status
+FROM lakehouse.smart.gold_features
+WHERE mr2_run_id = 'full-20261202T200850Z' AND serial_number = (SELECT min(serial_number) FROM lakehouse.smart.silver_disk_profiles
+                                             WHERE mr1_run_id = 'full-20261202T200850Z' AND failure = 1)
+ORDER BY obs_date DESC LIMIT 10;
+disk_pseudo  | obs_date   | smart_5_raw_last | smart_187_raw_last | smart_197_raw_last | smart_198_raw_last | label | label_status
+-------------+------------+------------------+--------------------+--------------------+--------------------+-------+-------------
+bb52c76a0e4d | 2025-01-12 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-11 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-10 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-09 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-08 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-07 | 0                | 0                  | 0                  | 0                  | 1     | POSITIVE    
+bb52c76a0e4d | 2025-01-06 | 0                | 0                  | 0                  | 0                  | 0     | NEGATIVE    
+bb52c76a0e4d | 2025-01-05 | 0                | 0                  | 0                  | 0                  | 0     | NEGATIVE    
+bb52c76a0e4d | 2025-01-04 | 0                | 0                  | 0                  | 0                  | 0     | NEGATIVE    
+bb52c76a0e4d | 2025-01-03 | 0                | 0                  | 0                  | 0                  | 0     | NEGATIVE    
+

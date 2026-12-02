@@ -1,0 +1,156 @@
+{
+ "model": "RandomForestClassifier",
+ "params": {
+  "n_estimators": 300,
+  "max_depth": 12,
+  "min_samples_leaf": 20,
+  "max_features": "sqrt",
+  "class_weight": "balanced_subsample",
+  "n_jobs": -1,
+  "random_state": 42
+ },
+ "baseline": "DummyClassifier(most_frequent)",
+ "numeric_features": [
+  "obs_count_7d",
+  "days_since_prev_obs",
+  "smart_5_raw_last",
+  "smart_5_raw_missing",
+  "smart_5_raw_mean7",
+  "smart_5_raw_diff7",
+  "smart_9_raw_last",
+  "smart_9_raw_missing",
+  "smart_9_raw_mean7",
+  "smart_9_raw_diff7",
+  "smart_187_raw_last",
+  "smart_187_raw_missing",
+  "smart_187_raw_mean7",
+  "smart_187_raw_diff7",
+  "smart_188_raw_last",
+  "smart_188_raw_missing",
+  "smart_188_raw_mean7",
+  "smart_188_raw_diff7",
+  "smart_194_raw_last",
+  "smart_194_raw_missing",
+  "smart_194_raw_mean7",
+  "smart_194_raw_diff7",
+  "smart_197_raw_last",
+  "smart_197_raw_missing",
+  "smart_197_raw_mean7",
+  "smart_197_raw_diff7",
+  "smart_198_raw_last",
+  "smart_198_raw_missing",
+  "smart_198_raw_mean7",
+  "smart_198_raw_diff7"
+ ],
+ "categorical_features": [
+  "model"
+ ],
+ "excluded_features": [
+  "history_days"
+ ],
+ "exclusion_reason": "history_days counts days since the first observation inside the extracted period: with a chronological split it encodes the calendar position (train 0-40, test 69-83) rather than the disk age, which smart_9_raw (power-on hours) already provides.",
+ "threshold": 0.7730081088693601,
+ "threshold_rule": "maximize F1 on the validation period",
+ "horizon_days": 7,
+ "purge_days": 7,
+ "split": {
+  "train": [
+   "2025-01-01",
+   "2025-02-10"
+  ],
+  "validation": [
+   "2025-02-18",
+   "2025-03-03"
+  ],
+  "test": [
+   "2025-03-11",
+   "2025-03-24"
+  ]
+ },
+ "rows": {
+  "train": 1706938,
+  "validation": 581427,
+  "test": 580956
+ },
+ "train_rows_after_sampling": 427255,
+ "negative_sample_rate_train": 0.25,
+ "seed": 42,
+ "censored_rows_excluded": 290294,
+ "fit_seconds": 32.19,
+ "lineage": {
+  "export": "/workspace/data/ml/full-20261202T202443Z/gold_export",
+  "gold_snapshot": 5705095615438639037,
+  "run_id": "full-20261202T202443Z",
+  "dataset_id": "bb2025q1_full",
+  "exported_rows": 3741208
+ },
+ "versions": {
+  "python": "3.8.10",
+  "scikit-learn": "1.3.2",
+  "pandas": "2.0.3",
+  "numpy": "1.24.4"
+ },
+ "top_feature_importances": [
+  [
+   "num__smart_187_raw_mean7",
+   0.171
+  ],
+  [
+   "num__smart_187_raw_last",
+   0.16605
+  ],
+  [
+   "num__smart_5_raw_mean7",
+   0.10158
+  ],
+  [
+   "num__smart_5_raw_last",
+   0.09284
+  ],
+  [
+   "num__smart_9_raw_mean7",
+   0.05682
+  ],
+  [
+   "num__smart_9_raw_last",
+   0.05535
+  ],
+  [
+   "num__smart_187_raw_diff7",
+   0.05397
+  ],
+  [
+   "num__smart_5_raw_diff7",
+   0.04421
+  ],
+  [
+   "num__smart_194_raw_mean7",
+   0.04363
+  ],
+  [
+   "num__smart_194_raw_last",
+   0.02913
+  ],
+  [
+   "num__smart_188_raw_last",
+   0.02532
+  ],
+  [
+   "num__smart_188_raw_mean7",
+   0.02271
+  ],
+  [
+   "num__smart_198_raw_last",
+   0.02045
+  ],
+  [
+   "num__smart_197_raw_last",
+   0.01971
+  ],
+  [
+   "num__smart_198_raw_mean7",
+   0.01596
+  ]
+ ],
+ "warning": "EXPERIMENTAL SCORE - pedagogical 7-day classifier (Backblaze 2025 Q1 subset); not a calibrated failure probability and not an operational maintenance decision."
+}

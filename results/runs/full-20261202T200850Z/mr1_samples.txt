@@ -1,0 +1,12 @@
+--- sample cleaned
+serial_number,obs_date,model,capacity_bytes,failure,smart_5_raw,smart_9_raw,smart_187_raw,smart_188_raw,smart_194_raw,smart_197_raw,smart_198_raw,missing_attr_count,dup_count,source_file,source_offset
+ZA100HN7,2025-01-01,ST8000DM002,8001563222016,0,0,74663,0,0,27,0,0,0,1,2025-01-01.csv,1628208
+ZA100HN7,2025-01-02,ST8000DM002,8001563222016,0,0,74687,0,0,27,0,0,0,1,2025-01-02.csv,1627781
+ZA100HN7,2025-01-03,ST8000DM002,8001563222016,0,0,74711,0,0,27,0,0,0,1,2025-01-03.csv,1627300
+--- sample profiles
+serial_number,model,models_seen,first_date,last_date,n_obs,span_days,coverage,gap_days,max_gap_days,duplicates_dropped,failure,failure_date,obs_after_failure,end_status,smart_5_raw_missing_rate,smart_5_raw_min,smart_5_raw_max,smart_5_raw_mean,smart_9_raw_missing_rate,smart_9_raw_min,smart_9_raw_max,smart_9_raw_mean,smart_187_raw_missing_rate,smart_187_raw_min,smart_187_raw_max,smart_187_raw_mean,smart_188_raw_missing_rate,smart_188_raw_min,smart_188_raw_max,smart_188_raw_mean,smart_194_raw_missing_rate,smart_194_raw_min,smart_194_raw_max,smart_194_raw_mean,smart_197_raw_missing_rate,smart_197_raw_min,smart_197_raw_max,smart_197_raw_mean,smart_198_raw_missing_rate,smart_198_raw_min,smart_198_raw_max,smart_198_raw_mean
+ZA100HN7,ST8000DM002,1,2025-01-01,2025-03-31,90,90,1.0000,0,0,0,0,,0,ACTIVE_AT_END,0.0000,0,0,0.0000,0.0000,74663,76798,75731.1111,0.0000,0,0,0.0000,0.0000,0,0,0.0000,0.0000,26,28,26.9667,0.0000,0,0,0.0000,0.0000,0,0,0.0000
+ZA100HNW,ST8000DM002,1,2025-01-01,2025-03-31,90,90,1.0000,0,0,0,0,,0,ACTIVE_AT_END,0.0000,8,8,8.0000,0.0000,74781,76922,75852.8333,0.0000,0,0,0.0000,0.0000,0,0,0.0000,0.0000,24,27,25.2111,0.0000,0,0,0.0000,0.0000,0,0,0.0000
+ZA100HS4,ST8000DM002,1,2025-01-01,2025-03-31,90,90,1.0000,0,0,0,0,,0,ACTIVE_AT_END,0.0000,0,0,0.0000,0.0000,74791,76920,75854.9889,0.0000,0,0,0.0000,0.0000,0,0,0.0000,0.0000,30,40,31.6667,0.0000,0,0,0.0000,0.0000,0,0,0.0000
+--- sample rejected
+reason	source_file	source_offset	detail	record

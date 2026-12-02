@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>tn.isima.p01</groupId>
+  <artifactId>p01-mapreduce</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>P01 SMART MapReduce jobs (MR1 profiling/validation, MR2 temporal features/labels)</name>
+
+  <properties>
+    <!-- bytecode runnable by the Hadoop 3.3.6 runtime (Java 8 or 11) -->
+    <maven.compiler.release>8</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <hadoop.version>3.3.6</hadoop.version>
+    <junit.version>5.10.2</junit.version>
+  </properties>
+
+  <dependencies>
+    <!-- provided by the cluster at runtime; also gives LocalJobRunner to the tests -->
+    <dependency>
+      <groupId>org.apache.hadoop</groupId>
+      <artifactId>hadoop-client</artifactId>
+      <version>${hadoop.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration><compilerArgs><arg>-Xlint:all,-options,-serial</arg></compilerArgs></configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <redirectTestOutputToFile>true</redirectTestOutputToFile>
+          <trimStackTrace>false</trimStackTrace>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- two runnable job JARs: common + mr1, common + mr2 (Main-Class = driver) -->
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <executions>
+          <execution>
+            <id>mr1-jar</id>
+            <phase>package</phase>
+            <goals><goal>jar</goal></goals>
+            <configuration>
+              <classifier>mr1</classifier>
+              <includes><include>tn/isima/p01/common/**</include><include>tn/isima/p01/mr1/**</include></includes>
+              <archive><manifest><mainClass>tn.isima.p01.mr1.Mr1Driver</mainClass></manifest></archive>
+            </configuration>
+          </execution>
+          <execution>
+            <id>mr2-jar</id>
+            <phase>package</phase>
+            <goals><goal>jar</goal></goals>
+            <configuration>
+              <classifier>mr2</classifier>
+              <includes><include>tn/isima/p01/common/**</include><include>tn/isima/p01/mr2/**</include></includes>
+              <archive><manifest><mainClass>tn.isima.p01.mr2.Mr2Driver</mainClass></manifest></archive>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
