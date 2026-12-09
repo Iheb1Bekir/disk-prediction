@@ -1,0 +1,14 @@
+{
+  "pseudo": "9bb643af5bb7",
+  "date": "2025-03-31",
+  "note": "Values read on 2026-12-03 from each zone of run full-20261202T202443Z (grep on the raw CSV and HDFS outputs, spark-sql on Iceberg, ranking CSV).",
+  "steps": [
+    {"etape": "1. Source", "composant": "CSV Backblaze extrait", "donnee": "data/raw/bb2025q1_full/2025-03-31.csv, octet 9 221 589 : modèle ST12000NM0008, failure 0, SMART 5 = 25 352, 187 = 295, 197 = 16 (197 colonnes d'origine)"},
+    {"etape": "2. Zone brute", "composant": "HDFS", "donnee": "/p01/raw/bb2025q1_full/2025-03-31.csv, lecture seule (r--r--r--), SHA-256 identique au manifeste"},
+    {"etape": "3. Validation", "composant": "MR1 sur YARN", "donnee": "ligne nettoyée : 12 colonnes utiles, missing_attr_count 0, dup_count 1, source 2025-03-31.csv @ 9 221 589"},
+    {"etape": "4. Silver", "composant": "Iceberg (Spark SQL)", "donnee": "silver_observations : même ligne, ingest_batch = batch-2-append, source_offset 9 221 589"},
+    {"etape": "5. Variables", "composant": "MR2 sur YARN", "donnee": "smart_187 last 295, mean7 174,14, diff7 232 ; smart_5 diff7 21 384 ; label NULL (CENSORED_END_OF_PERIOD)"},
+    {"etape": "6. Gold", "composant": "Iceberg (Spark SQL)", "donnee": "gold_features : mêmes valeurs ; export ML au snapshot 5705095615438639037"},
+    {"etape": "7. Score", "composant": "scikit-learn (modèle rechargé)", "donnee": "score 0,9868 > seuil 0,7730, rang 1/41 438 ; issue inconnue (fin de période) ; score EXPÉRIMENTAL"}
+  ]
+}

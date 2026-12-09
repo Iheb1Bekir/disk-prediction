@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART Risk Console — P01 hard-drive failure prediction</title>
+<meta name="description" content="Operator console of the P01 pipeline: which hard drives to inspect first, model quality, MapReduce run and Iceberg lakehouse.">
+<style>
+:root{--bg:#060a14;--bg2:#0b1222;--panel:rgba(255,255,255,.035);--line:rgba(148,163,184,.16);--text:#e2e8f0;--muted:#9aa7bd;
+--cyan:#22d3ee;--violet:#a78bfa;--red:#fb7185;--amber:#fbbf24;--green:#34d399;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);
+background:radial-gradient(1200px 600px at 85% -10%,rgba(167,139,250,.14),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(34,211,238,.10),transparent 60%),var(--bg)}
+a{color:var(--cyan)}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(6,10,20,.78);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:.3px}.logo b{color:var(--cyan)}
+.meta{color:var(--muted);font:12px var(--mono)}
+.badge{font:600 11px var(--mono);padding:3px 8px;border-radius:99px;border:1px solid rgba(251,191,36,.5);color:var(--amber)}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{color:var(--text)}
+main{max-width:1280px;margin:auto;padding:20px}
+section{margin:26px 0}
+h2{font-size:20px;margin:0 0 4px}h2 span{color:var(--cyan)}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi .v{font:700 26px var(--mono);color:#fff}.kpi .l{color:var(--muted);font-size:12.5px}.kpi .v small{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input[type=search],select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+label.chk{color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+.tablewrap{overflow:auto;max-height:620px;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+thead th{position:sticky;top:0;background:#0d1528;z-index:1}
+th button{all:unset;cursor:pointer;color:var(--muted);font-weight:600}th button:focus-visible{outline:2px solid var(--cyan)}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:rgba(34,211,238,.08)}
+td.mono,.mono{font-family:var(--mono)}
+.err{color:var(--red);font-weight:700}
+.risk{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.risk i{display:block;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--violet),var(--red));width:var(--w)}
+.detail h3{margin:0 0 2px;font:700 18px var(--mono)}
+.detail dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0}
+.detail dt{color:var(--muted);font-size:13px}.detail dd{margin:0;font-family:var(--mono);text-align:right}
+.note{font-size:12.5px;color:var(--muted)}
+.hbar{display:grid;grid-template-columns:minmax(120px,260px) 1fr auto;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.hbar .t{height:10px;border-radius:9px;background:rgba(148,163,184,.12);overflow:hidden}
+.hbar .t i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.hbar .t.base i{background:#64748b}
+.hbar .n{font-family:var(--mono);color:#fff}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font:13px var(--mono);text-align:center}
+.cm div{padding:10px;border-radius:8px;background:var(--bg2)}.cm .h{background:none;color:var(--muted);font-family:inherit}
+.cm .ok{border:1px solid rgba(52,211,153,.45)}.cm .ko{border:1px solid rgba(251,113,133,.45)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;counter-reset:s}
+.timeline .card{position:relative;padding-top:26px}.timeline .card:before{counter-increment:s;content:"0" counter(s);position:absolute;top:8px;left:16px;font:700 11px var(--mono);color:var(--violet)}
+.timeline b{font:700 20px var(--mono);display:block}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font:12.5px/1.5 var(--mono);color:#cbd5e1}
+figure{margin:0}figure img{width:100%;border-radius:10px;background:#fff}figcaption{color:var(--muted);font-size:12.5px;margin-top:6px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 20px;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">SMART <b>Risk Console</b></div>
+  <div class="meta" id="runmeta"></div>
+  <span class="badge" title="Training negatives were under-sampled: scores rank risk, they are not calibrated probabilities.">EXPERIMENTAL · ranking, not probabilities</span>
+  <nav aria-label="Sections"><a href="#inspect">Inspect</a><a href="#quality">Model</a><a href="#run">Pipeline</a><a href="#lake">Lakehouse</a><a href="../">Project ↗</a></nav>
+</div></header>
+<main>
+<section aria-label="Key figures"><div class="kpis" id="kpis"></div></section>
+
+<section id="inspect">
+  <h2><span>01</span> Disks to inspect first</h2>
+  <p class="sub" id="inspectsub"></p>
+  <div class="grid2">
+    <div class="card">
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search serial or model…" aria-label="Search serial or model">
+        <select id="model" aria-label="Filter by drive model"></select>
+        <label class="chk"><input type="checkbox" id="above"> above alert threshold only</label>
+        <span class="note" id="count"></span>
+      </div>
+      <div class="tablewrap"><table id="rank"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Red values = error counters (SMART 5, 187, 197, 198) above zero. Click a row for details.</p>
+    </div>
+    <aside class="card detail" id="detail" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="quality">
+  <h2><span>02</span> Model quality on unseen weeks</h2>
+  <p class="sub" id="qualitysub"></p>
+  <div class="grid3">
+    <div class="card"><h3>PR-AUC — test period</h3><div id="prbars"></div><p class="note" id="ci"></p></div>
+    <div class="card"><h3>Confusion matrix — test</h3><div class="cm" id="cm"></div><p class="note" id="cmnote"></p></div>
+    <div class="card"><h3>Honest limits</h3><ul class="note" id="notes"></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Random forest vs majority baseline</h3><div class="tablewrap"><table id="mtable"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Test metrics per drive model</h3><div class="tablewrap"><table id="permodel"></table></div></div>
+  <div class="grid3" style="margin-top:14px" id="figs"></div>
+</section>
+
+<section id="run">
+  <h2><span>03</span> Pipeline run</h2>
+  <p class="sub" id="runsub"></p>
+  <div class="grid2">
+    <div class="card"><h3>Stage durations</h3><div id="stages"></div></div>
+    <div class="card"><h3>MR2 label status (7-day horizon)</h3><div id="labels"></div></div>
+  </div>
+  <div class="grid3" style="margin-top:14px" id="counters"></div>
+</section>
+
+<section id="lake">
+  <h2><span>04</span> Iceberg lakehouse</h2>
+  <p class="sub">Silver observations are loaded in two batches, so each batch is an Iceberg snapshot that can be queried back in time.</p>
+  <div class="timeline" id="timeline"></div>
+  <pre id="sql"></pre>
+</section>
+</main>
+<footer>
+  Data refreshed with <code>python -I scripts/export_web_data.py --run results/runs/&lt;run-id&gt;</code> · <span id="gen"></span><br>
+  Data: Backblaze Drive Stats · P01 — ISIMA · <a href="../">Project portfolio</a>
+</footer>
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.P01_DATA, $ = s => document.querySelector(s);
+const f = n => n == null ? "—" : Number(n).toLocaleString("en-US");
+const p = (x, d = 1) => x == null ? "—" : (100 * x).toFixed(d) + " %";
+const r = (x, d = 3) => x == null ? "—" : Number(x).toFixed(d);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M = D.metrics, RF = M.random_forest, BL = M.baseline_majority, ds = D.dataset, lab = D.labels;
+const ERR = ["smart_5_raw_last","smart_187_raw_last","smart_197_raw_last","smart_198_raw_last"];
+const SMART = {smart_5_raw_last:"5 · Reallocated sectors", smart_9_raw_last:"9 · Power-on hours", smart_187_raw_last:"187 · Reported uncorrectable",
+  smart_188_raw_last:"188 · Command timeout (raw)", smart_194_raw_last:"194 · Temperature °C", smart_197_raw_last:"197 · Current pending sectors", smart_198_raw_last:"198 · Offline uncorrectable"};
+const date = (D.ranking[0] || {}).obs_date;
+
+$("#runmeta").textContent = `run ${D.run_id} · ${D.dataset_id} · ${ds.period ? ds.period.start + " → " + ds.period.end : ""}`;
+$("#gen").textContent = "generated " + D.generated_utc;
+
+const kpis = [
+  [f(ds.disks), "drives monitored"], [f(ds.rows), "daily SMART records"], [f(ds.failed_disks), "drives failed in the quarter"],
+  [f(lab.label_status && lab.label_status.POSITIVE), "positive 7-day labels"],
+  [`${r(RF.test.pr_auc)} <small>vs ${r(BL.test.pr_auc, 4)}</small>`, "test PR-AUC vs baseline"],
+  [r(RF.test.precision_at_100, 2), "precision of the top-100 alerts (test)"]];
+$("#kpis").innerHTML = kpis.map(([v, l]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+// ---- ranking
+$("#inspectsub").textContent = `Top ${D.ranking.length} drives by 7-day failure risk on ${date} (${D.ranking_file}). No follow-up exists after the last day: this list is a forward-looking prediction to check on site.`;
+const models = [...new Set(D.ranking.map(x => x.model))].sort();
+$("#model").innerHTML = `<option value="">All models</option>` + models.map(m => `<option>${esc(m)}</option>`).join("");
+const cols = [["rank","#"],["serial_number","Serial","l"],["model","Model","l"],["risk_score","Risk"],
+  ["smart_5_raw_last","S5"],["smart_187_raw_last","S187"],["smart_197_raw_last","S197"],["smart_198_raw_last","S198"],["smart_194_raw_last","°C"],["smart_9_raw_last","Hours"]];
+let sortKey = "rank", sortDir = 1, selected = D.ranking[0];
+$("#rank thead").innerHTML = "<tr>" + cols.map(([k, t, c]) => `<th class="${c || ""}" scope="col"><button data-k="${k}">${t}</button></th>`).join("") + "</tr>";
+$("#rank thead").addEventListener("click", e => { const k = e.target.dataset.k; if (!k) return; sortDir = sortKey === k ? -sortDir : (k === "rank" ? 1 : -1); sortKey = k; draw(); });
+function rows() {
+  const q = $("#q").value.trim().toLowerCase(), m = $("#model").value, above = $("#above").checked;
+  return D.ranking.filter(x => (!q || (x.serial_number + " " + x.model).toLowerCase().includes(q)) && (!m || x.model === m) && (!above || String(x.above_threshold) === "True"))
+    .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+}
+function draw() {
+  const list = rows();
+  $("#count").textContent = `${list.length} / ${D.ranking.length} drives`;
+  $("#rank tbody").innerHTML = list.map(x => `<tr tabindex="0" data-s="${esc(x.serial_number)}" class="${x === selected ? "sel" : ""}">` + cols.map(([k, , c]) => {
+    const v = x[k];
+    if (k === "risk_score") return `<td><span class="risk"><i style="--w:${Math.round(v * 70)}px"></i><span class="mono">${r(v)}</span></span></td>`;
+    const cls = (ERR.includes(k) && v > 0 ? "err " : "") + (c || "mono");
+    return `<td class="${cls}">${typeof v === "number" && k !== "rank" ? f(v) : esc(v)}</td>`;
+  }).join("") + "</tr>").join("");
+  detail();
+}
+function pick(el) { const tr = el.closest("tr"); if (!tr) return; selected = D.ranking.find(x => x.serial_number === tr.dataset.s); draw(); }
+$("#rank tbody").addEventListener("click", e => pick(e.target));
+$("#rank tbody").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e.target); } });
+["#q", "#model", "#above"].forEach(s => $(s).addEventListener("input", draw));
+function detail() {
+  const x = selected; if (!x) { $("#detail").innerHTML = ""; return; }
+  const errs = ERR.filter(k => x[k] > 0).length;
+  $("#detail").innerHTML = `<div class="note">Rank #${x.rank} · ${esc(x.obs_date)}</div><h3>${esc(x.serial_number)}</h3>
+   <div class="note">${esc(x.model)} · pseudo-id ${esc(x.disk_pseudo)}</div>
+   <div class="hbar" style="grid-template-columns:90px 1fr auto"><span>Risk score</span><span class="t"><i style="--w:${(x.risk_score * 100).toFixed(1)}%"></i></span><span class="n">${r(x.risk_score)}</span></div>
+   <p class="note">${String(x.above_threshold) === "True" ? "Above" : "Below"} the alert threshold (${r(RF.test.threshold)} chosen on validation) · ${errs} of 4 error counters above zero · ≈ ${(x.smart_9_raw_last / 8766).toFixed(1)} years powered on.</p>
+   <dl>${Object.entries(SMART).map(([k, t]) => `<dt>SMART ${t}</dt><dd class="${ERR.includes(k) && x[k] > 0 ? "err" : ""}">${f(x[k])}</dd>`).join("")}</dl>
+   <p class="note">Outcome: ${esc(x.outcome_status)} — the quarter ends on this day, so the true 7-day outcome is unknown. Model status: ${esc(x.warning)}.</p>`;
+}
+draw();
+
+// ---- model quality
+const T = RF.test, V = RF.validation, B = M.test_bootstrap_by_disk || RF.test_bootstrap_by_disk, DD = M.disk_disjoint;
+$("#qualitysub").textContent = `${D.model_config.model} (${D.model_config.params.n_estimators} trees, depth ${D.model_config.params.max_depth}) trained on the past, tested on later weeks after a 7-day purge. Test: ${f(T.n)} disk-days, ${f(T.positives)} positives (prevalence ${p(T.prevalence, 3)}).`;
+const pr = [["Random forest", T.pr_auc, ""], ["Majority baseline (= prevalence)", BL.test.pr_auc, "base"], ["Disk-disjoint check", DD && DD.test.pr_auc, ""]];
+$("#prbars").innerHTML = pr.map(([t, v, c]) => `<div class="hbar"><span>${t}</span><span class="t ${c}"><i style="--w:${Math.max(0.6, v / T.pr_auc * 100)}%"></i></span><span class="n">${r(v, 4)}</span></div>`).join("")
+  + `<p class="note">${(T.pr_auc / BL.test.pr_auc).toFixed(0)}× the baseline PR-AUC · ROC-AUC ${r(T.roc_auc)}</p>`;
+$("#ci").textContent = B ? `95 % bootstrap interval by disk (${B.resamples} resamples): ${r(B.pr_auc_p2_5)} – ${r(B.pr_auc_p97_5)}.` : "";
+const cm = T.confusion_matrix;
+$("#cm").innerHTML = `<div class="h"></div><div class="h">predicted no-fail</div><div class="h">predicted fail</div>
+  <div class="h">real no-fail</div><div class="ok">${f(cm.tn)}</div><div class="ko">${f(cm.fp)}</div>
+  <div class="h">real fail ≤ 7 d</div><div class="ko">${f(cm.fn)}</div><div class="ok">${f(cm.tp)}</div>`;
+$("#cmnote").textContent = `Threshold ${r(T.threshold)} · precision ${p(T.precision)} · recall ${p(T.recall)} · false alarm rate ${p(T.false_alarm_rate, 3)}.`;
+$("#notes").innerHTML = [...D.error_notes, ...(M.notes || [])].map(n => `<li>${esc(n)}</li>`).join("");
+const mrow = [["Precision", "precision", p], ["Recall", "recall", p], ["F1", "f1", r], ["PR-AUC", "pr_auc", x => r(x, 4)], ["ROC-AUC", "roc_auc", r], ["Precision@100", "precision_at_100", r], ["False alarm rate", "false_alarm_rate", x => p(x, 3)]];
+$("#mtable").innerHTML = `<thead><tr><th class="l">Metric</th><th>RF validation</th><th>RF test</th><th>Baseline test</th></tr></thead><tbody>` +
+  mrow.map(([t, k, fm]) => `<tr><td class="l">${t}</td><td class="mono">${fm(V[k])}</td><td class="mono">${fm(T[k])}</td><td class="mono">${fm(BL.test[k])}</td></tr>`).join("") + "</tbody>";
+const pm = M.test_by_model || {};
+$("#permodel").innerHTML = `<thead><tr><th class="l">Model</th><th>Disk-days</th><th>Positives</th><th>PR-AUC</th><th>ROC-AUC</th><th>Recall</th><th>Precision@100</th></tr></thead><tbody>` +
+  Object.entries(pm).map(([m, x]) => `<tr><td class="l">${esc(m)}</td><td class="mono">${f(x.n)}</td><td class="mono">${f(x.positives)}</td><td class="mono">${r(x.pr_auc)}</td><td class="mono">${r(x.roc_auc)}</td><td class="mono">${p(x.recall)}</td><td class="mono">${r(x.precision_at_100, 2)}</td></tr>`).join("") + "</tbody>";
+const cap = {"img/pr_curves.png": "Precision-recall curves (validation and test)", "img/feature_importance.png": "Feature importance of the random forest", "img/confusion_matrix_test.png": "Confusion matrix on the test period"};
+$("#figs").innerHTML = D.figures.map(s => `<figure class="card"><img src="${s}" alt="${cap[s] || s}" loading="lazy"><figcaption>${cap[s] || s}</figcaption></figure>`).join("");
+
+// ---- pipeline run
+const st = Object.entries(D.stage_seconds), tot = st.reduce((a, [, v]) => a + v, 0), mx = Math.max(...st.map(([, v]) => v));
+$("#runsub").textContent = `${ds.files} daily files (${(ds.bytes / 1e6).toFixed(1)} MB) processed end to end in ${Math.round(tot / 60)} min ${tot % 60} s on one Docker host — one command, no manual step.`;
+$("#stages").innerHTML = st.map(([k, v]) => `<div class="hbar"><span title="${esc(k)}">${esc(k.replace(/ \(.*\)/, ""))}</span><span class="t"><i style="--w:${v / mx * 100}%"></i></span><span class="n">${v} s</span></div>`).join("");
+const ls = Object.entries(lab.label_status || {}), lmax = Math.max(...ls.map(([, v]) => v));
+$("#labels").innerHTML = ls.map(([k, v]) => `<div class="hbar"><span>${esc(k)}</span><span class="t ${k === "POSITIVE" ? "" : "base"}"><i style="--w:${Math.max(v ? 0.6 : 0, Math.sqrt(v / lmax) * 100)}%"></i></span><span class="n">${f(v)}</span></div>`).join("")
+  + `<p class="note">Bar length uses a square-root scale so that the ${f(lab.label_status && lab.label_status.POSITIVE)} positives stay visible. Positive rate among labelled rows: ${p(lab.positive_rate_labeled, 3)}.</p>`;
+const job = (name, j) => `<div class="card"><h3>${name} <span class="note mono">${esc(j.meta.job_id || "")}</span></h3>
+  <p class="note">${f(j.facts.map_tasks)} map / ${f(j.facts.reduce_tasks)} reduce tasks · HDFS read ${(j.facts.hdfs_bytes_read / 1e6).toFixed(1)} MB · written ${(j.facts.hdfs_bytes_written / 1e6).toFixed(1)} MB · ${(j.meta.elapsed_ms / 1000).toFixed(1)} s</p>
+  ${Object.entries(j.groups).map(([g, c]) => `<table><thead><tr><th class="l">${esc(g)}</th><th></th></tr></thead><tbody>${Object.entries(c).map(([k, v]) => `<tr><td class="l">${esc(k)}</td><td class="mono">${f(v)}</td></tr>`).join("")}</tbody></table>`).join("")}</div>`;
+$("#counters").innerHTML = job("MR1 · validation & profiling", D.mr1) + job("MR2 · features & 7-day labels", D.mr2);
+
+// ---- lakehouse
+const L = D.lakehouse;
+$("#timeline").innerHTML = [
+  [f(L.rows_after_batch1), "silver rows after batch 1", `snapshot ${L.snap_batch1}`],
+  [f(L.batch2_rows), "rows appended from " + L.append_date, "second snapshot (append)"],
+  [f(Number(L.expected_silver_rows)), "silver rows validated", "count = MR1 valid records"],
+  [f(Number(L.expected_gold_rows)), "gold feature rows", `snapshot ${L.gold_snapshot}`],
+  [f(L.exported_rows), "rows exported to the ML stage", "gold export"]]
+  .map(([v, t, s]) => `<div class="card"><b>${v}</b>${t}<div class="note mono">${esc(s)}</div></div>`).join("");
+$("#sql").textContent = `-- time travel: the silver table as it was after batch 1
+SELECT count(*) FROM lakehouse.smart.silver_observations VERSION AS OF ${L.snap_batch1};   -- ${f(L.rows_after_batch1)}
+SELECT count(*) FROM lakehouse.smart.silver_observations;                                  -- ${f(Number(L.expected_silver_rows))}
+SELECT snapshot_id, operation, summary['added-records'] FROM lakehouse.smart.silver_observations.snapshots;`;
+})();
+</script>
+</body>
+</html>

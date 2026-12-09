@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>MR1 sur YARN : chemins qualité (jeu de test JUnit)</b> &nbsp;—&nbsp; extrait verbatim de results/quality_demo_yarn.txt</div>
+<pre>    MR1 rejected by reason
+        DATE_FILE_MISMATCH=1
+        DUPLICATE_SERIAL_DATE=1
+        INVALID_DATE=2
+        INVALID_FAILURE=1
+        INVALID_NUMBER=1
+        MALFORMED_FIELD_COUNT=1
+        MISSING_SERIAL=1
+        OUT_OF_PERIOD=1
+
+[quality] rejected records by reason (TSV journal /p01/staging/mr1/quality-demo-2/rejected):
+[quality]         1 DATE_FILE_MISMATCH
+[quality]         1 DUPLICATE_SERIAL_DATE
+[quality]         2 INVALID_DATE
+[quality]         1 INVALID_FAILURE
+[quality]         1 INVALID_NUMBER
+[quality]         1 MALFORMED_FIELD_COUNT
+[quality]         1 MISSING_SERIAL
+[quality]         1 OUT_OF_PERIOD
+[quality] cleaned record of DISK_A on 2025-01-04 (file without smart_187_raw -&gt; empty field, never 0):
+[quality]   DISK_A,2025-01-04,ST4000DM000,4000787030016,0,0,,0,1,1,2025-01-04.csv,74
+[quality] DISK_B duplicates on 2025-01-02 (kept: fewest missing values; dup_count=2):
+[quality]   DISK_B,2025-01-02,ST4000DM000,4000787030016,0,16,1,4,0,2,2025-01-02.csv,346
+<span class="ok">[quality] T03 OK: the 6 MR1 profiles computed on YARN are identical to the hand-computed reference</span></pre></body></html>

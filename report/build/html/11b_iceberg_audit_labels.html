@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>Iceberg gold : audit des labels, positifs par mois et modèle, statut des disques</b> &nbsp;—&nbsp; extrait verbatim de logs/full-20261202T202443Z/pipeline.log</div>
+<pre>[sql] label audit in gold: positives, negatives, censored  (1.2s)
+label_status           | label | rows_   | disks
+-----------------------+-------+---------+------
+CENSORED_END_OF_PERIOD | NULL  | 290294  | 41506
+NEGATIVE               | 0     | 3449345 | 41731
+POSITIVE               | 1     | 1569    | 261  
+[sql] labeled rows and positives per month and model  (2.5s)
+month   | model         | labeled | positives
+--------+---------------+---------+----------
+2025-01 | ST12000NM0008 | 590969  | 208      
+2025-01 | ST8000DM002   | 281134  | 73       
+2025-01 | ST8000NM0055  | 418939  | 186      
+2025-02 | ST12000NM0008 | 533456  | 203      
+2025-02 | ST8000DM002   | 253237  | 122      
+2025-02 | ST8000NM0055  | 377079  | 268      
+2025-03 | ST12000NM0008 | 456727  | 210      
+2025-03 | ST8000DM002   | 216663  | 103      
+2025-03 | ST8000NM0055  | 322710  | 196      
+[sql] disk end status from MR1 profiles (disappearance is not a failure)  (0.4s)
+end_status    | disks | avg_coverage | gap_days | duplicates_dropped
+--------------+-------+--------------+----------+-------------------
+ACTIVE_AT_END | 41438 | 0.9989       | 4067     | 0                 
+DISAPPEARED   | 54    | 0.9086       | 439      | 0                 
+FAILED        | 264   | 0.9753       | 204      | 0                 </pre></body></html>

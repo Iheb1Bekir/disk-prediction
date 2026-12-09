@@ -1,0 +1,15 @@
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.isima.p01.common.CommonTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.662 s -- in tn.isima.p01.common.CommonTest
+[INFO] Running tn.isima.p01.mr1.Mr1Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.271 s -- in tn.isima.p01.mr1.Mr1Test
+[INFO] Running tn.isima.p01.mr2.Mr2Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.491 s -- in tn.isima.p01.mr2.Mr2Test
+[INFO] Results:
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- jar:3.4.1:jar (default-jar) @ p01-mapreduce ---
+[INFO] --- jar:3.4.1:jar (mr1-jar) @ p01-mapreduce ---
+[INFO] --- jar:3.4.1:jar (mr2-jar) @ p01-mapreduce ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
