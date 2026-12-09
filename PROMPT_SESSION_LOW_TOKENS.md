@@ -6,7 +6,8 @@ replace the last line with your task. In Claude Code you can also lower the effo
 ```text
 CONTEXT (already done — do not re-explore, do not re-read whole files):
 - Project P01 (ISIMA Big Data): D:\Claude\p01-smart-lakehouse, GitHub Iheb1Bekir/disk-prediction
-  (branch main), site https://iheb1bekir.github.io/disk-prediction/ (Pages from /docs).
+  (branch main), site https://iheb1bekir.github.io/disk-prediction/ (Pages serves branch gh-pages = docs/; after a change on main:
+  git push -f origin $(git subtree split --prefix=docs main):refs/heads/gh-pages).
 - Team: Iheb BEKIR, Med Abderrahmen ESSAFI. Reference run: results/runs/full-20261202T202443Z.
 - Facts: 3,741,472 rows, 41,756 drives, 264 failures, 90 days (Backblaze Q1 2025, 3 models); MR1 0 rejected;
   MR2 labels POSITIVE 1,569 / NEGATIVE 3,449,345; Iceberg 2,454,982 + 1,286,490 rows (2 snapshots);
