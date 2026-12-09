@@ -22,6 +22,7 @@ The lesson: with 0.05 % positives, accuracy means nothing. PR-AUC, precision of 
 
 🎥 75-second video below (sound on 🔊)
 🔗 Code, report, slides and the live Risk Console: https://iheb1bekir.github.io/disk-prediction/
+💻 GitHub: https://github.com/Iheb1Bekir/disk-prediction
 
 Data: Backblaze Drive Stats (Q1 2025).
 
@@ -44,6 +45,7 @@ et des limites assumées (certaines pannes sont silencieuses) comptent davantage
 
 🎥 Vidéo de 75 secondes ci-dessous (avec le son 🔊)
 🔗 Code, rapport, slides et la Risk Console : https://iheb1bekir.github.io/disk-prediction/
+💻 GitHub : https://github.com/Iheb1Bekir/disk-prediction
 
 Données : Backblaze Drive Stats (T1 2025).
 
