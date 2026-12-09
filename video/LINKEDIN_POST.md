@@ -1,6 +1,7 @@
 # LinkedIn post — P01 video
 
-**Upload:** `docs/video/P01_LinkedIn.mp4` (1080×1350, 58 s, H.264/AAC, 13 MB; captions are burned in, so it works muted).
+**Upload:** `docs/video/P01_LinkedIn.mp4` (1080×1350, 77 s, H.264/AAC, ~17 MB, natural voice-over; key words are on screen, so it also works muted).
+**Captions:** when uploading, add `docs/video/P01_LinkedIn.srt` as the caption file (LinkedIn → video settings → captions).
 Thumbnail: `docs/video/poster.jpg`. Post it as a native video (not a link), then put the link in the text.
 Tag your partner by typing `@` and choosing his profile; tag ISIMA and your supervisor the same way if you wish.
 
@@ -19,7 +20,7 @@ For our Big Data project at ISIMA, Med Abderrahmen ESSAFI and I built a one-comm
 The lesson: with 0.05 % positives, accuracy means nothing. PR-AUC, precision of the top alerts and honest limits
 (some failures are silent) matter more.
 
-🎥 One-minute video below
+🎥 75-second video below (sound on 🔊)
 🔗 Code, report, slides and the live Risk Console: https://iheb1bekir.github.io/disk-prediction/
 
 Data: Backblaze Drive Stats (Q1 2025).
@@ -41,7 +42,7 @@ seule commande, qui transforme 3,7 millions de mesures SMART brutes en une liste
 La leçon : avec 0,05 % de positifs, l'exactitude ne veut rien dire. La PR-AUC, la précision des premières alertes
 et des limites assumées (certaines pannes sont silencieuses) comptent davantage.
 
-🎥 Vidéo d'une minute ci-dessous
+🎥 Vidéo de 75 secondes ci-dessous (avec le son 🔊)
 🔗 Code, rapport, slides et la Risk Console : https://iheb1bekir.github.io/disk-prediction/
 
 Données : Backblaze Drive Stats (T1 2025).
