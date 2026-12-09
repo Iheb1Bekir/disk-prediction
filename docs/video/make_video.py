@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Render the P01 LinkedIn video: 1080x1350 (4:5), 30 fps, 58 s, H.264 + AAC.
+"""Render the P01 LinkedIn video: 1080x1350 (4:5), 30 fps, ~70 s, H.264 + AAC, natural voice-over and .srt captions.
 
 Every screen is a real screenshot of the project and every number is a measured result of
-results/runs/full-20261202T202443Z. The soundtrack is synthesised here (no third-party music).
+results/runs/full-20261202T202443Z. The music is synthesised here; the voice is a Microsoft neural voice
+fetched through edge-tts (online, cached in build/voice).
 Usage: python -I docs/video/make_video.py      (needs ffmpeg on PATH and Windows fonts)
 """
 import os
@@ -86,7 +87,7 @@ def chip(label, color=CYAN, size=30):
     return im
 
 
-def chips(lay, labels, y, lt, t0, step=0.22, size=30, color=CYAN, maxw=980):
+def chips(lay, labels, y, lt, t0, step=0.22, size=30, color=CYAN, maxw=980, times=None):
     ims = [chip(s, color, size) for s in labels]
     rows, row, wsum = [], [], 0
     for im in ims:
@@ -100,7 +101,7 @@ def chips(lay, labels, y, lt, t0, step=0.22, size=30, color=CYAN, maxw=980):
     for r, row in enumerate(rows):
         x = (W - (sum(im.width for im in row) + 14 * (len(row) - 1))) // 2
         for im in row:
-            put(lay, im, x, y + r * (im.height + 14), lt, t0 + step * i)
+            put(lay, im, x, y + r * (im.height + 14), lt, times[i] if times else t0 + step * i)
             x += im.width + 14
             i += 1
 
@@ -173,22 +174,179 @@ def card(lay, path, box, lt, t0, dur_scene, mode="cover", crop=None, pan=(0.5, 0
     lay.alpha_composite(view, (x, yy))
 
 
+# ------------------------------------------------------------------ voice-over (Microsoft neural voice via edge-tts)
+SR = 44100
+VOICE_NAME = "en-US-AndrewMultilingualNeural"
+# (scene, text, rate, pitch, volume, pause before in s): prosody changes line by line make the voice rise and fall
+VO_LINES = [
+    (0, "Hard drives fail. Every single day.", "-6%", "-2Hz", "+0%", 0.0),
+    (0, "So... what if we could see it coming, a whole week before it happens?", "+0%", "+3Hz", "+0%", 0.35),
+    (1, "Three point seven million daily health records. Forty-one thousand drives. Ninety days. "
+        "And only two hundred and sixty-four failures.", "+4%", "+0Hz", "+0%", 0.0),
+    (1, "A needle... in a haystack.", "-8%", "-3Hz", "+0%", 0.3),
+    (2, "So we built the whole pipeline, end to end, and it runs with one single command.", "+6%", "+3Hz", "+0%", 0.0),
+    (2, "HDFS. MapReduce. Iceberg. Machine learning.", "+8%", "+1Hz", "+0%", 0.25),
+    (3, "Two MapReduce jobs in Java, on YARN. Every record checked, zero rejected. "
+        "And seven-day failure labels, with zero leakage.", "+3%", "+0Hz", "+0%", 0.0),
+    (4, "Everything lands in an Apache Iceberg lakehouse, with snapshots, so we can literally travel back in time.",
+     "+0%", "+2Hz", "+0%", 0.0),
+    (5, "Then comes the real test.", "-5%", "-2Hz", "+0%", 0.0),
+    (5, "A random forest, on weeks it has never seen before.", "+0%", "+0Hz", "+0%", 0.2),
+    (5, "Two hundred and six times better than the baseline.", "-6%", "+5Hz", "+10%", 0.45),
+    (6, "And no, we didn't cheat.", "+2%", "+2Hz", "+0%", 0.0),
+    (6, "Chronological split. Drives the model never saw. Two full runs, and exactly zero differences.",
+     "+4%", "+0Hz", "+0%", 0.2),
+    (7, "Then we turned it into a tool you can actually use: a risk console that shows which drives to check first.",
+     "+4%", "+2Hz", "+0%", 0.0),
+    (7, "Portfolio, report, slides: all public on GitHub.", "+4%", "+1Hz", "+0%", 0.25),
+    (8, "Link in the comments.", "+0%", "+1Hz", "+0%", 0.3),
+    (8, "So tell me... what would you predict next?", "-4%", "+4Hz", "+0%", 0.4),
+]
+VOICE = WAVE = None
+CUES, SUBS = {}, []
+
+
+def cue(scene, key, default):
+    return CUES.get((scene, key), default)
+
+
+def synth(i, text, rate, pitch, volume):
+    """Synthesise one line (cached in build/voice); return mono audio and [(seconds, word)]."""
+    import asyncio
+    import hashlib
+    import json
+    vdir = os.path.join(BUILD, "voice")
+    os.makedirs(vdir, exist_ok=True)
+    key = hashlib.sha1(f"{VOICE_NAME}|{text}|{rate}|{pitch}|{volume}".encode()).hexdigest()[:10]
+    mp3, js = os.path.join(vdir, f"{i:02d}_{key}.mp3"), os.path.join(vdir, f"{i:02d}_{key}.json")
+    if not (os.path.exists(mp3) and os.path.exists(js)):
+        import edge_tts
+
+        async def run():
+            com = edge_tts.Communicate(text, VOICE_NAME, rate=rate, pitch=pitch, volume=volume, boundary="WordBoundary")
+            words = []
+            with open(mp3, "wb") as f:
+                async for ch in com.stream():
+                    if ch["type"] == "audio":
+                        f.write(ch["data"])
+                    elif ch["type"] == "WordBoundary":
+                        words.append((ch["offset"] / 1e7, ch["text"]))
+            return words
+
+        import time
+        for attempt in range(5):  # the free service sometimes closes the connection: retry with back-off
+            try:
+                words = asyncio.run(run())
+                break
+            except Exception as exc:
+                if attempt == 4:
+                    raise
+                print(f"line {i}: {type(exc).__name__}, retry in {3 * 2 ** attempt} s", flush=True)
+                time.sleep(3 * 2 ** attempt)
+        with open(js, "w", encoding="utf-8") as f:
+            json.dump(words, f)
+    with open(js, encoding="utf-8") as f:
+        words = json.load(f)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).astype(np.float64)
+    loud = np.nonzero(np.abs(a) > 0.02 * np.abs(a).max())[0]
+    s0, s1 = max(0, loud[0] - int(0.03 * SR)), min(len(a), loud[-1] + int(0.15 * SR))
+    return a[s0:s1], [(w - s0 / SR, t) for w, t in words]
+
+
+def movavg(x, k):
+    c = np.cumsum(np.insert(x, 0, 0.0))
+    y = (c[k:] - c[:-k]) / k
+    return np.pad(y, (k // 2, len(x) - len(y) - k // 2), mode="edge")
+
+
+RATE_BOOST = 10  # every line a little faster: tighter pacing for social video
+
+
+def plan_voice(min_durs, lead=0.25, tail=0.45):
+    """Time every scene to its spoken lines; build the voice track, the word cues and the subtitles."""
+    global VOICE
+    clips = [(sc, gap, text) + synth(i, text, f"{int(r.rstrip('%')) + RATE_BOOST:+d}%", p, v) for i, (sc, text, r, p, v, gap) in enumerate(VO_LINES)]
+    bounds, placed, t = [], [], 0.0
+    for s, mind in enumerate(min_durs):
+        cur, n = lead, 0
+        for sc, gap, text, audio, words in clips:
+            if sc != s:
+                continue
+            cur += gap
+            CUES[(s, f"line{n}")] = cur
+            for off, w in words:
+                CUES.setdefault((s, w.lower().strip(".,?!:;…")), cur + off)
+            placed.append((t + cur, audio))
+            SUBS.append((t + cur, t + cur + len(audio) / SR, text))
+            cur += len(audio) / SR
+            n += 1
+        dur = max(mind, cur + (tail if s < len(min_durs) - 1 else 2.4))
+        bounds.append((t, t + dur))
+        t += dur
+    VOICE = np.zeros(int(t * SR))
+    for st, audio in placed:
+        a = int(st * SR)
+        VOICE[a:a + len(audio)] += audio[:len(VOICE) - a]
+    dry = VOICE.copy()  # a little room (three early reflections) so the voice does not sound boxed in
+    for dl, g in [(0.023, 0.10), (0.041, 0.07), (0.067, 0.045)]:
+        k = int(dl * SR)
+        VOICE[k:] += g * dry[:-k]
+    VOICE /= np.abs(VOICE).max() + 1e-9
+    return bounds, t
+
+
+BARS = 31
+SHAPE = np.exp(-np.linspace(-1.7, 1.7, BARS) ** 2)
+_bars = np.zeros(BARS)
+_brng = np.random.default_rng(3)
+
+
+def wave_levels():
+    hop = SR // FPS
+    n = len(VOICE) // hop
+    rms = np.sqrt(np.mean(VOICE[:n * hop].reshape(n, hop) ** 2, axis=1))
+    ref = np.percentile(rms[rms > 1e-3], 90) if (rms > 1e-3).any() else 1.0
+    return np.clip(rms / ref, 0, 1.15)
+
+
+def draw_wave(fr, i):
+    """Equaliser bars that move with the voice."""
+    global _bars
+    lv = WAVE[i] if i < len(WAVE) else 0.0
+    _bars = np.maximum(lv * SHAPE * (0.5 + 0.5 * _brng.random(BARS)), _bars * 0.7)
+    d = ImageDraw.Draw(fr)
+    bw, gap, cy, hmax = 8, 7, 1262, 36
+    x0 = (W - (BARS * bw + (BARS - 1) * gap)) // 2
+    for b in range(BARS):
+        h = max(2, int(_bars[b] * hmax))
+        f = b / (BARS - 1)
+        col = tuple(int(CYAN[c] * (1 - f) + VIOLET[c] * f) for c in range(3)) + (255,)
+        x = x0 + b * (bw + gap)
+        d.rounded_rectangle([x, cy - h, x + bw, cy + h], 4, fill=col)
+
+
 # ------------------------------------------------------------------ scenes (lay, local time, duration)
 def s_hook(lay, lt, d):
     put(lay, text("Hard drives fail.", 100), "c", 360, lt, 0.2)
-    put(lay, text("Every day, in every data centre.", 58, SEMI, MUTED), "c", 490, lt, 1.0)
-    put(lay, text("Can we see it coming", 84), "c", 690, lt, 2.0)
-    put(lay, text([("7 days", CYAN), (" before?", WHITE)], 116), "c", 790, lt, 2.6)
+    put(lay, text("Every day, in every data centre.", 58, SEMI, MUTED), "c", 490, lt, cue(0, "every", 1.0))
+    q = cue(0, "line1", 2.0)
+    put(lay, text("Can we see it coming", 84), "c", 690, lt, q)
+    put(lay, text([("7 days", CYAN), (" before?", WHITE)], 116), "c", 790, lt, cue(0, "week", q + 0.6) - 0.1)
 
 
 def s_data(lay, lt, d):
     put(lay, kicker("THE DATA · BACKBLAZE DRIVE STATS · Q1 2025"), "c", 250, lt, 0.0)
-    v = int(round(3741472 * ease((lt - 0.3) / 1.8)))
-    put(lay, text(f"{v:,}", 150, MONOB, CYAN, cache=False), "c", 320, lt, 0.2, dy=0)
-    put(lay, text("daily SMART records", 56, SEMI, MUTED), "c", 520, lt, 0.5)
-    chips(lay, ["41,756 drives", "90 days", "264 failures"], 650, lt, 1.9, step=0.3, size=40)
-    put(lay, text([("Only ", WHITE), ("0.05%", RED), (" of disk-days come", WHITE)], 54), "c", 850, lt, 3.2)
-    put(lay, text("right before a failure.", 54), "c", 930, lt, 3.4)
+    c3 = cue(1, "three", 0.3)
+    v = int(round(3741472 * ease((lt - c3) / 1.8)))
+    put(lay, text(f"{v:,}", 150, MONOB, CYAN, cache=False), "c", 320, lt, 0.1, dy=0)
+    put(lay, text("daily SMART records", 56, SEMI, MUTED), "c", 520, lt, c3 + 0.4)
+    times = [cue(1, "forty-one", cue(1, "forty", 1.9)), cue(1, "ninety", 2.2), cue(1, "two", 2.5)]
+    chips(lay, ["41,756 drives", "90 days", "264 failures"], 650, lt, 0, size=40, times=times)
+    n = cue(1, "line1", 3.2)
+    put(lay, text([("Only ", WHITE), ("0.05%", RED), (" of disk-days come", WHITE)], 54), "c", 850, lt, n)
+    put(lay, text("right before a failure.", 54), "c", 930, lt, n + 0.2)
 
 
 def s_arch(lay, lt, d):
@@ -196,17 +354,19 @@ def s_arch(lay, lt, d):
     put(lay, text("One command.", 82), "c", 205, lt, 0.1)
     put(lay, text([("Full ", WHITE), ("Big Data", CYAN), (" stack.", WHITE)], 82), "c", 300, lt, 0.3)
     card(lay, os.path.join(IMG, "01_workflow.png"), (60, 450, 960, 560), lt, 0.5, d, mode="contain", pan=(0.5, 0.5, 0.5, 0.5))
-    chips(lay, ["HDFS", "MapReduce · Java", "YARN", "Apache Iceberg", "Spark SQL", "scikit-learn", "Docker"], 1060, lt, 1.3, step=0.2)
+    chips(lay, ["HDFS", "MapReduce · Java", "YARN", "Apache Iceberg", "Spark SQL", "scikit-learn", "Docker"], 1060, lt,
+          cue(2, "line1", 1.3), step=0.28)
 
 
 def s_mr(lay, lt, d):
     put(lay, kicker("HADOOP MAPREDUCE · JAVA"), "c", 165, lt, 0.0)
     put(lay, text("2 MapReduce jobs", 80), "c", 205, lt, 0.1)
-    put(lay, text([("running on ", WHITE), ("YARN", CYAN)], 80), "c", 298, lt, 0.3)
+    put(lay, text([("running on ", WHITE), ("YARN", CYAN)], 80), "c", 298, lt, min(1.2, cue(3, "yarn", 0.3)))
     card(lay, os.path.join(IMG, "ui_08_yarn_app_mr1.png"), (60, 440, 960, 520), lt, 0.5, d, pan=(0.0, 0.0, 0.6, 0.3))
-    bullet(lay, [("MR1  ", CYAN), ("3,741,472 records validated · 0 rejected", WHITE)], 1005, lt, 1.6, icon=False)
-    bullet(lay, [("MR2  ", VIOLET), ("secondary sort → 7-day features", WHITE)], 1070, lt, 2.2, icon=False)
-    bullet(lay, "leakage-free labels · 12 JUnit tests", 1135, lt, 2.8)
+    bullet(lay, [("MR1  ", CYAN), ("3,741,472 records validated · 0 rejected", WHITE)], 1005, lt, cue(3, "every", 1.6), icon=False)
+    bullet(lay, [("MR2  ", VIOLET), ("secondary sort → 7-day features", WHITE)], 1070, lt,
+           cue(3, "seven-day", cue(3, "seven", 2.2)), icon=False)
+    bullet(lay, "leakage-free labels · 12 JUnit tests", 1135, lt, cue(3, "leakage", 2.8))
 
 
 def s_ice(lay, lt, d):
@@ -214,16 +374,17 @@ def s_ice(lay, lt, d):
     put(lay, text([("Apache ", WHITE), ("Iceberg", CYAN)], 84), "c", 205, lt, 0.1)
     put(lay, text("snapshots · time travel · checks", 52, SEMI, MUTED), "c", 310, lt, 0.3)
     card(lay, os.path.join(IMG, "ui_09_iceberg_hdfs.png"), (60, 430, 960, 520), lt, 0.5, d, pan=(0.0, 0.0, 0.4, 0.4))
-    bullet(lay, "2 batches → 2 snapshots of the silver table", 1000, lt, 1.5)
-    bullet(lay, "VERSION AS OF → 2,454,982 rows back in time", 1068, lt, 2.0)
-    bullet(lay, "3,741,472 rows, checked against MapReduce", 1136, lt, 2.5)
+    bullet(lay, "2 batches → 2 snapshots of the silver table", 1000, lt, cue(4, "snapshots", 1.5))
+    bullet(lay, "VERSION AS OF → 2,454,982 rows back in time", 1068, lt, cue(4, "travel", 2.0))
+    bullet(lay, "3,741,472 rows, checked against MapReduce", 1136, lt, cue(4, "time", 2.5) + 0.3)
 
 
 def s_ml(lay, lt, d):
     put(lay, kicker("MACHINE LEARNING · RANDOM FOREST"), "c", 190, lt, 0.0)
     put(lay, text([("PR-AUC on ", WHITE), ("unseen weeks", CYAN)], 70), "c", 235, lt, 0.1)
     x0, bw, bh = 90, 900, 46
-    for i, (label, val, col, t0) in enumerate([("Majority baseline", 0.0005, (100, 116, 139), 0.5), ("Random forest", 0.108, None, 1.2)]):
+    for i, (label, val, col, t0) in enumerate([("Majority baseline", 0.0005, (100, 116, 139), 0.5),
+                                               ("Random forest", 0.108, None, cue(5, "random", 1.2))]):
         y = 410 + i * 170
         put(lay, text(label, 40, SEMI, MUTED), x0, y, lt, t0, dy=0)
         g = ease((lt - t0 - 0.2) / 1.4)
@@ -243,32 +404,36 @@ def s_ml(lay, lt, d):
                 ImageDraw.Draw(m).rounded_rectangle([0, 0, wbar - 1, bh - 1], bh // 2, fill=255)
                 bar.putalpha(m)
             lay.alpha_composite(bar, (x0, y + 62))
-    put(lay, text("206×", 230, MONOB, CYAN), "c", 760, lt, 3.2, dur=0.35, dy=60)
-    put(lay, text("the baseline PR-AUC", 52, SEMI), "c", 1010, lt, 3.5)
-    put(lay, text("ROC-AUC 0.90 · top-100 alerts: 30 % precision", 36, SEMI, MUTED), "c", 1100, lt, 4.4)
+    pop = cue(5, "two", 3.2) - 0.05
+    put(lay, text("206×", 230, MONOB, CYAN), "c", 760, lt, pop, dur=0.35, dy=60)
+    b = cue(5, "baseline", pop + 0.4)
+    put(lay, text("the baseline PR-AUC", 52, SEMI), "c", 1010, lt, b)
+    put(lay, text("ROC-AUC 0.90 · top-100 alerts: 30 % precision", 36, SEMI, MUTED), "c", 1100, lt, b + 0.6)
 
 
 def s_honest(lay, lt, d):
     put(lay, kicker("HONEST EVALUATION"), "c", 230, lt, 0.0)
     put(lay, text("Measured,", 96), "c", 275, lt, 0.1)
-    put(lay, text("not marketed.", 96, BOLD, CYAN), "c", 385, lt, 0.35)
+    put(lay, text("not marketed.", 96, BOLD, CYAN), "c", 385, lt, cue(6, "cheat", 0.35))
     lines = ["Chronological split + 7-day purge", "Disk-disjoint check: PR-AUC 0.080",
              "19 of 59 failures flagged ≤ 7 days ahead", "2 full runs · 50 checks · 0 differences"]
-    for i, s in enumerate(lines):
-        bullet(lay, s, 590 + i * 118, lt, 1.0 + 0.6 * i, size=40, x=120)
+    a, b, c4 = cue(6, "chronological", 1.0), cue(6, "drives", 1.6), cue(6, "two", 2.8)
+    for i, (s, t0) in enumerate(zip(lines, [a, b, (b + c4) / 2, c4])):
+        bullet(lay, s, 590 + i * 118, lt, t0, size=40, x=120)
 
 
 def s_product(lay, lt, d):
     put(lay, kicker("BUILT TO BE USED"), "c", 165, lt, 0.0)
     put(lay, text([("SMART ", WHITE), ("Risk Console", CYAN)], 82), "c", 205, lt, 0.1)
-    con = os.path.join(BUILD, "console_full.png")
-    port = os.path.join(BUILD, "portfolio_full.png")
-    card(lay, con, (60, 370, 960, 600), lt, 0.3, 3.6, crop=(0, 0, 1500, 940), pan=(0.0, 0.0, 0.3, 0.2), out_at=3.2)
-    put(lay, text("The 25 drives to inspect first,", 44, SEMI), "c", 1020, lt, 0.8, out_at=3.2)
-    put(lay, text("built from the real run outputs.", 44, SEMI, MUTED), "c", 1080, lt, 1.0, out_at=3.2)
-    card(lay, port, (60, 370, 960, 600), lt, 3.4, d, crop=(0, 0, 1500, 940), pan=(0.0, 0.0, 0.2, 0.3))
-    put(lay, text("Portfolio · report · slides · code", 44, SEMI), "c", 1020, lt, 3.7)
-    put(lay, text("all open on GitHub.", 44, SEMI, MUTED), "c", 1080, lt, 3.9)
+    con, port = os.path.join(BUILD, "console_full.png"), os.path.join(BUILD, "portfolio_full.png")
+    sw = cue(7, "line1", 3.4)
+    card(lay, con, (60, 370, 960, 600), lt, 0.3, sw + 0.3, crop=(0, 0, 1500, 940), pan=(0.0, 0.0, 0.3, 0.2), out_at=sw - 0.25)
+    r = cue(7, "risk", 0.8)
+    put(lay, text("The 25 drives to inspect first,", 44, SEMI), "c", 1020, lt, r, out_at=sw - 0.25)
+    put(lay, text("built from the real run outputs.", 44, SEMI, MUTED), "c", 1080, lt, r + 0.2, out_at=sw - 0.25)
+    card(lay, port, (60, 370, 960, 600), lt, sw, d, crop=(0, 0, 1500, 940), pan=(0.0, 0.0, 0.2, 0.3))
+    put(lay, text("Portfolio · report · slides · code", 44, SEMI), "c", 1020, lt, sw + 0.3)
+    put(lay, text("all public on GitHub.", 44, SEMI, MUTED), "c", 1080, lt, sw + 0.5)
 
 
 def s_outro(lay, lt, d):
@@ -285,10 +450,12 @@ def s_outro(lay, lt, d):
     put(lay, text("disk-prediction", 46, MONOB, CYAN), "c", 785, lt, 1.7, dy=0)
     put(lay, text("Data: Backblaze Drive Stats (Q1 2025)", 30, SEMI, MUTED), "c", 930, lt, 2.3)
     put(lay, text("#BigData  #Hadoop  #ApacheIceberg  #MachineLearning", 30, SEMI, VIOLET), "c", 1050, lt, 2.6)
+    put(lay, text("What would you predict next?", 44, SEMI), "c", 1115, lt, cue(8, "line1", 3.6))
 
 
-SCENES = [(0.0, 5.0, s_hook), (5.0, 11.0, s_data), (11.0, 17.5, s_arch), (17.5, 25.0, s_mr), (25.0, 31.0, s_ice),
-          (31.0, 39.0, s_ml), (39.0, 45.0, s_honest), (45.0, 51.5, s_product), (51.5, 58.0, s_outro)]
+SCENE_FUNCS = [s_hook, s_data, s_arch, s_mr, s_ice, s_ml, s_honest, s_product, s_outro]
+MIN_DURS = [5.0, 6.0, 6.5, 7.5, 6.0, 10.0, 6.0, 6.5, 6.5]
+SCENES = []
 
 
 def background():
@@ -325,6 +492,7 @@ def render(t):
             fn(lay, t - a, b - a)
             k = min(1.0, (t - a) / 0.35, (b - t) / 0.3)
             fr.alpha_composite(fade(lay, max(0.0, k)))
+    draw_wave(fr, int(round(t * FPS)))
     d = ImageDraw.Draw(fr)
     d.rectangle([0, H - 8, W, H], fill=(30, 41, 59, 255))
     pw = max(1, int(W * t / T_END))
@@ -332,81 +500,110 @@ def render(t):
     return fr.convert("RGB")
 
 
-# ------------------------------------------------------------------ soundtrack (synthesised)
-def music(path, T=T_END, sr=44100):
-    n = int(T * sr)
-    t = np.arange(n) / sr
-    out = np.zeros(n)
+# ------------------------------------------------------------------ soundtrack (synthesised) and mix
+def music_track(T, kick_from, hats_from, riser_at, hit_at):
+    n = int(T * SR)
+    t = np.arange(n) / SR
+    bed, fx = np.zeros(n), np.zeros(n)
     beat = 60 / 96
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
     chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
     seg = 8 * beat
-    starts = np.arange(0, T, seg)
-    for i, st in enumerate(starts):
-        a, b = int(st * sr), min(n, int((st + seg + 0.8) * sr))
+    for i, st in enumerate(np.arange(0, T, seg)):
+        a, b = int(st * SR), min(n, int((st + seg + 0.8) * SR))
         tt = t[a:b] - st
         env = np.minimum(1, tt / 0.9) * np.clip((seg + 0.8 - tt) / 1.0, 0, 1)
         for m in chords[i % 4]:
             for det, octv, amp in [(0, 0, 1), (0.1, 0, .55), (0, 12, .3), (-0.08, -12, .5)]:
                 f0 = hz(m + octv) * 2 ** (det / 12)
-                out[a:b] += amp * 0.045 * env * np.sin(2 * np.pi * f0 * tt + 0.4 * np.sin(2 * np.pi * 0.25 * tt))
-    def hit(tb, length, fn):
-        a, b = int(tb * sr), min(n, int((tb + length) * sr))
-        if a < n:
-            out[a:b] += fn(t[a:b] - tb)
+                bed[a:b] += amp * 0.045 * env * np.sin(2 * np.pi * f0 * tt + 0.4 * np.sin(2 * np.pi * 0.25 * tt))
     rng = np.random.default_rng(7)
-    for j, tb in enumerate(np.arange(5.0, T - 3.0, beat)):
+
+    def hit(buf, tb, length, fn):
+        a, b = int(tb * SR), min(n, int((tb + length) * SR))
+        if 0 <= a < n:
+            buf[a:b] += fn(t[a:b] - tb)
+
+    for tb in np.arange(4.0, T - 3.0, beat):
         root = hz(chords[int(tb // seg) % 4][0] - 24)
-        hit(tb, 0.5, lambda x, f=root: 0.16 * np.exp(-x * 6) * np.sin(2 * np.pi * f * x))
-        if 11.0 <= tb < T - 4.5:
-            hit(tb, 0.35, lambda x: 0.55 * np.exp(-x * 10) * np.sin(2 * np.pi * (45 * x + 80 / 30 * (1 - np.exp(-30 * x)))))
-        if 17.5 <= tb < T - 4.5:
-            hit(tb + beat / 2, 0.08, lambda x: 0.05 * np.exp(-x * 70) * np.diff(rng.standard_normal(len(x) + 1)))
-    a, b = int(29.6 * sr), int(31.0 * sr)
-    tt = t[a:b] - 29.6
-    out[a:b] += 0.10 * (tt / 1.4) ** 2 * np.sin(2 * np.pi * (200 * tt + 400 * tt ** 2))
-    hit(34.2, 1.6, lambda x: 0.7 * np.exp(-x * 2.5) * np.sin(2 * np.pi * 52 * x) + 0.08 * np.exp(-x * 20) * rng.standard_normal(len(x)))
-    out /= np.max(np.abs(out)) * 1.12
-    out *= np.minimum(1, t / 0.4) * np.clip((T - t) / 2.5, 0, 1)
-    left, right = out, np.roll(out, 280) * 0.97
-    pcm = (np.stack([left, right], 1) * 32767).astype("<i2")
+        hit(bed, tb, 0.5, lambda x, f=root: 0.16 * np.exp(-x * 6) * np.sin(2 * np.pi * f * x))
+        if kick_from <= tb < T - 4.5:
+            hit(bed, tb, 0.35, lambda x: 0.55 * np.exp(-x * 10) * np.sin(2 * np.pi * (45 * x + 80 / 30 * (1 - np.exp(-30 * x)))))
+        if hats_from <= tb < T - 4.5:
+            hit(bed, tb + beat / 2, 0.08, lambda x: 0.05 * np.exp(-x * 70) * np.diff(rng.standard_normal(len(x) + 1)))
+    a, b = int((riser_at - 1.4) * SR), int(riser_at * SR)
+    tt = t[a:b] - (riser_at - 1.4)
+    fx[a:b] += 0.10 * (tt / 1.4) ** 2 * np.sin(2 * np.pi * (200 * tt + 400 * tt ** 2))
+    hit(fx, hit_at, 1.6, lambda x: 0.7 * np.exp(-x * 2.5) * np.sin(2 * np.pi * 52 * x) + 0.08 * np.exp(-x * 20) * rng.standard_normal(len(x)))
+    pk = np.abs(bed).max() + 1e-9
+    return bed / pk, fx / pk
+
+
+def write_mix(path):
+    n = int(T_END * SR)
+    t = np.arange(n) / SR
+    bed, fx = music_track(T_END, SCENES[2][0], SCENES[3][0], SCENES[5][0], SCENES[5][0] + cue(5, "two", 3.2))
+    v = np.zeros(n)
+    v[:min(n, len(VOICE))] = VOICE[:n] * 0.9
+    env = movavg(np.abs(v), int(0.3 * SR))
+    ref = np.percentile(env[env > 1e-3], 50) if (env > 1e-3).any() else 1.0
+    duck = (1 - 0.72 * np.clip(env / ref, 0, 1)) * np.minimum(1, t / 0.3) * np.clip((T_END - t) / 2.0, 0, 1)
+    left = 0.40 * bed * duck + 0.45 * fx + v
+    right = 0.40 * np.roll(bed, 280) * duck + 0.45 * fx + v
+    pk = max(1.0, max(np.abs(left).max(), np.abs(right).max()) / 0.97)
+    pcm = (np.stack([left, right], 1) / pk * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
-        w.setframerate(sr)
+        w.setframerate(SR)
         w.writeframes(pcm.tobytes())
 
 
+def write_srt(path):
+    def ts(x):
+        ms = int(round(x * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    with open(path, "w", encoding="utf-8") as f:
+        for k, (a, b, s) in enumerate(SUBS, 1):
+            f.write(f"{k}\n{ts(a)} --> {ts(b)}\n{s}\n\n")
+
+
 def main():
-    global BG, GRID, PROG, TAG_L, TAG_R, CHECK
+    global BG, GRID, PROG, TAG_L, TAG_R, CHECK, SCENES, T_END, WAVE
     os.makedirs(BUILD, exist_ok=True)
+    bounds, T_END = plan_voice(MIN_DURS)
+    SCENES = [(a, b, fn) for (a, b), fn in zip(bounds, SCENE_FUNCS)]
+    WAVE = wave_levels()
     BG, GRID, PROG = background()
     TAG_L, TAG_R = text("P01 · SMART LAKEHOUSE", 26, MONOB, CYAN), text("ISIMA · BIG DATA", 26, MONO, MUTED)
     CHECK = check_icon()
     wav = os.path.join(BUILD, "music.wav")
-    music(wav)
+    write_mix(wav)
+    write_srt(os.path.join(HERE, "P01_LinkedIn.srt"))
     out = os.path.join(HERE, "P01_LinkedIn.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    sheet_t = [3.8, 9.8, 16.0, 23.8, 29.8, 37.5, 44.0, 48.0, 50.8, 56.5]
-    keep = {int(x * FPS): x for x in sheet_t}
+    sheet_t = [a + 0.85 * (b - a) for a, b, _ in SCENES] + [T_END - 0.5]
+    keep = {int(x * FPS) for x in sheet_t}
+    poster_i = int((SCENES[5][1] - 0.5) * FPS)
     thumbs = []
     for i in range(int(T_END * FPS)):
         fr = render(i / FPS)
         proc.stdin.write(fr.tobytes())
         if i in keep:
             thumbs.append(fr.resize((216, 270)))
-        if i == int(37.5 * FPS):
+        if i == poster_i:
             fr.save(os.path.join(HERE, "poster.jpg"), quality=88)
     proc.stdin.close()
     proc.wait()
     cs = Image.new("RGB", (216 * 5, 270 * 2))
-    for k, im in enumerate(thumbs):
+    for k, im in enumerate(thumbs[:10]):
         cs.paste(im, ((k % 5) * 216, (k // 5) * 270))
     cs.save(os.path.join(BUILD, "contact_sheet.jpg"), quality=85)
-    print("wrote", out, os.path.getsize(out) // 1024, "KiB; ffmpeg exit", proc.returncode)
+    print(f"wrote {out}: {T_END:.1f} s, {os.path.getsize(out) // 1024} KiB, ffmpeg exit {proc.returncode}")
+    print("scene starts:", " ".join(f"{a:.1f}" for a, _, _ in SCENES))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.494
+Hard drives fail. Every single day.
+
+2
+00:00:02.844 --> 00:00:06.788
+So... what if we could see it coming, a whole week before it happens?
+
+3
+00:00:07.488 --> 00:00:15.437
+Three point seven million daily health records. Forty-one thousand drives. Ninety days. And only two hundred and sixty-four failures.
+
+4
+00:00:15.737 --> 00:00:17.633
+A needle... in a haystack.
+
+5
+00:00:18.333 --> 00:00:22.740
+So we built the whole pipeline, end to end, and it runs with one single command.
+
+6
+00:00:22.990 --> 00:00:26.509
+HDFS. MapReduce. Iceberg. Machine learning.
+
+7
+00:00:27.209 --> 00:00:35.579
+Two MapReduce jobs in Java, on YARN. Every record checked, zero rejected. And seven-day failure labels, with zero leakage.
+
+8
+00:00:36.279 --> 00:00:41.952
+Everything lands in an Apache Iceberg lakehouse, with snapshots, so we can literally travel back in time.
+
+9
+00:00:42.652 --> 00:00:44.221
+Then comes the real test.
+
+10
+00:00:44.421 --> 00:00:47.959
+A random forest, on weeks it has never seen before.
+
+11
+00:00:48.409 --> 00:00:50.883
+Two hundred and six times better than the baseline.
+
+12
+00:00:52.652 --> 00:00:53.642
+And no, we didn't cheat.
+
+13
+00:00:53.842 --> 00:00:59.694
+Chronological split. Drives the model never saw. Two full runs, and exactly zero differences.
+
+14
+00:01:00.394 --> 00:01:05.583
+Then we turned it into a tool you can actually use: a risk console that shows which drives to check first.
+
+15
+00:01:05.833 --> 00:01:09.529
+Portfolio, report, slides: all public on GitHub.
+
+16
+00:01:10.529 --> 00:01:11.571
+Link in the comments.
+
+17
+00:01:11.971 --> 00:01:14.151
+So tell me... what would you predict next?
+
