@@ -17,6 +17,9 @@ measured evidence: [results/](results/).
 
 ## Showcase
 
+GitHub Pages serves the `gh-pages` branch, a copy of `docs/`. Publish a change with
+`git push -f origin $(git subtree split --prefix=docs main):refs/heads/gh-pages`.
+
 | | |
 |---|---|
 | Project portfolio (report, slides, evidence) | https://iheb1bekir.github.io/disk-prediction/ |
