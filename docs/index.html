@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P01 — Predicting hard-drive failures 7 days ahead | Hadoop MapReduce · Iceberg · ML</title>
+<meta name="description" content="Big Data project P01 (ISIMA): one-command pipeline from 3.7M raw SMART records to a Hadoop MapReduce + Apache Iceberg lakehouse and a RandomForest risk ranking. By Iheb BEKIR and Med Abderrahmen ESSAFI.">
+<meta property="og:title" content="P01 — Predicting hard-drive failures 7 days ahead">
+<meta property="og:description" content="HDFS → Java MapReduce on YARN → Apache Iceberg → RandomForest. 3,741,472 SMART records, 41,756 drives, one command.">
+<meta property="og:image" content="assets/slides/slide-01.jpg">
+<style>
+:root{--bg:#050913;--bg2:#0b1222;--panel:rgba(255,255,255,.04);--line:rgba(148,163,184,.16);--text:#e2e8f0;--muted:#9aa7bd;
+--cyan:#22d3ee;--violet:#a78bfa;--red:#fb7185;--green:#34d399;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);background:var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+ linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px) 0 0/48px 48px,
+ radial-gradient(1000px 600px at 90% 0%,rgba(167,139,250,.18),transparent 60%),radial-gradient(900px 600px at 0% 30%,rgba(34,211,238,.12),transparent 60%)}
+a{color:var(--cyan)}
+header{position:sticky;top:0;z-index:9;background:rgba(5,9,19,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav b{font:700 15px var(--mono);color:#fff}.nav b span{color:var(--cyan)}
+.nav nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}.nav nav a{color:var(--muted);text-decoration:none;font-size:14px}.nav nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+section{padding:64px 0 10px}
+.kicker{font:600 12px var(--mono);letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.06;margin:14px 0 16px;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(26px,3.4vw,38px);margin:8px 0 10px;letter-spacing:-.5px}
+h3{margin:0 0 6px;font-size:18px}
+.lead{font-size:clamp(17px,2vw,20px);color:#cbd5e1;max-width:860px}
+.muted,.note{color:var(--muted)}.note{font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 16px;border-radius:10px;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:600;background:var(--panel)}
+.btn.p{background:linear-gradient(90deg,#0891b2,#7c3aed);border:0}.btn:hover{filter:brightness(1.15)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font:700 30px var(--mono);color:#fff}.stat span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+ul.ticks{list-style:none;padding:0;margin:10px 0}ul.ticks li{padding-left:22px;position:relative;margin:7px 0}ul.ticks li:before{content:"▹";position:absolute;left:0;color:var(--cyan)}
+code,pre{font-family:var(--mono)}pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;color:#cbd5e1}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}td{font-family:var(--mono)}th{color:var(--muted);font-weight:600}
+.video{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:520px}
+.video video{display:block;width:100%;height:auto}
+.vrow{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;align-items:center}@media(max-width:860px){.vrow{grid-template-columns:1fr}}
+.arch{width:100%;height:auto}
+.pill{display:inline-block;font:600 12px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:2px}
+.bar{height:12px;border-radius:9px;background:rgba(148,163,184,.12);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.bar.base i{background:#64748b}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gallery a{display:block;text-decoration:none;color:var(--muted);font-size:13.5px}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#fff;transition:transform .2s}
+.gallery a:hover img{transform:translateY(-3px)}
+.deck{position:relative}.deck img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;aspect-ratio:16/9;background:#0b1222}
+.deckbar{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+.deckbar button{background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 14px;font:600 15px inherit;cursor:pointer}
+.deckbar button:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.thumbs img{height:62px;border-radius:6px;border:2px solid transparent;cursor:pointer;opacity:.6}.thumbs img.on{border-color:var(--cyan);opacity:1}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.team .card b{font-size:20px;display:block}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <b>P01<span>·</span>SMART</b>
+  <nav aria-label="Sections"><a href="#video">Video</a><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#mapreduce">MapReduce</a><a href="#lakehouse">Lakehouse</a><a href="#ml">ML</a><a href="#repro">Reproducibility</a><a href="#gallery">Gallery</a><a href="#slides">Slides</a><a href="#run">Run it</a><a href="console/">Console ↗</a></nav>
+</div></header>
+
+<main class="wrap">
+<section style="padding-top:70px">
+  <div class="kicker">ISIMA · Big Data project P01 · 2026</div>
+  <h1>Predicting hard-drive failures <em>7 days ahead</em> — from raw SMART logs to a lakehouse and a risk model.</h1>
+  <p class="lead">A reproducible, one-command pipeline: <b>HDFS</b> → two <b>Java MapReduce</b> jobs on <b>YARN</b> → an <b>Apache Iceberg</b> lakehouse → a <b>RandomForest</b> that ranks every drive by its risk of failing within a week.</p>
+  <div class="btns">
+    <a class="btn p" href="#video">▶ Watch the 60-second video</a>
+    <a class="btn" href="console/">Open the Risk Console</a>
+    <a class="btn" href="report/RAPPORT_P01.pdf">Report (PDF, FR)</a>
+    <a class="btn" href="slides/SOUTENANCE_P01.pdf">Slides (PDF, FR)</a>
+    <a class="btn" href="https://github.com/Iheb1Bekir/disk-prediction">GitHub</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>3,741,472</b><span>daily SMART records processed</span></div>
+    <div class="stat"><b>41,756</b><span>drives · 90 days · 264 failures</span></div>
+    <div class="stat"><b>0.108</b><span>test PR-AUC vs 0.0005 for the baseline (206×)</span></div>
+    <div class="stat"><b>50 / 0</b><span>reproducibility checks / differences between two full runs</span></div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="vrow">
+    <div class="video"><video controls preload="metadata" playsinline poster="video/poster.jpg"><source src="video/P01_LinkedIn.mp4" type="video/mp4">Your browser cannot play this video: <a href="video/P01_LinkedIn.mp4">download it</a>.</video></div>
+    <div>
+      <div class="kicker">The project in one minute</div>
+      <h2>From 1.5 GB of logs to a list of drives to check first.</h2>
+      <p class="muted">Every screen in the video is real: the Hadoop and YARN web UIs, the Iceberg warehouse on HDFS, the measured metrics and the Risk Console built from the run outputs.</p>
+      <span class="pill">Hadoop 3.3.6</span><span class="pill">MapReduce · Java</span><span class="pill">YARN</span><span class="pill">Spark SQL 3.5.5</span><span class="pill">Iceberg 1.8.1</span><span class="pill">scikit-learn 1.3.2</span><span class="pill">Docker Compose</span><span class="pill">JUnit 5</span>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="kicker">01 · Problem & data</div>
+  <h2>A needle in a haystack: 0.05 % of disk-days precede a failure.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Why it is hard</h3><ul class="ticks">
+      <li>Drives rarely fail, and often with little warning: only 1,569 of 3,450,914 labelled disk-days are positive.</li>
+      <li>Accuracy is meaningless (a model that never alerts is 99.95 % "accurate"), so we measure <b>PR-AUC</b>, precision@100 and event-level recall.</li>
+      <li>Goal: rank drives by 7-day failure risk so operators inspect the top of the list first.</li></ul></div>
+    <div class="card"><h3>The data — Backblaze Drive Stats, Q1 2025</h3><ul class="ticks">
+      <li>Full archive audited: 27,799,986 rows, 197 columns, 76 drive models, SHA-256 checked.</li>
+      <li>Deterministic selection of 3 models by SMART attribute availability: ST12000NM0008, ST8000NM0055, ST8000DM002.</li>
+      <li>90 daily files · 3,741,472 rows · 1,547 MB · 41,756 drives · 264 failures.</li>
+      <li>SMART 5, 9, 187, 188, 194, 197, 198 — reallocated sectors, power-on hours, uncorrectable errors, timeouts, temperature, pending sectors.</li></ul></div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="kicker">02 · Architecture</div>
+  <h2>One <code>docker compose</code> command runs the whole chain.</h2>
+  <div class="card">
+  <svg class="arch" viewBox="0 0 1120 360" role="img" aria-labelledby="archt">
+    <title id="archt">Architecture: Backblaze archive to HDFS raw zone, MR1 and MR2 MapReduce jobs on YARN, Iceberg silver and gold tables, Parquet export, RandomForest and risk ranking, all in Docker Compose.</title>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+    <rect x="8" y="8" width="1104" height="344" rx="18" fill="none" stroke="#334155" stroke-dasharray="6 6"/>
+    <text x="28" y="36" fill="#94a3b8" font-size="14" font-family="Consolas,monospace">docker compose · namenode · datanode · resourcemanager · nodemanager · builder (Maven) · pipeline (Spark SQL + Iceberg + Python)</text>
+    <g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle">
+      <g fill="#0b1222" stroke="url(#g)" stroke-width="1.6">
+        <rect x="30" y="70" width="170" height="96" rx="12"/><rect x="250" y="70" width="170" height="96" rx="12"/><rect x="470" y="70" width="170" height="96" rx="12"/>
+        <rect x="690" y="70" width="170" height="96" rx="12"/><rect x="910" y="70" width="180" height="96" rx="12"/>
+        <rect x="690" y="226" width="170" height="96" rx="12"/><rect x="470" y="226" width="170" height="96" rx="12"/><rect x="250" y="226" width="170" height="96" rx="12"/>
+      </g>
+      <g fill="#fff" font-size="16" font-weight="700">
+        <text x="115" y="104">Backblaze ZIP</text><text x="335" y="104">HDFS raw zone</text><text x="555" y="104">MR1 · YARN</text>
+        <text x="775" y="104">MR2 · YARN</text><text x="1000" y="104">Iceberg silver</text>
+        <text x="775" y="260">Iceberg gold</text><text x="555" y="260">RandomForest</text><text x="335" y="260">Risk ranking</text>
+      </g>
+      <g fill="#94a3b8" font-size="12.5">
+        <text x="115" y="128">SHA-256 · schema audit</text><text x="115" y="146">deterministic selection</text>
+        <text x="335" y="128">immutable load</text><text x="335" y="146">90 files · 1.5 GB</text>
+        <text x="555" y="128">validate · profile · dedupe</text><text x="555" y="146">90 maps / 4 reduces</text>
+        <text x="775" y="128">secondary sort (disk, date)</text><text x="775" y="146">7-day features + labels</text>
+        <text x="1000" y="128">Spark SQL · 2 batches</text><text x="1000" y="146">snapshots · time travel</text>
+        <text x="775" y="284">features + labels</text><text x="775" y="302">assertions · Parquet export</text>
+        <text x="555" y="284">chronological split</text><text x="555" y="302">7-day purge · 300 trees</text>
+        <text x="335" y="284">top-25 drives, last day</text><text x="335" y="302">→ Risk Console</text>
+      </g>
+      <g stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path d="M200 118H246"/><path d="M420 118H466"/><path d="M640 118H686"/><path d="M860 118H906"/>
+        <path d="M1000 166V274H864"/><path d="M690 274H644"/><path d="M470 274H424"/>
+      </g>
+    </g>
+  </svg></div>
+  <p class="note">Frozen versions: Hadoop 3.3.6 (HDFS, YARN, MapReduce), Maven 3.9.9 with JUnit 5.10.2, Spark 3.5.5, Iceberg 1.8.1 (Hadoop catalog on HDFS), Python with scikit-learn 1.3.2.</p>
+</section>
+
+<section id="mapreduce">
+  <div class="kicker">03 · Hadoop MapReduce (Java)</div>
+  <h2>Two jobs, every record accounted for.</h2>
+  <div class="grid2">
+    <div class="card"><h3>MR1 — validation & profiling</h3>
+      <table><tr><th>Counter</th><th>Value</th></tr><tr><td>Input lines</td><td>3,741,562</td></tr><tr><td>Valid records</td><td>3,741,472</td></tr><tr><td>Rejected records</td><td>0</td></tr><tr><td>Duplicate records dropped</td><td>0</td></tr><tr><td>Drives / failed drives</td><td>41,756 / 264</td></tr><tr><td>Records per reducer</td><td>926,675 – 941,164</td></tr></table>
+      <p class="note">90 map / 4 reduce tasks · 123.9 s · HDFS read 1,547.9 MB.</p></div>
+    <div class="card"><h3>MR2 — temporal features & 7-day labels</h3>
+      <ul class="ticks"><li><b>Secondary sort</b> (MR1 and MR2): composite key (disk, date), partition and group by disk → each reducer streams one drive's history in date order.</li>
+      <li><b>Leakage-free labels</b>: features look only backwards (7-day means and differences); the label looks forward 7 days; the failure day is excluded and the last week is censored.</li></ul>
+      <table><tr><th>Label status</th><th>Rows</th></tr><tr><td>POSITIVE</td><td>1,569</td></tr><tr><td>NEGATIVE</td><td>3,449,345</td></tr><tr><td>CENSORED_END_OF_PERIOD</td><td>290,294</td></tr><tr><td>EXCLUDED_FAILURE_DAY</td><td>264</td></tr></table>
+      <p class="note">4 map / 4 reduce tasks · 73.6 s · 12 JUnit tests (6 common, 2 MR1, 4 MR2).</p></div>
+  </div>
+</section>
+
+<section id="lakehouse">
+  <div class="kicker">04 · Apache Iceberg lakehouse</div>
+  <h2>Versioned tables: snapshots, time travel, assertions.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Silver — observations</h3><p class="muted">Loaded in two batches to create two snapshots: 2,454,982 rows, then 1,286,490 rows appended from 2025-03-01 → 3,741,472 rows (= MR1 valid records).</p></div>
+    <div class="card"><h3>Gold — features & labels</h3><p class="muted">3,741,208 feature rows from MR2, checked against the counters, then exported at a pinned snapshot to Parquet for the ML stage.</p></div>
+    <div class="card"><h3>Time travel</h3><pre>SELECT count(*)
+FROM lakehouse.smart.silver_observations
+VERSION AS OF 2264501616598244424;
+-- 2,454,982 (state after batch 1)</pre></div>
+  </div>
+</section>
+
+<section id="ml">
+  <div class="kicker">05 · Machine learning</div>
+  <h2>206× better than the baseline — and honest about the limits.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Test PR-AUC (unseen weeks, 580,956 disk-days)</h3>
+      <div class="note">RandomForest — 0.108 (95 % bootstrap by disk: 0.049 – 0.192)</div><div class="bar"><i style="width:100%"></i></div>
+      <div class="note">Disk-disjoint check (drives never seen in training) — 0.080</div><div class="bar"><i style="width:74%"></i></div>
+      <div class="note">Majority baseline (= prevalence) — 0.0005</div><div class="bar base"><i style="width:.5%"></i></div>
+      <p class="note">ROC-AUC 0.903 · precision of the top-100 alerts 0.30 · best model ST12000NM0008: PR-AUC 0.236.</p></div>
+    <div class="card"><h3>Protocol & limits</h3><ul class="ticks">
+      <li>Chronological split (train → validation → test) with a 7-day purge between periods; threshold = max F1 on validation.</li>
+      <li>Event level: 19 of 59 drives that failed during the test period were flagged in their last 7 days (32 %).</li>
+      <li>Silent failures exist: 15 positive rows had every error counter at 0 — no model could see them.</li>
+      <li>Training negatives were under-sampled, so scores rank risk; they are not calibrated probabilities.</li></ul></div>
+  </div>
+</section>
+
+<section id="repro">
+  <div class="kicker">06 · Reproducibility & performance</div>
+  <h2>Run it twice, get the same lakehouse.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Two independent full runs</h3><p class="muted">50 data-level checks — <b style="color:var(--green)">0 differences</b>. Every number on this page comes from <code>results/runs/full-20261202T202443Z</code>.</p></div>
+    <div class="card"><h3>Measured stage times (one Docker host)</h3>
+      <table><tr><td>Download, integrity, selection</td><td>612 s</td></tr><tr><td>HDFS immutable raw load</td><td>172 s</td></tr><tr><td>MR1 on YARN</td><td>146 s</td></tr><tr><td>MR2 on YARN</td><td>93 s</td></tr><tr><td>Iceberg silver / gold</td><td>70 s</td></tr><tr><td>Machine learning</td><td>101 s</td></tr><tr><td>Total (8 stages)</td><td>≈ 20 min</td></tr></table></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="kicker">07 · Evidence</div>
+  <h2>Real screens from the running cluster.</h2>
+  <div class="gallery" id="gal"></div>
+</section>
+
+<section id="slides">
+  <div class="kicker">08 · Defence</div>
+  <h2>The 23 defence slides.</h2>
+  <div class="deck"><img id="slide" src="assets/slides/slide-01.jpg" alt="Defence slide 1 of 23"></div>
+  <div class="deckbar"><button id="prev" aria-label="Previous slide">←</button><span id="sn" class="note" aria-live="polite">1 / 23</span><button id="next" aria-label="Next slide">→</button></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card" style="display:flex;gap:16px;align-items:center"><img src="assets/report-cover.jpg" alt="Report cover" style="width:110px;border-radius:6px"><div><h3>Report (22 pages, French)</h3><p class="note">Architecture, MapReduce design, lakehouse, ML protocol, results, limits and sources.</p><a href="report/RAPPORT_P01.pdf">PDF</a> · <a href="report/RAPPORT_P01.docx">DOCX</a> · <a href="https://github.com/Iheb1Bekir/disk-prediction/blob/main/docs/report/SOURCES.md">sources of every number</a></div></div>
+    <div class="card"><h3>Slides (French)</h3><p class="note">The defence deck and the prepared questions & answers.</p><a href="slides/SOUTENANCE_P01.pdf">PDF</a> · <a href="slides/SOUTENANCE_P01.pptx">PPTX</a> · <a href="https://github.com/Iheb1Bekir/disk-prediction/blob/main/docs/slides/QUESTIONS_REPONSES.md">Q&A</a></div>
+  </div>
+</section>
+
+<section id="run">
+  <div class="kicker">09 · Run it yourself</div>
+  <h2>Docker Desktop + one command.</h2>
+  <div class="grid2">
+    <pre># full pipeline: download → HDFS → MR1 → MR2 → Iceberg → ML → ranking
+docker compose run --rm --build pipeline
+
+# hands-free defence demo (Windows)
+demo.cmd
+
+# refresh the Risk Console from a run
+python -I scripts/export_web_data.py --run results/runs/&lt;run-id&gt;</pre>
+    <div class="card"><h3>Repository</h3><p class="muted"><code>mapreduce/</code> Java jobs and tests · <code>lakehouse/</code> Spark SQL · <code>ml/</code> training and ranking · <code>scripts/</code> orchestration and evidence · <code>results/</code> measured outputs · <code>docs/</code> report, slides and this site.</p>
+    <a class="btn" href="https://github.com/Iheb1Bekir/disk-prediction">View the code on GitHub</a></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="kicker">10 · Team</div>
+  <h2>Built by</h2>
+  <div class="team">
+    <div class="card"><b>Iheb BEKIR</b><span class="muted">Student, ISIMA · <a href="https://linkedin.com/in/iheb-bekir">LinkedIn</a> · <a href="https://github.com/Iheb1Bekir">GitHub</a></span></div>
+    <div class="card"><b>Med Abderrahmen ESSAFI</b><span class="muted">Student, ISIMA</span></div>
+    <div class="card"><b>ISIMA</b><span class="muted">Institut Supérieur d'Informatique de Mahdia — Université de Monastir · Big Data project P01</span></div>
+  </div>
+</section>
+</main>
+<footer>Data: <a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data">Backblaze Drive Stats</a> (Q1 2025). Code and documents © 2026 Iheb BEKIR & Med Abderrahmen ESSAFI.</footer>
+<script>
+(() => {
+  const G = [["ui_04_hdfs_overview","HDFS NameNode web UI"],["ui_05_hdfs_p01","HDFS zones of the project (/p01)"],["ui_06_hdfs_raw_full","Immutable raw zone: 90 daily files"],
+    ["ui_07_yarn_apps","YARN: MapReduce and Spark applications"],["ui_08_yarn_app_mr1","MR1 job on YARN"],["ui_09_iceberg_hdfs","Iceberg warehouse on HDFS"],
+    ["ui_02_docker_ps","The Docker Compose cluster"],["01_workflow","End-to-end workflow"],["02_deploiement","Deployment"],["03_mr1_tri_secondaire","MapReduce design and secondary sort"],
+    ["07_pipeline_etapes","The 8 pipeline stages"],["08_mr1_compteurs","MR1 counters"],["09_qualite_yarn","Data-quality demo on YARN"],["10_mr2_labels","MR2 label distribution"],
+    ["11_iceberg_snapshots","Iceberg snapshots"],["11b_iceberg_audit_labels","Iceberg audit of the labels"],["15_ml_execution","Machine-learning stage"],["17_tests_junit","12 JUnit tests passing"]];
+  document.getElementById("gal").innerHTML = G.map(([f, t]) => `<a href="report/img/${f}.png" target="_blank" rel="noopener"><img src="report/img/${f}.png" alt="${t}" loading="lazy">${t}</a>`).join("");
+  const N = 23, img = document.getElementById("slide"), sn = document.getElementById("sn"), th = document.getElementById("thumbs");
+  const src = i => `assets/slides/slide-${String(i).padStart(2, "0")}.jpg`;
+  th.innerHTML = Array.from({length: N}, (_, k) => `<img src="${src(k + 1)}" alt="Slide ${k + 1}" data-i="${k + 1}" loading="lazy" tabindex="0">`).join("");
+  let i = 1;
+  const go = n => { i = (n + N - 1) % N + 1; img.src = src(i); img.alt = `Defence slide ${i} of ${N}`; sn.textContent = `${i} / ${N}`;
+    th.querySelectorAll("img").forEach(t => t.classList.toggle("on", +t.dataset.i === i)); };
+  document.getElementById("prev").onclick = () => go(i - 1); document.getElementById("next").onclick = () => go(i + 1);
+  th.addEventListener("click", e => e.target.dataset.i && go(+e.target.dataset.i));
+  th.addEventListener("keydown", e => e.key === "Enter" && e.target.dataset.i && go(+e.target.dataset.i));
+  document.querySelector(".deck").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
+  go(1);
+})();
+</script>
+</body>
+</html>

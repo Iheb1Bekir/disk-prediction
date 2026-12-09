@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>Conteneurs du cluster Hadoop (docker compose ps)</b> &nbsp;—&nbsp; extrait verbatim de docs\report\build\docker_ps.txt</div>
+<pre>SERVICE           IMAGE                 STATE     PORTS
+datanode          apache/hadoop:3.3.6   running   
+namenode          apache/hadoop:3.3.6   running   0.0.0.0:9870-&gt;9870/tcp, [::]:9870-&gt;9870/tcp
+nodemanager       apache/hadoop:3.3.6   running   0.0.0.0:8042-&gt;8042/tcp, [::]:8042-&gt;8042/tcp
+resourcemanager   apache/hadoop:3.3.6   running   0.0.0.0:8088-&gt;8088/tcp, [::]:8088-&gt;8088/tcp</pre></body></html>

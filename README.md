@@ -15,6 +15,16 @@ Backblaze Drive Stats 2025 Q1 (zip) ──► deterministic subset + manifest �
 Full design: [PROJECT_EXECUTION_PLAN.md](PROJECT_EXECUTION_PLAN.md) · report and diagrams: [docs/REPORT.md](docs/REPORT.md) ·
 measured evidence: [results/](results/).
 
+## Showcase
+
+| | |
+|---|---|
+| Project portfolio (report, slides, evidence) | https://iheb1bekir.github.io/disk-prediction/ |
+| SMART Risk Console (drives to inspect first) | https://iheb1bekir.github.io/disk-prediction/console/ — refresh with `python -I scripts/export_web_data.py --run results/runs/<run-id>` |
+| LinkedIn video (58 s) and post | [docs/video/P01_LinkedIn.mp4](docs/video/P01_LinkedIn.mp4), [docs/video/LINKEDIN_POST.md](docs/video/LINKEDIN_POST.md) — re-render with `python -I docs/video/make_video.py` |
+| Report and defence slides (French) | [docs/report/RAPPORT_P01.pdf](docs/report/RAPPORT_P01.pdf), [docs/slides/SOUTENANCE_P01.pdf](docs/slides/SOUTENANCE_P01.pdf) |
+| Prompts used | [websites](docs/PROMPT_WEBSITES.md), [report and slides](docs/PROMPT_REPORT_AND_SLIDES.md), [futuristic slides](docs/PROMPT_FUTURISTIC_SLIDES.md), [low-token sessions](docs/PROMPT_SESSION_LOW_TOKENS.md) |
+
 ## 1. Prerequisites
 
 | Item | Needed |

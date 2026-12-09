@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>Iceberg : append, lignée des snapshots, time travel, assertions</b> &nbsp;—&nbsp; extrait verbatim de logs/full-20261202T202443Z/pipeline.log</div>
+<pre>[sql] metadata check: last snapshot is an append of batch 2 on top of the batch-1 snapshot  (0.1s)
+snapshot_id         | parent_id           | operation | added_records
+--------------------+---------------------+-----------+--------------
+1444615843937703550 | 2264501616598244424 | append    | 1286490      
+<span class="ok">[sql]   ASSERT OK   row[&#x27;operation&#x27;] == &#x27;append&#x27; and int(row[&#x27;added_records&#x27;]) == int(v[&#x27;batch2_rows&#x27;]) and str(row[&#x27;parent_id&#x27;]) == str(v[&#x27;snap_batch1&#x27;])  row={&#x27;snapshot_id&#x27;: 1444615843937703550, &#x27;parent_id&#x27;: 2264501616598244424, &#x27;operation&#x27;: &#x27;append&#x27;, &#x27;added_records&#x27;: &#x27;1286490&#x27;}</span>
+[sql] time travel: the pre-append snapshot still returns the batch-1 state  (0.1s)
+n      
+-------
+2454982
+<span class="ok">[sql]   ASSERT OK   int(row[&#x27;n&#x27;]) == int(v[&#x27;rows_after_batch1&#x27;])  row={&#x27;n&#x27;: 2454982}</span>
+[sql] silver rows of this run = MR1 CLEANED_RECORDS counter  (0.6s)
+n_total | n_run  
+--------+--------
+3741472 | 3741472
+<span class="ok">[sql]   ASSERT OK   int(row[&#x27;n_run&#x27;]) == int(v[&#x27;expected_silver_rows&#x27;])  row={&#x27;n_total&#x27;: 3741472, &#x27;n_run&#x27;: 3741472}</span>
+[sql] profiles: idempotent re-run  (0.9s)
+[sql] silver_disk_profiles load  (1.5s)</pre></body></html>

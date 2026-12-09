@@ -12,3 +12,6 @@ results/runs/demo*/
 # local Hive metastore files created by spark-sql
 derby.log
 metastore_db/
+# video build by-products (re-created by docs/video/make_video.py)
+docs/video/build/music.wav
+docs/video/build/contact_sheet.jpg

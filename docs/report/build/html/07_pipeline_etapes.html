@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>Exécution complète du pipeline (8 étapes)</b> &nbsp;—&nbsp; extrait verbatim de logs/full-20261202T202443Z/pipeline.log</div>
+<pre><span class="hd">[1/8] Environment, versions and Hadoop/YARN availability    (run full-20261202T202443Z, profile full, 20:24:43Z)</span>
+<span class="hd">[1/8] completed in 7s</span>
+<span class="hd">[2/8] Dataset download, integrity, schema audit and deterministic selection    (run full-20261202T202443Z, profile full, 20:24:50Z)</span>
+<span class="hd">[2/8] completed in 612s</span>
+<span class="hd">[3/8] HDFS zones and immutable raw load    (run full-20261202T202443Z, profile full, 20:35:02Z)</span>
+<span class="hd">[3/8] completed in 172s</span>
+<span class="hd">[4/8] MR1 - SMART profiling and validation (Java MapReduce on YARN)    (run full-20261202T202443Z, profile full, 20:37:54Z)</span>
+<span class="hd">[4/8] completed in 146s</span>
+<span class="hd">[5/8] MR2 - temporal features and 7-day failure labels (Java MapReduce on YARN)    (run full-20261202T202443Z, profile full, 20:40:20Z)</span>
+<span class="hd">[5/8] completed in 93s</span>
+<span class="hd">[6/8] Iceberg lakehouse - silver/gold tables via Spark SQL (integration only)    (run full-20261202T202443Z, profile full, 20:41:53Z)</span>
+<span class="hd">[6/8] completed in 70s</span>
+<span class="hd">[7/8] Machine learning - baseline + RandomForest, chronological split with 7-day purge    (run full-20261202T202443Z, profile full, 20:43:03Z)</span>
+<span class="hd">[7/8] completed in 101s</span>
+<span class="hd">[8/8] Risk ranking with the reloaded model + evidence summary    (run full-20261202T202443Z, profile full, 20:44:44Z)</span>
+<span class="hd">[8/8] completed in 3s</span>
+<span class="ok">[pipeline] SUCCESS run=full-20261202T202443Z  results=results/runs/full-20261202T202443Z  model=artifacts/ml/full-20261202T202443Z  logs=logs/full-20261202T202443Z</span></pre></body></html>

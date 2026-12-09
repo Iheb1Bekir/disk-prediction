@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1e1e1e;font-family:Consolas,'Cascadia Mono',monospace}
+.bar{background:#323233;color:#ccc;font:13px Segoe UI,sans-serif;padding:8px 14px}
+.bar b{color:#fff} pre{margin:0;padding:12px 16px;color:#d4d4d4;font-size:14px;line-height:19px;white-space:pre}
+.ok{color:#6ad46a;font-weight:bold} .hd{color:#4fc1ff;font-weight:bold}
+</style></head><body><div class="bar"><b>Étape ML : protocole et métriques mesurées</b> &nbsp;—&nbsp; extrait verbatim de logs/full-20261202T202443Z/pipeline.log</div>
+<pre><span class="hd">[7/8] Machine learning - baseline + RandomForest, chronological split with 7-day purge    (run full-20261202T202443Z, profile full, 20:43:03Z)</span>
+<span class="hd">================================================================================</span>
+[ml] loaded gold export /workspace/data/ml/full-20261202T202443Z/gold_export: 3,741,208 rows x 39 columns (gold snapshot 5705095615438639037)
+[ml] model inputs: 30 numeric + [&#x27;model&#x27;]; excluded by configuration: [&#x27;history_days&#x27;]
+[ml] labeled rows 3,450,914 (positives 1,569); censored rows excluded from training/evaluation: 290,294
+[ml]   train      2025-01-01 .. 2025-02-10  rows 1,706,938  positives   666  disks 41,749
+[ml]   validation 2025-02-18 .. 2025-03-03  rows   581,427  positives   359  disks 41,619
+[ml]   test       2025-03-11 .. 2025-03-24  rows   580,956  positives   303  disks 41,551
+[ml]   purge gaps: 7 and 7 days (label horizon 7 days)
+[ml]   disks present in both train and test periods: 41,547 (same-disk optimism risk, see disk-disjoint check)
+[ml] training sample: all 666 positives + 25% of negatives -&gt; 427,255 rows (train period only)
+[ml] RandomForest fitted in 32.2s; baseline fitted (always predicts class 0)
+[ml] decision threshold (max F1 on validation): 0.7730
+[ml] RandomForest validation n= 581,427 pos= 359 P=0.187 R=0.240 F1=0.210 FAR=0.00064 PR-AUC=0.0778 CM={&#x27;tn&#x27;: 580694, &#x27;fp&#x27;: 374, &#x27;fn&#x27;: 273, &#x27;tp&#x27;: 86}
+[ml] RandomForest test       n= 580,956 pos= 303 P=0.152 R=0.201 F1=0.173 FAR=0.00059 PR-AUC=0.1076 CM={&#x27;tn&#x27;: 580312, &#x27;fp&#x27;: 341, &#x27;fn&#x27;: 242, &#x27;tp&#x27;: 61}
+[ml] Baseline     validation n= 581,427 pos= 359 P=0.000 R=0.000 F1=0.000 FAR=0.0 PR-AUC=0.0006 CM={&#x27;tn&#x27;: 581068, &#x27;fp&#x27;: 0, &#x27;fn&#x27;: 359, &#x27;tp&#x27;: 0}
+[ml] Baseline     test       n= 580,956 pos= 303 P=0.000 R=0.000 F1=0.000 FAR=0.0 PR-AUC=0.0005 CM={&#x27;tn&#x27;: 580653, &#x27;fp&#x27;: 0, &#x27;fn&#x27;: 303, &#x27;tp&#x27;: 0}
+[ml] disk-disjoint test: n=175,416 pos=91 PR-AUC=0.08040350902190999 R=0.110 P=0.065
+[ml] last test day 2025-03-24: top-25 contains 4 disks that fail within 7 days
+[ml] saved model, preprocessor, config and metrics to artifacts/ml/full-20261202T202443Z and results/runs/full-20261202T202443Z/ml
+<span class="hd">[7/8] completed in 101s</span></pre></body></html>
